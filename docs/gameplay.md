@@ -16,23 +16,33 @@ Titelbildschirm oder in den Einstellungen eine andere freigeschaltete Welt wähl
 Jeder Lauf beginnt mit drei Herzen. Bei 50, 125 und 225 Sammelobjekten kommt jeweils
 ein fehlendes Herz zurück. Wer schon drei Herzen hat, erhält stattdessen 100 Punkte.
 Auch alle übrigen 25er-Schritte bringen 100 Punkte. Der Magnet wirkt sechs Sekunden.
-Nach einem Treffer ohne Schild ist der Hase 1,3 Sekunden geschützt.
 Die Laufgeschwindigkeit steigt von 330 auf maximal 580 Pixel pro Sekunde.
 
-Ein Sprung auf einen Gegner bringt 50 Punkte. Ein Schild fängt einen Treffer
-durch einen Gegner oder Stacheln ab. Bei einem Sturz in eine Lücke trägt eine
-Wolke den Hasen zurück ans Ufer. Das kostet ein Herz, der Schild und die
-Sammelobjekte bleiben erhalten. Bei jedem Herzverlust zerbricht das Herz oben
-links. Beim letzten Herz fliegt der Hase auf der Wolke aus dem Bild, bevor das
-Ergebnis erscheint.
-
 Der **i**-Knopf oder die Taste **I** öffnet die Spielhilfe mit den Reitern Play, Items,
-Levels, Keys, Info und Credits. Ein offener Lauf pausiert dabei.
+Levels, Worlds, Keys, Info und Credits. Ein offener Lauf pausiert dabei.
 
 Easter Egg: Am Titelbildschirm **BUNNY** tippen oder das m24-Schild über dem Logo
 fünfmal schnell antippen. Neun Sekunden lang hüpft das Logo in Regenbogenfarben,
 Sterne regnen und der Hase schlägt mit Sonnenbrille Saltos. Rein kosmetisch,
 der Credits-Reiter gibt einen Hinweis.
+
+## Treffer, Herzen und Wolkenrettung
+
+Oben links zerbricht bei jedem Herzverlust das betroffene Herz. Solange der Hase
+blinkt, ist er vor weiteren Gegnern und Stacheln geschützt. Bei reduzierter
+Bewegung bleibt der Schutz auch ohne Blinken wirksam.
+
+| Was passiert? | Folge |
+|---|---|
+| Du landest von oben auf einem Gegner. | Du erhältst 50 Punkte und springst wieder hoch. |
+| Du läufst mit Schild in einen Gegner oder in Stacheln. | Der Schild verschwindet. Alle Herzen bleiben erhalten. Du bist 1,4 Sekunden geschützt. |
+| Du wirst ohne Schutz getroffen. | Du verlierst sofort ein Herz und deine Kombo endet. Mit übrigen Herzen hast du 1,3 Sekunden Schutz. |
+| Du fällst in eine Lücke. | Eine Wolke bringt dich ans nächste Ufer. Bei der Landung verlierst du ein Herz. Schild und Sammelobjekte bleiben erhalten. |
+
+Beim letzten Herz trägt die Wolke den Hasen über den oberen Bildschirmrand.
+Das gilt für Gegner, Stacheln und Lücken. Bei einem Sturz zerbricht das letzte
+Herz am Ende des Flugs. Die Strecke und die Zeit ohne Treffer zählen während
+des Abschieds nicht weiter. Danach siehst du dein Ergebnis.
 
 ## Welten, Sammelobjekte und Begleiter
 

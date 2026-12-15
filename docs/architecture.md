@@ -40,7 +40,7 @@ globalen Gültigkeitsbereich. Die Reihenfolge in `index.html` gilt auch für das
 | `src/screens.js` | HUD, Startbildschirm, Einstellungen, Bestenliste, Ergebnis- und Abschiedsbildschirm |
 | `src/card.js` | Weihnachtskarte: `?card` zeigt das Vorschaubild etwa sieben Sekunden animiert vor dem Spiel, im Hochformat als große quadratische Karte mit Kameraschwenk. Tippen oder Taste schließt sie und wirft gleich die Münze ein, danach startet der nächste Tipp das Spiel |
 | `src/party.js` | Easter Egg: BUNNY tippen oder das m24-Schild fünfmal antippen startet eine kosmetische Party auf dem Startbildschirm |
-| `src/guide.js` | Spielhilfe mit sechs Reitern inklusive Credits, Tastatursteuerung und Illustrationen der aktuellen Welt |
+| `src/guide.js` | Spielhilfe mit sieben Reitern inklusive Weltübersicht, Credits, Tastatursteuerung und Illustrationen der aktuellen Welt |
 | `src/input.js` | Pause, Vollbild, Umschalter, Zeiger- und Tastatureingabe |
 | `src/main.js` | Testschnittstellen, Hauptschleife und der `?bench`-Test |
 
