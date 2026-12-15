@@ -13,6 +13,7 @@ function gameEvent(type,object){
  if(type==='damage'){
   loseFriend()
   run.level.damage++;life--;endCombo();run.safe=run.dailySafe=0;run.cause=object
+  run.lostHeart={slot:life,time:0}
  }
  if(benchmark)return
  if(type==='end')addScore()
@@ -55,7 +56,7 @@ function moveClouds(dt){
 }
 reset()
 function jump(){
- if(run.finish)return
+ if(run.finish||run.rescue)return
  if(jumps>=2){queued=.13;return}
  queued=0
  gameEvent('jump')
@@ -98,6 +99,10 @@ function tick(dt){
  if(mode==='bye'){if(!gentle)t+=dt;return}
  if(updating||guide.open||wardrobe.open||journal||portrait()||board||settings||mode==='pause'||document.activeElement===nameField)return
  idleTime+=dt
+ if(run.lostHeart){
+  run.lostHeart.time+=dt
+  if(run.lostHeart.time>=.72)run.lostHeart=null
+ }
  if(mode==='over'){
   if(!submission?.sending&&idleTime>(submission?.done?4:15))attract()
   return
@@ -114,6 +119,11 @@ function tick(dt){
  }
  if(mode==='demo'&&run.seconds+(run.finish?.time||0)>=20)return attract('scores')
  if(run.finish)return updateFinish(dt)
+ // Only animate the farewell. No extra pickups or survival time.
+ if(run.rescue?.sky){
+  updateParticles(dt)
+  return rideCloud(dt)
+ }
  if(benchmark||mode==='demo')demoJump()
  run.seconds+=dt;run.safe+=dt;run.dailySafe+=dt
  if(Math.floor(run.seconds)!==Math.floor(run.seconds-dt))calendar()
@@ -129,7 +139,10 @@ function tick(dt){
  run.flip=Math.max(0,run.flip-dt)
  queued=Math.max(0,queued-dt);toastTime=Math.max(0,toastTime-dt)
  speed=runSpeed(dist)
- dist=Math.min(run.level.finish,dist+speed*dt);inv=Math.max(0,inv-dt);hit=Math.max(0,hit-dt)
+ const riding=!!run.rescue
+ if(riding)rideCloud(dt)
+ else dist=Math.min(run.level.finish,dist+speed*dt)
+ inv=Math.max(0,inv-dt);hit=Math.max(0,hit-dt)
  extend()
  const cutoff=dist-X-100
  while(lands.length&&lands[0][1]<=cutoff)lands.shift()
@@ -137,13 +150,17 @@ function tick(dt){
  magnet=Math.max(0,magnet-dt)
  moveClouds(dt)
  const previousZ=z
- v-=1900*dt;z+=v*dt
- resolveTerrain(previousZ)
- if(life>0)resolveItems(dt,previousZ)
- if(life===0)return die()
- updateFriends()
- updateMirror(dt)
- if(dist>=run.level.finish)finishLevel()
+ if(!riding){
+  v-=1900*dt;z+=v*dt
+  resolveTerrain(previousZ)
+  if(!run.rescue)resolveItems(dt,previousZ)
+ }
+ if(life===0)startCloudRide(true)
+ if(!run.rescue?.sky){
+  updateFriends()
+  updateMirror(dt)
+  if(dist>=run.level.finish)finishLevel()
+ }
 
  let kept=0
  for(const o of items)if(!o.gone&&o.x>dist-X-70)items[kept++]=o

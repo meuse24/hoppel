@@ -209,10 +209,37 @@ function cachedScore(m){
  }
  c.drawImage(scoreImage,m-160,28,320,60)
 }
+const heartShape='M0 19 C-39 -7 -12 -27 0 -12 C12 -27 39 -7 0 19'
+function heartSlot(slot){
+ at(60+slot*46,56,0,.84)
+}
+function drawLostHeart({slot,time}){
+ const grow=Math.min(1,time/.16)
+ const split=Math.max(0,(time-.16)/.56)
+ const size=gentle?1:1+.45*grow*(2-grow)-.25*split
+ anchored(0,0,hud)
+ heartSlot(slot)
+ c.scale(size,size)
+ if(!split)path(heartShape,pink)
+ else{
+  c.globalAlpha=1-split*split
+  const gap=gentle?3:12*split
+  const drop=gentle?0:18*split*split
+  const tilt=gentle?0:.38*split
+  const crack=' L-3 -3 L3 1 L-2 7 L0 19Z'
+  at(-gap,drop,-tilt)
+  path('M0 19 C-39 -7 -12 -27 0 -12'+crack,pink)
+  end()
+  at(gap,drop,tilt)
+  path('M0 19 C39 -7 12 -27 0 -12'+crack,pink)
+  end()
+ }
+ end();end()
+}
 function scoreHud(m,skipScore=false){
  anchored(0,0,hud)
  pill(106,56,162,52)
- for(let i=0;i<rewardRules.maxLife;i++){at(60+i*46,56,0,.84);path('M0 19 C-39 -7 -12 -27 0 -12 C12 -27 39 -7 0 19',i<life?pink:'#dbcbd7');end()}
+ for(let i=0;i<rewardRules.maxLife;i++){heartSlot(i);path(heartShape,i<life?pink:'#dbcbd7');end()}
  end();anchored(m,0,Math.min(1.65,hud))
  if(!skipScore)label(visibleScore(),m,58,47,ink,white,9)
  if(mode==='demo'){
@@ -334,9 +361,11 @@ function drawScene(){
  }
  if(!cacheHud)hudControls(home)
  if(settings)return options()
+ if(mode==='over')results()
+ if(run.lostHeart)drawLostHeart(run.lostHeart)
  if(mode==='play')return run.finish?drawFinish():undefined
  if(home||mode==='demo')return arcade(home)
- if(mode==='over')return results()
+ if(mode==='over')return
  if(!home){
  c.fillStyle='#45204f65';c.fillRect(0,0,W,H)
  anchored(m,H*.49,panel)

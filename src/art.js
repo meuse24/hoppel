@@ -27,13 +27,13 @@ function paintFace(happy,wink=false){
 }
 function bunny(x,y,size,preview=false,twin=false){
  if(!preview&&run.mirror?.glow>.26&&!z&&!gentle)return kissPose(x,y,size)
- const waving=mode==='bye'||twin&&run.mirror.end-dist<speed*.72,idle=preview||waving||mode==='home'||mode==='scores',a=idle?sin(t*3):z?1:sin(dist*.047),b=idle?3*a:Math.abs(a)*6
+ const waving=mode==='bye'||twin&&run.mirror.end-dist<speed*.72,idle=preview||waving||run.rescue||mode==='home'||mode==='scores',a=idle?sin(t*3):z?1:sin(dist*.047),b=idle?3*a:Math.abs(a)*6
  const happy=preview||waving||run.smile>0||(mode==='over'&&record)||(gentle&&run.flip>0)
  at(x,y,0,size*(1+hit),size*(1-hit))
  if(run.flip&&!gentle&&!idle){
   c.translate(0,-54);c.rotate(2*PI*(1-run.flip/.46));c.translate(0,54)
  }
- if(!preview&&inv&&sin(t*32)<0&&!gentle)c.globalAlpha=.52
+ if(!preview&&inv&&!run.rescue&&sin(t*32)<0&&!gentle)c.globalAlpha=.52
  for(let k of [-1,1])oval(k*(12+(idle?0:a*12)),-8-(idle?0:6+k*a*6),13,9,white,ink,3,k*a*.4)
  at(0,-b, idle?.035*a:z?-v*.00024:.08)
  sprite('body-'+outfit,-45,-56,76,55,()=>{
@@ -316,7 +316,8 @@ function worldScene(){
  if(mode==='home')meadow()
  return
  }
- at(0,Math.max(0,z+230-Y)-lakeLift())
+ const skyRide=run.rescue?.sky
+ at(0,skyRide?0:Math.max(0,z+230-Y)-lakeLift())
  for(const cl of clouds){
   const [a,b,h,kind]=cl
   if(a-dist>W||cl.broken||X+a-dist>W+12||X+b-dist< -24)continue
@@ -361,8 +362,8 @@ function worldScene(){
  for(let i=-1;i<=1;i++)oval(x+i*24,y-37,7,6,white)
  }else enemy(x,y,o.kind==='bird')
  }
- if(z>=0&&lands.some(([a,b])=>dist>a&&dist<b))oval(X,Y,38,7,'#40682c50')
- const hop=run.finish?finishHop():z
+ if(!skyRide&&z>=0&&lands.some(([a,b])=>dist>a&&dist<b))oval(X,Y,38,7,'#40682c50')
+ const hop=run.finish?finishHop():skyRide&&run.rescue.time===1?Y+80:z
  if(shield)oval(X,Y-hop-54,61,64,'#56eaff44','#39c6ef',5)
  if(run.trail.length>1&&!gentle){
   const colors=['#ff5679','#ffb03d','#fff68a','#63fabb','#69dcff','#bc85ff']
@@ -375,6 +376,14 @@ function worldScene(){
   end()
  }
  drawFriends()
+ if(run.rescue){
+  const {time}=run.rescue
+  c.save()
+  c.globalAlpha=skyRide?Math.min(1,time*16):Math.min(1,time*9,(1-time)*5)
+  cloudPlatform(X-56,Y-hop,112)
+  if(dream)for(const k of [-1,1])oval(X+k*8,Y-hop+12,2.4,4,ink)
+  c.restore()
+ }
  bunny(X,Y-hop,.89)
  kissHeart()
  if(shield)oval(X-37,Y-hop-95,12,4,white,null,0,-.8)

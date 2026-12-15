@@ -20,11 +20,48 @@ function resolveTerrain(previousZ){
   jumps=1
  }
 
- if(z< -130){
+ if(z< -130)startCloudRide(life===1)
+}
+
+function startCloudRide(sky){
+ run.rescue={bottom:z,time:0,sky}
+ if(!sky){
+  // At high speed the bunny may already be under the far bank.
+  const [bank]=lands.find(([,end])=>end>dist+80)
+  run.rescue.from=dist
+  run.rescue.to=Math.max(bank+84,dist+64)
+ }
+ v=queued=run.flip=0
+ run.support=null
+ run.smile=sky?1.8:1.2
+ note(392,.38,784,.05)
+ note(659,.32,988,.04,.22)
+}
+
+function rideCloud(dt){
+ const ride=run.rescue
+ if(ride.sky){
+  ride.time=Math.min(1,ride.time+dt/1.8)
+  const u=ride.time
+  z=ride.bottom+(Y+80-ride.bottom)*u*u*(3-2*u)
+  if(u===1){
+   // Enemy hits already took the last heart at impact.
+   if(life>0)gameEvent('damage','gap')
+   die()
+  }
+  return
+ }
+ ride.time=Math.min(1,ride.time+dt/.95)
+ const u=ride.time
+ dist=ride.from+(ride.to-ride.from)*u
+ const lift=Math.min(1,u/.56)
+ z=ride.bottom*(1-lift*lift*(3-2*lift))+(gentle?32:78)*sin(PI*u)**2
+ if(u===1){
+  run.rescue=null
+  z=jumps=0
   gameEvent('damage','gap')
-  if(life===0)return
-  z=230;v=120;inv=2;jumps=1
-  note(220,.45,740)
+  inv=1.05
+  burst(dist,8,white,6)
  }
 }
 
