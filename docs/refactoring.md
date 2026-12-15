@@ -14,7 +14,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 | 4. Spielphasen vereinheitlichen | Spiel, Pause, Ziel, Abschied und Ergebnis mit expliziten Übergängen steuern. Demo und Neustart separat testen. | Abgeschlossen |
 | 5. Darstellung und Ton | Effekte, Audio und HUD aus Spielereignissen ableiten. Simulation ohne Zeichen- und Audiofunktionen testen. | Abgeschlossen |
 | 6. Module und Verzeichnisse | Abhängigkeiten über ES-Module ausdrücken. Zuerst lokale Startwege, Build, Linter, Testserver und Offline-Cache zusammen prüfen. | Abgeschlossen |
-| 7. Vergleich und Leistung | Nach jeder Etappe Tests ausführen. Vor Abschluss Bildvergleich, reproduzierbaren Lauf, Benchmark und Release-Build prüfen. | Laufend |
+| 7. Vergleich und Leistung | Nach jeder Etappe Tests ausführen. Vor Abschluss Bildvergleich, reproduzierbaren Lauf, Benchmark und Release-Build prüfen. | Abgeschlossen |
 
 ## Verbindliches Spielverhalten
 
@@ -41,9 +41,13 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 - Prüfung von Etappe 6. Der Release-Build läuft. Der Testserver liefert `game.dev.js` aus, der Release-Start über `file://` funktioniert. Offline-Cache, Aktualisierung und Fehlerfall im Service Worker bestehen. Im Browser bestehen außerdem Kollisionen, Partikel, zwölf Level, Hilfe, Karte, Easter Egg, Benchmark, Start, Demo, Kombos, Rangliste, Ziele, Begleiter, Sammelobjekte, Outfits, Strecken, Balance, Layouts, Welten, Himmel, Auflösung, Highscore-Netzwerk und Querformat. In `resolution-test.cjs` ist der Quellpfad auf `src/presentation/core.js` angepasst.
 - Der Bildvergleich gegen den Stand `7b0b6f8` ergibt in allen 135 Aufnahmen dasselbe Bild, denselben Spielzustand und denselben Hintergrund. Die lokale Datei `test/parity-baseline.json` passt schon zu `7b0b6f8` nicht mehr und muss für Etappe 7 neu aufgezeichnet werden.
 - `play.cjs`, `exit-test.cjs` und `render-recovery.cjs` schlagen auf `7b0b6f8` an derselben Stelle fehl wie nach dem Umbau. `play.cjs` erwartet das Mint-Outfit nach 50 statt 100 Sammelobjekten. `exit-test.cjs` wartet vergeblich auf Vollbild und Musik. `render-recovery.cjs` meldet eine geänderte Pixelstelle im Blossom-Cache. Die Tests für Gerät und Emulator (`phone`, `android`) sowie gegen die Online-Stufe (`shared-test`) liefen nicht.
+- Etappe 6 ist in `cac279b` gesichert.
+- Etappe 7. Der Referenzlauf mit Startwert 42 ergibt wie zu Beginn 1.338 Punkte, 40 Sammelobjekte und Treffer in Schritt 970 (Stacheln), 1170 (Bodengegner) und 1603 (Lücke). Alle fünf Benchmark-Varianten erreichen den erwarteten Endzustand. Der Release-Build besteht.
+- Die Bildreferenz ist auf `cac279b` neu aufgezeichnet. Ein zweiter Lauf ergibt alle 135 Aufnahmen identisch. Die alte Referenz liegt lokal als `test/parity-baseline-ef9770a.json`.
+- Die drei älteren Browsertests sind korrigiert. `play.cjs` startet mit 50 gesammelten Objekten, damit der Lauf die Mint-Schwelle von 100 erreicht. `exit-test.cjs` wartet nach dem Drehen ins Querformat, bis das Spiel das neue Format übernommen hat. Vorher zählte das Tippen noch als Hochformat. `render-recovery.cjs` startet Chrome wie der Bildvergleich mit Software-Rendering. Chrome wechselt sonst nach mehreren Pixel-Auslesungen das Rendering, und die Kantenglättung der Blütenblätter ändert sich. Alle drei Tests bestehen, `exit-test.cjs` dreimal hintereinander.
 
 ## Nächster Schritt
 
-Etappe 7 abschließen. Bildreferenz auf dem gesicherten Stand neu aufzeichnen, Referenzlauf und Benchmark prüfen und die drei älteren Browsertests korrigieren. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
+Die sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
 
 Für jeden weiteren Block den Ausgangsstand sichern und die Prüfergebnisse hier ergänzen. Die versionierten Tests laufen mit `npm test`. Die lokalen Playwright-Prüfungen sind in `test/README.md` beschrieben. Vor und nach Änderungen dieselbe Taktung und dieselbe Browserversion verwenden.
