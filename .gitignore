@@ -3,6 +3,8 @@ ftp.txt
 .env
 .env.*
 .claude/settings.local.json
+# Lokale Arbeitsnotizen. Der Projektfortschritt steht in docs/refactoring.md.
+/progress.md
 
 # Abhängigkeiten und erzeugte Dateien
 node_modules/

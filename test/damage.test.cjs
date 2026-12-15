@@ -4,7 +4,7 @@ const fs=require('node:fs')
 const vm=require('node:vm')
 
 // Exercise the real 120 Hz loop with a small fixed route and silent effects.
-const scripts=['reward-rules','level-rules','collisions','play']
+const scripts=['reward-rules','level-rules','damage-rules','damage','collisions','play']
 const source=scripts.map(name=>fs.readFileSync('src/'+name+'.js','utf8')).join(';\n')
 function game(){
  const noop=()=>{}

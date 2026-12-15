@@ -28,7 +28,9 @@ globalen Gültigkeitsbereich. Die Reihenfolge in `index.html` gilt auch für das
 | `src/level-view.js` | Fortschrittsanzeige, Tore und Animationen |
 | `src/route.js` | Startstrecke, Abschnittsmuster und zufällige Reihenfolge mit festem Startwert |
 | `src/particles.js` | Sternpartikel bei Sprüngen, Landungen, Belohnungen und Treffern |
-| `src/collisions.js` | Landungen, Abstürze, Sammelobjekte, Sprungpilze und Gegnerkontakte |
+| `src/collisions.js` | Gelände prüfen und Kontakte in Streckenreihenfolge erkennen |
+| `src/damage-rules.js` | Entscheidungen über Gegnerkontakte, Herzabzug, Wolkenflug und Landung |
+| `src/damage.js` | Schaden und Wolkenfahrt auf den Lauf anwenden, Effekte und Spielende auslösen |
 | `src/outfit-store.js` | Outfit und Gesamtzahl der Sammelobjekte in `localStorage` lesen und speichern |
 | `src/rewards.js` | Belohnungen auf den Lauf anwenden, Outfit auswählen, Meldungen und Effekte auslösen |
 | `src/play.js` | Spielereignisse, bewegliche Wolken und Simulation (`tick`) |
@@ -57,6 +59,24 @@ Regeln für Änderungen:
 Der Build kopiert die Medien aus `assets/` direkt nach `dist/` und passt die Pfade in HTML,
 Skripten und Manifest an. Die Service-Worker-Vorlage liegt in `tools/sw-template.js`.
 Die Online-Bestenliste verwendet `highscores.php`.
+
+## Treffer und Wolkenfahrt
+
+`damageRules` verwendet ausschließlich Eingabedaten und Standardfunktionen von JavaScript.
+`contact()` entscheidet zuerst über den Sprung auf den Gegner, dann über laufenden Schutz,
+Schild und Schaden. `resolveHazard()` in `damage.js` wendet das Ergebnis sofort an.
+So kann im selben Simulationsschritt ein Schild vor einem Hindernis wirken.
+
+`startRide()` bestimmt anhand der verbleibenden Herzen das Ziel. `advanceRide()` liefert
+Position und Übergang für den nächsten Schritt. Bei `fly` läuft die Fahrt weiter,
+bei `land` wird die Steuerung wieder frei und bei `end` beginnt die Ergebnisanzeige.
+Der letzte Gegnerkontakt kostet das Herz sofort. Bei einer Lücke wird es erst bei
+Ankunft abgezogen. `chargeHeart` unterscheidet diese Fälle.
+
+Die Simulation übernimmt Position und Zeit. Die Darstellung liest weiterhin
+`run.rescue` und `run.lostHeart`. Beim Abschied bleibt die Kamera auch auf dem
+Ergebnisbildschirm stehen. Ein neuer Lauf verwirft beide Animationen.
+Der [Refactoring-Plan](refactoring.md) dokumentiert die nächsten Schritte.
 
 ## Start und Offline-Modus
 

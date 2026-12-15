@@ -27,7 +27,7 @@ Release-Build auf localhost oder über HTTPS.
 |---|---|
 | `npm start` | Entwicklungsserver für die Dateien in `src/` und `assets/` |
 | `npm run build` | Minifiziertes Release mit Service Worker in `dist/` |
-| `npm test` | Node-Tests für Belohnungen, Tagesziele, Abzeichen und Level |
+| `npm test` | Node-Tests für Treffer, Wolkenfahrten, Belohnungen, Tagesziele, Abzeichen und Level |
 | `npm run lint` | ESLint, Stylelint, HTML-Validate und PHP-Syntaxprüfung |
 
 ## Projektaufbau
@@ -47,6 +47,7 @@ Release-Build auf localhost oder über HTTPS.
 
 - [Spielregeln](docs/gameplay.md): Steuerung, Welten, Level, Sterne und Sonderabschnitte
 - [Architektur](docs/architecture.md): Skripte, Regeln für Änderungen, Start und Offline-Modus, Leistung
+- [Refactoring-Plan und Fortschritt](docs/refactoring.md)
 - [Bauen und veröffentlichen](docs/deployment.md): Build, Linkvorschau, Upload-Reihenfolge
 
 ## Lizenzen

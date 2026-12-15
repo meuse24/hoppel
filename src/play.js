@@ -10,11 +10,7 @@ function gameEvent(type,object){
  }
  if(type==='stomp')points+=50
  if(type==='land'){run.flip=0;mirrorLanding()}
- if(type==='damage'){
-  loseFriend()
-  run.level.damage++;life--;endCombo();run.safe=run.dailySafe=0;run.cause=object
-  run.lostHeart={slot:life,time:0}
- }
+ if(type==='damage')applyDamage(object)
  if(benchmark)return
  if(type==='end')addScore()
  journalEvent(type,object)
@@ -155,7 +151,6 @@ function tick(dt){
   resolveTerrain(previousZ)
   if(!run.rescue)resolveItems(dt,previousZ)
  }
- if(life===0)startCloudRide(true)
  if(!run.rescue?.sky){
   updateFriends()
   updateMirror(dt)

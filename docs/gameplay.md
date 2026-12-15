@@ -19,6 +19,13 @@ Auch alle übrigen 25er-Schritte bringen 100 Punkte. Der Magnet wirkt sechs Seku
 Nach einem Treffer ohne Schild ist der Hase 1,3 Sekunden geschützt.
 Die Laufgeschwindigkeit steigt von 330 auf maximal 580 Pixel pro Sekunde.
 
+Ein Sprung auf einen Gegner bringt 50 Punkte. Ein Schild fängt einen Treffer
+durch einen Gegner oder Stacheln ab. Bei einem Sturz in eine Lücke trägt eine
+Wolke den Hasen zurück ans Ufer. Das kostet ein Herz, der Schild und die
+Sammelobjekte bleiben erhalten. Bei jedem Herzverlust zerbricht das Herz oben
+links. Beim letzten Herz fliegt der Hase auf der Wolke aus dem Bild, bevor das
+Ergebnis erscheint.
+
 Der **i**-Knopf oder die Taste **I** öffnet die Spielhilfe mit den Reitern Play, Items,
 Levels, Keys, Info und Credits. Ein offener Lauf pausiert dabei.
 
