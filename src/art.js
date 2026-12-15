@@ -26,25 +26,25 @@ function paintFace(happy,wink=false){
  if(party&&mode==='home')shades()
 }
 function bunny(x,y,size,preview=false,twin=false){
- if(!preview&&run.mirror?.glow>.26&&!z&&!gentle)return kissPose(x,y,size)
- const waving=mode==='bye'||twin&&run.mirror.end-dist<speed*.72,idle=preview||waving||run.rescue||mode==='home'||mode==='scores',a=idle?sin(t*3):z?1:sin(dist*.047),b=idle?3*a:Math.abs(a)*6
+ if(!preview&&run.mirror?.glow>.26&&!player.z&&!gentle)return kissPose(x,y,size)
+ const waving=mode==='bye'||twin&&run.mirror.end-player.dist<player.speed*.72,idle=preview||waving||run.rescue||mode==='home'||mode==='scores',a=idle?sin(t*3):player.z?1:sin(player.dist*.047),b=idle?3*a:Math.abs(a)*6
  const happy=preview||waving||run.smile>0||(mode==='over'&&record)||(gentle&&run.flip>0)
- at(x,y,0,size*(1+hit),size*(1-hit))
+ at(x,y,0,size*(1+player.hit),size*(1-player.hit))
  if(run.flip&&!gentle&&!idle){
   c.translate(0,-54);c.rotate(2*PI*(1-run.flip/.46));c.translate(0,54)
  }
- if(!preview&&inv&&!run.rescue&&sin(t*32)<0&&!gentle)c.globalAlpha=.52
+ if(!preview&&player.inv&&!run.rescue&&sin(t*32)<0&&!gentle)c.globalAlpha=.52
  for(let k of [-1,1])oval(k*(12+(idle?0:a*12)),-8-(idle?0:6+k*a*6),13,9,white,ink,3,k*a*.4)
- at(0,-b, idle?.035*a:z?-v*.00024:.08)
+ at(0,-b, idle?.035*a:player.z?-player.v*.00024:.08)
  sprite('body-'+outfit,-45,-56,76,55,()=>{
   oval(-29,-25,12,12,white,ink,3)
   oval(0,-29,26,23,outfits[outfit].color,ink,4)
   oval(4,-23,14,12,'#fff5cd')
  })
  for(let k of (waving?[-1]:[-1,1]))oval(25*k,happy?-45:-31+(idle?2*a:k*a*7),9,12,white,ink,3,k*a)
- path('M-16 -45 Q-42 -52 -57 '+(-46+a*6+v*.011-hit*45)+' L-47 -37 L-53 -30 Q-33 -30 -16 -37Z',fabrics[progress.scarf]||outfits[outfit].color,ink,3)
+ path('M-16 -45 Q-42 -52 -57 '+(-46+a*6+player.v*.011-player.hit*45)+' L-47 -37 L-53 -30 Q-33 -30 -16 -37Z',fabrics[progress.scarf]||outfits[outfit].color,ink,3)
  for(let k of [-1,1]){
- at(14*k,-83,k*.23+(idle?.1*a:-.56+.21*a+v*.00035)+(winter&&k===1?.37:0))
+ at(14*k,-83,k*.23+(idle?.1*a:-.56+.21*a+player.v*.00035)+(winter&&k===1?.37:0))
  sprite('ear',-16,-64,32,80,()=>{
   oval(0,winter?-25:-19,12,winter?35:30,white,ink)
   oval(0,winter?-27:-21,6,winter?26:21,'#ffa6b7')
@@ -52,7 +52,7 @@ function bunny(x,y,size,preview=false,twin=false){
  end()
  }
  if(velvet)velvetCollar()
- const wink=twin&&dist-run.mirror.start<speed*.6
+ const wink=twin&&player.dist-run.mirror.start<player.speed*.6
  if(mode!=='home'){
   const expression=happy?'happy':(wink?'wink':'open')+(t%3.8<.14?'-blink':'')
   sprite('face-'+expression,-46,-104,92,74,()=>paintFace(happy,wink),2)
@@ -65,7 +65,7 @@ function bunny(x,y,size,preview=false,twin=false){
   for(let k=-1;k<=1;k++)oval(k*5,-34+Math.abs(k)*2,1.8,2.1,'#ff9aaa')
   end()
  }
- if(winter)santaHat(idle?a:sin(t*12)*.5+Math.max(-1,Math.min(1,v/800)))
+ if(winter)santaHat(idle?a:sin(t*12)*.5+Math.max(-1,Math.min(1,player.v/800)))
  if(outfit===5){
   at(winter?18:-17,winter?-100:-97,winter?.25:-.23)
   path('M-16 5 L-22 -15 L-9 -8 L0 -23 L9 -8 L22 -15 L16 5Z',gold,ink,3)
@@ -262,7 +262,7 @@ function snowfall(){
   c.beginPath()
   for(let i=0;i<limit;i+=step){
    const k=i*3+layer
-   const x=((k*971.7+24*sin(k+t*.86)-t*(9+layer*8)-dist*(.09+.13*layer))%span+span)%span-50
+   const x=((k*971.7+24*sin(k+t*.86)-t*(9+layer*8)-player.dist*(.09+.13*layer))%span+span)%span-50
    const y=(k*143.91+t*(35+layer*26+drift[k]))%(Y+10)-5
    if(bitmapSnow)c.drawImage(snowImage,layer*36,0,36,36,x-6,y-6,12,12)
    else{c.moveTo(x+r,y);c.arc(x,y,r,0,PI*2)}
@@ -273,20 +273,20 @@ function snowfall(){
 function sky(){
  c.clearRect(0,0,W,H)
  const extra=Math.max(W*1.05,H*1.78)-W
- const x=Math.round((-0.5-.44*sin(dist*.00026))*extra*scale)*S/scale
+ const x=Math.round((-0.5-.44*sin(player.dist*.00026))*extra*scale)*S/scale
  if(x!==lastSkyX){
   bg.style.transform='translate3d('+x+'px,0,0)'
   lastSkyX=x
  }
  if(winter&&snowLevel!==2&&!gentle)snowfall()
  if(blossom&&petalsOn&&!gentle)for(let i=0;i<36;i++){
-  const x=((i*941-t*36-dist*.17)%W+W)%W
+  const x=((i*941-t*36-player.dist*.17)%W+W)%W
   oval(x+14*sin(i+t),((i*129+t*62)%Y),7,3,'#ff97bfbb',null,0,t+i)
  }
  if(!starsOn||gentle)return
  // Rotate prepared stars with one transform each, then restore the base scale.
  for(let i=0;i<(dream?42:24);i++){
-  const x=((i*319-dist*.23-t*17)%W+W)%W
+  const x=((i*319-player.dist*.23-t*17)%W+W)%W
   const y=(i*137)%(Y-50)+10*sin(t+i),size=.29+.15*sin(t*2+i)
   const a=cos(t+i)*scale*size,b=sin(t+i)*scale*size
   c.setTransform(a,b,-b,a,x*scale,y*scale)
@@ -317,14 +317,14 @@ function worldScene(){
  return
  }
  const skyRide=run.rescue?.sky
- at(0,skyRide?0:Math.max(0,z+230-Y)-lakeLift())
+ at(0,skyRide?0:Math.max(0,player.z+230-Y)-lakeLift())
  for(const cl of clouds){
   const [a,b,h,kind]=cl
-  if(a-dist>W||cl.broken||X+a-dist>W+12||X+b-dist< -24)continue
-  const x=X+a-dist+(cl.timer&&!gentle?sin(t*60)*5:0),y=Y-h
+  if(a-player.dist>W||cl.broken||X+a-player.dist>W+12||X+b-player.dist< -24)continue
+  const x=X+a-player.dist+(cl.timer&&!gentle?sin(t*60)*5:0),y=Y-h
   cloudPlatform(x,y,b-a)
   if(dream){
-   const awake=dist>a-100&&dist<b+65
+   const awake=player.dist>a-100&&player.dist<b+65
    for(const k of [-1,1])oval(x+(b-a)/2+k*9,y+11,4,awake?5:1.2,ink)
    if(awake)star(x+b-a-30,y+14,.95,gold,t)
    else label('z',x+b-a-26,y+8,20)
@@ -336,19 +336,19 @@ function worldScene(){
    end()
   }else if(kind==='lift')label('↕',x+34,y+16,27,'#6550a0')
  }
- for(let [a,b,kind] of lands)if(a-dist<W&&X+a-dist<W+12&&X+b-dist> -12){
+ for(let [a,b,kind] of lands)if(a-player.dist<W&&X+a-player.dist<W+12&&X+b-player.dist> -12){
   if(kind==='mirror'){
    if(run.mirror?.start===a)drawLake()
-   else platform(X+a-dist,X+a-dist+Math.ceil(W))
-  }else platform(X+a-dist,X+b-dist)
+   else platform(X+a-player.dist,X+a-player.dist+Math.ceil(W))
+  }else platform(X+a-player.dist,X+b-player.dist)
  }
  if(mode==='demo'){
-  const beyond=X+run.level.finish+580-dist
+  const beyond=X+run.level.finish+580-player.dist
   if(beyond<W)platform(beyond,beyond+Math.ceil(W))
  }
  if(mode==='play'||mode==='pause'||mode==='demo')drawLevelGate()
  for(let o of items){
- let x=X+o.x-dist,y=Y-o.y
+ let x=X+o.x-player.dist,y=Y-o.y
  if(x>W+60||x< -60)continue
  if(o.kind==='berry')collectible(x,y+(gentle?0:4*sin(t*4+x/90)),.93,gentle?0:.15*sin(t*5),true)
  else if(['shield','magnet'].includes(o.kind))badge(o.kind,x,y+5*sin(t*4),1+.06*sin(t*5))
@@ -362,15 +362,15 @@ function worldScene(){
  for(let i=-1;i<=1;i++)oval(x+i*24,y-37,7,6,white)
  }else enemy(x,y,o.kind==='bird')
  }
- if(!skyRide&&z>=0&&lands.some(([a,b])=>dist>a&&dist<b))oval(X,Y,38,7,'#40682c50')
- const hop=run.finish?finishHop():skyRide&&run.rescue.time===1?Y+80:z
- if(shield)oval(X,Y-hop-54,61,64,'#56eaff44','#39c6ef',5)
+ if(!skyRide&&player.z>=0&&lands.some(([a,b])=>player.dist>a&&player.dist<b))oval(X,Y,38,7,'#40682c50')
+ const hop=run.finish?finishHop():skyRide&&run.rescue.time===1?Y+80:player.z
+ if(player.shield)oval(X,Y-hop-54,61,64,'#56eaff44','#39c6ef',5)
  if(run.trail.length>1&&!gentle){
   const colors=['#ff5679','#ffb03d','#fff68a','#63fabb','#69dcff','#bc85ff']
   c.save();c.globalAlpha=.78
   colors.forEach((color,i)=>{
    c.beginPath()
-   for(const [x,h] of run.trail)c.lineTo(X+x-dist,Y-h-50+i*6)
+   for(const [x,h] of run.trail)c.lineTo(X+x-player.dist,Y-h-50+i*6)
    paint(null,color,7)
   })
   end()
@@ -386,7 +386,7 @@ function worldScene(){
  }
  bunny(X,Y-hop,.89)
  kissHeart()
- if(shield)oval(X-37,Y-hop-95,12,4,white,null,0,-.8)
+ if(player.shield)oval(X-37,Y-hop-95,12,4,white,null,0,-.8)
  drawParticles()
  end()
  mirrorHud()
@@ -400,10 +400,10 @@ function worldScene(){
  anchored(0,0,hud)
  let y=118
  for(let kind of ['shield','magnet']){
-  if(kind==='shield'?!shield:!magnet)continue
+  if(kind==='shield'?!player.shield:!player.magnet)continue
   pill(106,y,160,45)
   badge(kind,53,y,.69)
-  label(kind==='shield'?'Shield':'Magnet '+Math.ceil(magnet)+'s',125,y,20)
+  label(kind==='shield'?'Shield':'Magnet '+Math.ceil(player.magnet)+'s',125,y,20)
   y+=56
  }
  end()

@@ -32,13 +32,13 @@ function changeLook(){
 }
 function reward(text){
  toast=text;toastTime=1.6
- burst(dist,z+64,gold,14)
+ burst(player.dist,player.z+64,gold,14)
  note(784,.18,784,.06,.05);note(1047,.28,1047,.07,.17)
 }
 
 function collect(item){
  const earnProgress=mode==='play'&&!benchmark
- const result=rewardRules.collectBerry({combo:run,longest:run.longest,count,life,total,earnProgress})
+ const result=rewardRules.collectBerry({combo:run,longest:run.longest,count,life:player.life,total,earnProgress})
  Object.assign(run,result.combo)
  run.longest=result.longest
  if(result.multiplierChanged){
@@ -55,7 +55,7 @@ function collect(item){
  const {bonus,unlockedOutfit}=result
  let message=''
  if(bonus){
-  life+=bonus.hearts
+  player.life+=bonus.hearts
   points+=bonus.points
   message=bonus.hearts?'+1 heart':'+'+bonus.points+' points'
  }

@@ -9,8 +9,8 @@ const source=['reward-rules','outfit-store','rewards']
 function game(localStorage,options={}){
  const context=vm.createContext({
   localStorage,mode:'play',benchmark:false,pink:'pink',gold:'gold',
-  run:{longest:0,chain:0,fever:false,mult:1},count:49,life:2,points:0,
-  burst(){},note(){},pickupEffect(){},dist:0,z:0,...options
+  run:{longest:0,chain:0,fever:false,mult:1},count:49,player:{life:2,dist:0,z:0},points:0,
+  burst(){},note(){},pickupEffect(){},...options
  })
  vm.runInContext(source,context)
  return expression=>vm.runInContext(expression,context)
@@ -28,7 +28,7 @@ test('combined rewards update the display and save the new outfit',()=>{
  const read=game(storage)
  read('collect({x:0,y:0})')
  assert.equal(read('toast'),'Mint outfit!  +1 heart')
- assert.equal(read('life'),3)
+ assert.equal(read('player.life'),3)
  assert.equal(read('points'),10)
  assert.equal(read('outfit'),1)
  assert.equal(storage.popTotal,100)
@@ -55,7 +55,7 @@ test('blocked storage still allows in-memory progress',()=>{
  read('collect({x:0,y:0})')
  assert.equal(read('total'),1)
  assert.equal(read('outfit'),0)
- assert.equal(read('life'),3)
+ assert.equal(read('player.life'),3)
 })
 
 test('demo and benchmark never write progress',()=>{
@@ -67,6 +67,6 @@ test('demo and benchmark never write progress',()=>{
   assert.equal(writes,0)
   assert.equal(read('total'),0)
   assert.equal(read('count'),50)
-  assert.equal(read('life'),2)
+  assert.equal(read('player.life'),2)
  }
 })

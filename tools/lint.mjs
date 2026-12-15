@@ -34,6 +34,7 @@ const browser={...globals.browser,...globals.node,advanceTime:'readonly',render_
 for(const v of linter.getSourceCode()?.scopeManager.globalScope.variables||[]){
  if(v.defs.length)browser[v.name]='writable'
 }
+for(const key of ['dist','z','v','jumps','life','inv','speed','hit','shield','magnet','queued'])browser[key]='writable'
 check(['tools/sw-template.js'],{...globals.serviceworker,VERSION:'readonly',FILES:'readonly'})
 for(const file of fs.globSync(['tools/*.cjs','test/*.cjs','test/browser/*.cjs'])){
  const usesPage=/^(test\/browser\/|tools\/(icons|og-image|route-preview)\.cjs$)/.test(file.replaceAll('\\','/'))

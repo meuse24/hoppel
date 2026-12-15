@@ -9,11 +9,11 @@ function beginLevel(number,start){
 }
 function finishLevel(){
  const level=run.level
- const bonus=levelReward(level,life)
+ const bonus=levelReward(level,player.life)
  if(level.friends&&!benchmark&&mode==='play')rememberFamily()
  const reunion=mode!=='demo'&&level.friendGoal&&level.friends===level.friendGoal?2.5:0
  const duration=(level.number<=2?4.5:2.9)+reunion
- run.finish={time:0,duration,reunion,bonus,arrivals:0,height:Math.max(0,z)}
+ run.finish={time:0,duration,reunion,bonus,arrivals:0,height:Math.max(0,player.z)}
  if(reunion&&unlockLook(3))run.finish.honey=true
  points+=bonus.total
  if(!benchmark&&mode==='play'){
@@ -27,7 +27,7 @@ function finishLevel(){
    prepareWorldPreview(f,world)
   }
  }
- queued=0
+ player.queued=0
  run.smile=.65
  if(mode!=='demo')gateSound()
 }
@@ -48,7 +48,8 @@ function updateFinish(dt){
  if(run.level.number===10&&unlockLook(5))reward('Golden Bunny unlocked!')
  run.level.available=routeBerries.get(run.level.number)||0
  routeBerries.delete(level.number)
- z=v=jumps=hit=run.flip=0
+ resetMotion()
+ run.flip=0
  run.support=null
  run.trail.length=0
 }

@@ -25,14 +25,14 @@ function startFriends(){
 function loseFriend(){
  if(!run.level.friends)return
  run.level.friends--
- run.waiting.push({x:Math.min(run.level.finish-35,dist+speed*.98),y:175,lost:true})
+ run.waiting.push({x:Math.min(run.level.finish-35,player.dist+player.speed*.98),y:175,lost:true})
 }
 function updateFriends(){
  const l=run.level
  if(!l.friendGoal)return
  footIndex=(footIndex+1)%footprints.length
  const p=footprints[footIndex]
- p.y=z;p.flip=run.flip
+ p.y=player.z;p.flip=run.flip
  // Only choose perches once the terrain around the target is generated.
  while(run.found<l.friendGoal){
   const i=run.found
@@ -44,7 +44,7 @@ function updateFriends(){
    const end=l.lake==='late'?lake.start:l.finish
    x=l.start+(end-l.start)*.88*i/(l.friendGoal-1)
   }
-  if(x>dist+W+300)break
+  if(x>player.dist+W+300)break
   let y=31
   if(i&&!onLake){
    const perch=clouds.filter(a=>a[0]>l.start&&a[1]<l.finish&&Math.abs(a[1]-x)<480)
@@ -64,9 +64,9 @@ function updateFriends(){
   run.waiting.push({x,y})
  }
  for(let i=run.waiting.length-1;i>=0;i--){
-  const a=run.waiting[i],dx=a.x-dist
+  const a=run.waiting[i],dx=a.x-player.dist
   if(dx< -58){run.waiting.splice(i,1);continue}
-  if(Math.abs(dx)>55||Math.abs(a.y-z-40)>65)continue
+  if(Math.abs(dx)>55||Math.abs(a.y-player.z-40)>65)continue
   run.waiting.splice(i,1)
   l.friends++
   burst(a.x,a.y,'#ffadd8',10)
@@ -133,20 +133,20 @@ function drawFriends(reflected=false){
  if(run.finish&&l.friends&&(mode==='demo'||run.finish.time>.46))return
  if(!reflected){
   for(const a of run.waiting){
-   const x=X+a.x-dist,y=Y-a.y+24
+   const x=X+a.x-player.dist,y=Y-a.y+24
    if(x>W+50)continue
    oval(x,y-23,31,31,'#fff9dcbb',white,3)
    baby(x,y+(gentle?0:3*sin(t*5)),1.12,theme.id,0,false,true)
    label(a.lost?'!':'♥',x,y-80,26,pink,white,5)
   }
-  const home=(mode==='demo'?demoFamilyX()+147:X+88)+l.finish-dist
+  const home=(mode==='demo'?demoFamilyX()+147:X+88)+l.finish-player.dist
   if(home<W+60){
    at(home,Y,0,-1,1);baby(0,0,1.75,theme.id,0,!!l.friends,true);end()
   }
  }
  const spacing=Math.min(46,(X-38)/5)
  for(let i=l.friends;i>0;i--){
-  const lag=Math.round(i*spacing*120/speed)
+  const lag=Math.round(i*spacing*120/player.speed)
   const p=footprints[(footIndex+footprints.length-lag)%footprints.length]
   const angle=p.flip&&!gentle?2*PI*(1-p.flip/.46):0
   const hop=gentle?0:Math.abs(sin(t*11-i))*9

@@ -2,7 +2,7 @@ function wideLevelHud(){
  return run.chain&&W/hud>=940
 }
 function levelMeter(m){
- const l=run.level,p=levelRules.fraction(l,dist)
+ const l=run.level,p=levelRules.fraction(l,player.dist)
  const w=Math.min(334,W/Math.min(1.65,hud)-420)
  const width=Math.max(224,w)
  box(m-width/2,84,width,53,24,'#40244f',white,3)
@@ -24,7 +24,7 @@ const gateLights={
 }
 function drawLevelGate(){
  const f=run.finish
- const dx=run.level.finish-dist-(f&&!gentle?Math.min(1,f.time/.68)*95:0)
+ const dx=run.level.finish-player.dist-(f&&!gentle?Math.min(1,f.time/.68)*95:0)
  if(dx>W-X+250)return
  at(X+dx,Y+7)
  const size=velvet?456:425
@@ -195,7 +195,7 @@ function drawFinish(){
    const pop=gentle?0:Math.max(0,1-Math.abs(time-.65-i*.12)*7)
    star((i-1)*77,-107+(i===1?-10:0),3+pop*.8,i<b.stars?gold:'#84648f')
   }
-  const lines=[[pickup().title+'  '+l.berries+' / '+l.available,b.fruit],['Hearts  '+life,b.health],
+  const lines=[[pickup().title+'  '+l.berries+' / '+l.available,b.fruit],['Hearts  '+player.life,b.health],
    ['No damage',b.perfect],['Best combo  '+l.combo,b.chain]]
   if(l.friendGoal)lines.push([l.friends===l.friendGoal?'Full family!':'Friends  '+l.friends+' / '+l.friendGoal,b.family])
   lines.forEach(([text,n],i)=>{

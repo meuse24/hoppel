@@ -20,19 +20,19 @@ function mirrorCourse(l,demoStart){
 function mirrorLanding(){
  const m=run.mirror
  if(!m)return
- const target=m.hearts.find(h=>!h.hit&&Math.abs(h.x-dist)<m.pace*.16)
+ const target=m.hearts.find(h=>!h.hit&&Math.abs(h.x-player.dist)<m.pace*.16)
  if(!target)return
  target.hit=true
  m.kisses++
  m.glow=.62
  run.smile=.62
  points+=100
- burst(dist,30,pink,16)
+ burst(player.dist,30,pink,16)
  note(784,.19,988)
  note(1175,.3,1568,.07,.11)
  if(m.kisses===3){
   const message=unlockLook(4)?'Sky outfit!':'3 kisses!'
-  if(life<rewardRules.maxLife){life++;reward(message+'  +1 heart')}
+  if(player.life<rewardRules.maxLife){player.life++;reward(message+'  +1 heart')}
   else{points+=500;reward(message+'  +500')}
  }
 }
@@ -40,22 +40,22 @@ function updateMirror(dt){
  const m=run.mirror
  if(!m)return
  m.glow=Math.max(0,m.glow-dt)
- if(!m.farewell&&dist>m.end-35){
+ if(!m.farewell&&player.dist>m.end-35){
   m.farewell=true
-  burst(dist,-.65*z-42,'#94faff',16)
+  burst(player.dist,-.65*player.z-42,'#94faff',16)
   note(1047,.25,1568,.04)
  }
- if(dist<m.start||dist>m.end)return
+ if(player.dist<m.start||player.dist>m.end)return
  for(const gem of m.gems){
-  if(gem.hit||Math.abs(dist-gem.x)>34||Math.abs(z+40-gem.y)>48)continue
+  if(gem.hit||Math.abs(player.dist-gem.x)>34||Math.abs(player.z+40-gem.y)>48)continue
   gem.hit=true;m.crystals++;points+=30
   note(920+55*(m.crystals%6),.17,1420,.04)
-  burst(dist,-.65*gem.y,'#84ffff',5)
+  burst(player.dist,-.65*gem.y,'#84ffff',5)
  }
 }
 function lakeLift(){
  const m=run.mirror
- return m?Math.max(0,Math.min(1,(dist-m.start+340)/340,(m.end+340-dist)/340))*127:0
+ return m?Math.max(0,Math.min(1,(player.dist-m.start+340)/340,(m.end+340-player.dist)/340))*127:0
 }
 function jewel(x,y){
  at(x,y,0,.92)
@@ -118,7 +118,7 @@ function lakeWater(light,dark){
   lakeLayers.set('water',img)
  }
  const m=c.getTransform()
- const x=Math.round((((-dist*.19)%span+span)%span-150)*scale+m.e)
+ const x=Math.round((((-player.dist*.19)%span+span)%span-150)*scale+m.e)
  const y=Math.round(Y*scale+m.f)
  c.save();c.resetTransform()
  if(x>0)c.drawImage(img,x-img.width,y)
@@ -127,8 +127,8 @@ function lakeWater(light,dark){
 }
 function drawLake(){
  const m=run.mirror
- if(!m||m.start-dist>W-X||m.end-dist< -X)return
- const left=X+m.start-dist,right=X+m.end-dist
+ if(!m||m.start-player.dist>W-X||m.end-player.dist< -X)return
+ const left=X+m.start-player.dist,right=X+m.end-player.dist
  const [light,dark]=winter?['#58cce1','#36358d']:blossom?['#f88bba','#703d86']:
   dream?['#9b93ff','#352472']:velvet?['#a041ad','#230d42']:['#ff809b','#8b1757']
  c.save()
@@ -137,7 +137,7 @@ function drawLake(){
  const ripples=winter||velvet
  if(ripples)c.beginPath()
  for(let i=0;i<32;i++){
-  const x=((i*317-dist*.52)%W+W)%W,y=Y+25+i*79%270
+  const x=((i*317-player.dist*.52)%W+W)%W,y=Y+25+i*79%270
   if(blossom)oval(x,y,5,11,'#ffd7e8aa',null,0,i+t)
   else if(ripples)c.roundRect(x,y,40+i%5*20,3,2)
   else if(dream){at(x,y,i+t,.65);c.drawImage(starImage,-14,-14,28,28);end()}
@@ -146,11 +146,11 @@ function drawLake(){
  if(ripples)paint('#ffffff3b')
  box(left,Y-6,right-left,12,6,white,light,3)
  for(const gem of m.gems){
-  const x=X+gem.x-dist
+  const x=X+gem.x-player.dist
   if(!gem.hit&&x> -30&&x<W+30)jewel(x,Y+.65*gem.y)
  }
  for(const h of m.hearts){
-  const x=X+h.x-dist
+  const x=X+h.x-player.dist
   if(h.hit||x< -100||x>W+550)continue
   const w=m.pace*.16
   box(x-w,Y-7,2*w,14,7,pink,white,3)
@@ -169,7 +169,7 @@ function drawLake(){
  drawFriends({left,right})
  end()
  if(X>left-60&&X<right+60){
-  at(X,Y+.65*z,0,.81,-.81)
+  at(X,Y+.65*player.z,0,.81,-.81)
   c.globalAlpha=.88
   bunny(0,0,.89,false,true)
   end()
@@ -188,16 +188,16 @@ function kissHeart(){
 }
 function mirrorHud(){
  const m=run.mirror
- if(!m||dist<m.start-270||dist>m.end)return
+ if(!m||player.dist<m.start-270||player.dist>m.end)return
  const s=Math.min(hud,1.4)
  at(W/2,mode==='demo'?180*s:H-32*s,0,s)
  pill(0,0,350,46,'#301943')
- if(dist<m.start+m.pace*1.25)label('Jump at ↑  •  Land on ♥',0,0,23,white)
+ if(player.dist<m.start+m.pace*1.25)label('Jump at ↑  •  Land on ♥',0,0,23,white)
  else{
   jewel(-139,0)
   label(m.crystals,-99,0,23,white)
   label('♥ '+m.kisses+' / 3',-2,0,23,'#ffb0ca')
-  label(Math.ceil((m.end-dist)/m.pace)+'s',121,0,23,white)
+  label(Math.ceil((m.end-player.dist)/m.pace)+'s',121,0,23,white)
  }
  end()
 }

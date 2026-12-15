@@ -90,7 +90,7 @@ function results(){
  }else{
   label('Best combo '+run.longest+'   •   Top 10 needs '+(scores[9].points+1),m,h-65,23)
  }
- const percent=Math.min(99,Math.floor(levelRules.fraction(run.level,dist)*100))
+ const percent=Math.min(99,Math.floor(levelRules.fraction(run.level,player.dist)*100))
  label('Level '+run.level.number+'   •   '+percent+'%   '+(percent>=90?'So close!':stageTitle(run.level)),m,h+13,23,theme.color)
  label(nextGoal(),m,h+41,18)
  if(submission){
@@ -116,7 +116,7 @@ async function exitGame(){
  mode='bye';music=unlocked=credit=false
  song.pause();song.currentTime=0
  if(ctx){ctx.close().catch(()=>{});ctx=null}
- hit=inv=v=0
+ player.hit=player.inv=player.v=0
  coinPointer=displayPointer=null
  try{screen.orientation?.unlock?.()}catch{}
  lockState='idle'
@@ -239,7 +239,7 @@ function drawLostHeart({slot,time}){
 function scoreHud(m,skipScore=false){
  anchored(0,0,hud)
  pill(106,56,162,52)
- for(let i=0;i<rewardRules.maxLife;i++){heartSlot(i);path(heartShape,i<life?pink:'#dbcbd7');end()}
+ for(let i=0;i<rewardRules.maxLife;i++){heartSlot(i);path(heartShape,i<player.life?pink:'#dbcbd7');end()}
  end();anchored(m,0,Math.min(1.65,hud))
  if(!skipScore)label(visibleScore(),m,58,47,ink,white,9)
  if(mode==='demo'){
@@ -251,7 +251,7 @@ function scoreHud(m,skipScore=false){
   const interval=rewardRules.bonusInterval
   const progressCount=count%interval
   const target=interval-progressCount
-  const bonus=rewardRules.bonusFor(life,count+target)
+  const bonus=rewardRules.bonusFor(player.life,count+target)
   label(target+' left',m-22,114,21)
   label(bonus.hearts?'+1 heart':'+'+bonus.points,m+62,114,18,pink)
   box(m-91,135,182,9,5,'#eedcea')
@@ -324,7 +324,7 @@ function drawScene(){
  }else{
  if(cacheHud){
   // The score changes every frame and is drawn from its own small cache.
-  const key=mode+'-'+life+'-'+count+'-'+!!run.chain
+  const key=mode+'-'+player.life+'-'+count+'-'+!!run.chain
   if(hudKey!==key){
    c=hudCtx
    try{
@@ -351,7 +351,7 @@ function drawScene(){
  }
  if(toastTime>0&&mode==='play'&&!run.finish){
    c.save();c.globalAlpha=Math.min(1,toastTime*4)
-   if(run.level.finish-dist<1100&&W/hud>=940){
+   if(run.level.finish-player.dist<1100&&W/hud>=940){
     const edge=W/(2*Math.min(hud,1.65))
     label(toast,m+edge-128,155,Math.min(24,365/toast.length),'#882563',white,7)
    }else label(toast,m,run.chain&&!wideLevelHud()?275:232,27,'#882563',white,8);end()
@@ -391,7 +391,7 @@ function button(x,y,text,coin=false){
 function arcade(home){
  const m=mid()
  if(!home){
-  const lake=run.mirror&&dist>=run.mirror.start-270&&dist<=run.mirror.end
+  const lake=run.mirror&&player.dist>=run.mirror.start-270&&player.dist<=run.mirror.end
   const caption=run.finish?'Family reunited!':lake?'Mirror Magic':'Hoppel Express'
   const y=lake?243*Math.min(1.4,hud):185*Math.min(1.65,hud)
   pill(m,y,324,44,ink)

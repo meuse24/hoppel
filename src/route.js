@@ -98,7 +98,7 @@ function countRouteBerries(first){
  if(n===run.level.number)run.level.available=available
 }
 function extend(){
- while(routeLevel&&lands.at(-1)[1]<dist+W+800){
+ while(routeLevel&&lands.at(-1)[1]<player.dist+W+800){
   let id=sectionIndex
   if(sectionIndex>=4){
    // Draw without replacement. Keep similar jumps apart across cycles.

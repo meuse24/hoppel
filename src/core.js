@@ -258,6 +258,6 @@ function paintBerry(){
  oval(-12,-7,4,2,white,null,0,-.7)
  path('M-16 -14 Q-11 -22 -4 -19 Q1 -32 5 -19 Q15 -20 16 -14 L6 -13 Q1 -2 -3 -13Z','#91df47','#356f45',2.6)
 }
-let mode='home',t=0,dist,z,v,jumps,life,inv,points,count,items,lands,speed,hit,deadAt=0
+let mode='home',t=0,points,count,items,lands,deadAt=0
 let best=0,mute=false,ctx
 try{best=+localStorage.popBest2||0;mute=localStorage.popMute==='true'}catch{}

@@ -10,7 +10,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 | --- | --- | --- |
 | 1. Verhalten absichern | Reproduzierbare Tests für Treffer, Schild, Sprung, Lücke und letztes Herz laufen bereits auf dem Ausgangscode. Referenzlauf und Bilder sichern. | Abgeschlossen |
 | 2. Schaden und Wolkenfahrt | Reine Regeln entscheiden über Kontakte, Herzabzug und Flugverlauf. Die Spielsteuerung wendet sie an. Kein doppelter Abzug, unveränderte Zeiten und Punkte. | Abgeschlossen |
-| 3. Spielzustand bündeln | Position, Geschwindigkeit, Sprünge, Herzen und Schutz schrittweise in einem Spielerzustand führen. Reset und Levelwechsel prüfen. | Folgearbeit |
+| 3. Spielzustand bündeln | Position, Geschwindigkeit, Sprünge, Herzen und Schutz schrittweise in einem Spielerzustand führen. Reset und Levelwechsel prüfen. | Abgeschlossen |
 | 4. Spielphasen vereinheitlichen | Spiel, Pause, Ziel, Abschied und Ergebnis mit expliziten Übergängen steuern. Demo und Neustart separat testen. | Folgearbeit |
 | 5. Darstellung und Ton | Effekte, Audio und HUD aus Spielereignissen ableiten. Simulation ohne Zeichen- und Audiofunktionen testen. | Folgearbeit |
 | 6. Module und Verzeichnisse | Abhängigkeiten über ES-Module ausdrücken. Zuerst lokale Startwege, Build, Linter, Testserver und Offline-Cache zusammen prüfen. | Folgearbeit |
@@ -33,6 +33,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 - Nach dem Umbau bestehen 34 Node-Tests. Der Referenzlauf endet in denselben Schritten mit identischer Punktzahl und Sammelmenge. Kollisionen, Begleiter, Spiegelsee, Kombos und Release-Start wurden zusätzlich im Browser geprüft. Alle fünf Benchmark-Varianten erreichen den erwarteten Spielzustand. Lint und Release-Build bestehen.
 - Etappe 2 ist in `c27a1b2` gesichert. Die Browserprüfungen für den Demomodus, zwölf Level, Tore, Pause und gespeicherte Fortschritte bestehen ebenfalls.
 - Beim ersten Vergleich mit gebündelten Simulationsschritten stimmten 132 von 135 Referenzen überein. Abweichungen gab es bei Cherry Blossom auf dem Desktop am Startbildschirm und in der Demo. Mit der ursprünglichen Aufrufreihenfolge stimmten alle neun Referenzen dieses Profils überein. Die Ursache der vorübergehenden Abweichung ist nicht abschließend geklärt.
+- Etappe 3 bündelt Bewegung, Herzen, Schutz und Sprungpuffer in `player`. `resetMotion()` behält beim Levelwechsel Herzen und Power-ups. 35 Node-Tests, zwölf Level, Kollisionen, Lint, Build und Start im Browser bestanden.
 
 ## Nächster Schritt
 

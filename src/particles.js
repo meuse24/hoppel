@@ -39,7 +39,7 @@ function updateParticles(dt){
 
 function drawParticles(){
  for(const p of dust){
-  const x=X+p.x-dist,y=Y-p.y
+  const x=X+p.x-player.dist,y=Y-p.y
   if(x< -14||x>W+14)continue
   if(p.shape==='christmas'){
    at(x,y,p.life*6,p.life*2)
