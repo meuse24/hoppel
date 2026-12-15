@@ -1,0 +1,29 @@
+# Refactoring von Hoppelpop
+
+Stand 15. Dezember 2026 · Ausgangspunkt `ef9770a`
+
+## Ziel und Umfang
+
+Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Umsetzungsblock umfasst die vereinbarten Etappen 1 und 2. Den Ablauf von Rettung und Abschied behandeln wir dabei als ersten kleinen Zustandsautomaten. Jede Etappe erhält einen eigenen Commit und einen Eintrag in diesem Protokoll.
+
+| Etappe | Ergebnis und Abnahmekriterium | Stand |
+| --- | --- | --- |
+| 1. Verhalten absichern | Reproduzierbare Tests für Treffer, Schild, Sprung, Lücke und letztes Herz laufen bereits auf dem Ausgangscode. Referenzlauf und Bilder sichern. | Geplant |
+| 2. Schaden und Wolkenfahrt | Reine Regeln entscheiden über Kontakte, Herzabzug und Flugverlauf. Die Spielsteuerung wendet sie an. Kein doppelter Abzug, unveränderte Zeiten und Punkte. | Geplant |
+| 3. Spielzustand bündeln | Position, Geschwindigkeit, Sprünge, Herzen und Schutz schrittweise in einem Spielerzustand führen. Reset und Levelwechsel prüfen. | Folgearbeit |
+| 4. Spielphasen vereinheitlichen | Spiel, Pause, Ziel, Abschied und Ergebnis mit expliziten Übergängen steuern. Demo und Neustart separat testen. | Folgearbeit |
+| 5. Darstellung und Ton | Effekte, Audio und HUD aus Spielereignissen ableiten. Simulation ohne Zeichen- und Audiofunktionen testen. | Folgearbeit |
+| 6. Module und Verzeichnisse | Abhängigkeiten über ES-Module ausdrücken. Zuerst lokale Startwege, Build, Linter, Testserver und Offline-Cache zusammen prüfen. | Folgearbeit |
+| 7. Vergleich und Leistung | Nach jeder Etappe Tests ausführen. Vor Abschluss Bildvergleich, reproduzierbaren Lauf, Benchmark und Release-Build prüfen. | Laufend |
+
+## Verbindliches Spielverhalten
+
+- Die Reihenfolge der Kontakte bleibt erhalten. Ein gerade aufgesammelter Schild wirkt sofort. Ein Sprung auf einen Gegner gibt 50 Punkte.
+- Ein direkter Treffer kostet ein Herz, setzt die Kombo zurück und gewährt 1,3 Sekunden Schutz. Der Schild fängt einen Treffer ab und schützt 1,4 Sekunden.
+- Bei einer Lücke bleiben Schild und Sammelobjekte erhalten. Das Herz zerbricht nach der Wolkenfahrt. Die Rückkehr dauert 0,95 Sekunden und gewährt 1,05 Sekunden Schutz vor dem nächsten Treffer.
+- Beim letzten Herz fliegt der Hase 1,8 Sekunden aus dem Bild. Beim Gegnerkontakt fällt das Herz sofort weg, bei der Lücke am Ende. Die Ergebnisanzeige folgt genau einmal. Während des Abschieds bleiben Strecke und Überlebenszeit stehen.
+- Die Simulation bleibt bei 120 Hz. Speicherschlüssel, Punktesystem, Eingaben, Darstellung und Release-Format bleiben im ersten Block unverändert.
+
+## Fortschritt
+
+- Vorarbeit abgeschlossen. Wolkenrettung, Herzbruch und Abschied sind in `ef9770a` gesichert.
