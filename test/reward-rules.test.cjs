@@ -1,10 +1,6 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
-const fs=require('node:fs')
-const vm=require('node:vm')
-
-// Execute the same classic script as the game, without DOM or game globals.
-const rules=vm.runInNewContext(fs.readFileSync('src/reward-rules.js','utf8')+'\nrewardRules')
+const {rewardRules:rules}=require('../src/domain/reward-rules.js')
 const start=Object.freeze({
  combo:rules.emptyCombo,longest:0,count:0,life:3,total:0,earnProgress:true
 })

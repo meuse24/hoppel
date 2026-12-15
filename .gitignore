@@ -9,6 +9,7 @@ ftp.txt
 # Abhängigkeiten und erzeugte Dateien
 node_modules/
 dist/
+/game.dev.js
 *.log
 *.zip
 __pycache__/

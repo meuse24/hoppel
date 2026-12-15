@@ -2,8 +2,9 @@ const fs=require('node:fs'),crypto=require('node:crypto')
 const js=require('terser'),html=require('html-minifier-terser')
 const {assets,sourcePath,releasePaths}=require('./assets.cjs')
 async function build(){
- const {page:template,scripts,block}=require('./game-scripts.cjs')
- const source=scripts.filter(file=>file!=='src/debug.js').map(file=>fs.readFileSync(file,'utf8')).join(';\n').replace(/^window\.(?:advanceTime|render_game_to_text)=.*$/gm,'')
+ const {page:template,block,bundle,writeDevelopment}=require('./game-scripts.cjs')
+ await writeDevelopment()
+ const source=await bundle(false)
  const {code}=await js.minify(releasePaths(source),{toplevel:true,compress:{passes:2},format:{comments:false}})
  const id=crypto.createHash('sha256').update(code).digest('hex').slice(0,12)
  const script='./game.js?v='+id

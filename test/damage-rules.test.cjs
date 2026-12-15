@@ -1,8 +1,6 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
-const fs=require('node:fs')
-const vm=require('node:vm')
-const rules=vm.runInNewContext(fs.readFileSync('src/damage-rules.js','utf8')+'\n;damageRules')
+const {damageRules:rules}=require('../src/domain/damage-rules.js')
 
 test('only a descending contact from above can stomp, even during protection',()=>{
  const {contact}=rules

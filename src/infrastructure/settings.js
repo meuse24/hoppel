@@ -1,0 +1,43 @@
+import {session} from '../application/session.js'
+import {benchmark,theme} from '../presentation/core.js'
+import {prefs,ui} from './preferences.js'
+
+// Stored preferences, music and sound effects.
+const song=new Audio()
+song.preload='none'
+song.src=theme.music
+song.loop=true
+song.volume=.34
+const snowNames=['Full','Light','Off']
+try{prefs.mute=localStorage.popMute==='true'}catch{}
+// Preserve the previous combined preference until each control is changed.
+if(!benchmark)try{
+ const legacy=localStorage.skyEffects==='off'
+ const saved=snowNames.indexOf(localStorage.popSnow)
+ prefs.snowLevel=saved>=0?saved:legacy?2:0
+ prefs.starsOn=(localStorage.popStars??localStorage.skyEffects)!=='off'
+ prefs.petalsOn=(localStorage.popPetals??localStorage.skyEffects)!=='off'
+}catch{}
+try{prefs.music=localStorage.music!=='off';prefs.showFPS=localStorage.fps==='on'}catch{}
+function soundtrack(){
+ if(!prefs.music||document.hidden||session.mode==='pause')song.pause()
+ else if(ui.unlocked&&song.paused)song.play().catch(()=>{})
+}
+document.addEventListener('visibilitychange',soundtrack)
+function audio(){
+ const AudioEngine=window.AudioContext||window.webkitAudioContext
+ if(prefs.mute||!AudioEngine)return
+ try{
+  prefs.ctx??=new AudioEngine()
+  if(prefs.ctx.state==='suspended')prefs.ctx.resume()?.catch(()=>{})
+ }catch{prefs.ctx=null}
+}
+function note(freq,d=.13,to=freq,vol=.065,delay=0,type='sine'){
+ if(!prefs.ctx||prefs.mute||session.mode==='demo')return
+ const o=prefs.ctx.createOscillator(),g=prefs.ctx.createGain(),a=prefs.ctx.currentTime+delay
+ o.type=type;o.frequency.setValueAtTime(freq,a);o.frequency.exponentialRampToValueAtTime(to,a+d)
+ g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(vol,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d)
+ o.connect(g).connect(prefs.ctx.destination);o.start(a);o.stop(a+d)
+}
+
+export {audio,note,snowNames,song,soundtrack}

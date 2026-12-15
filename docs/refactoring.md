@@ -13,7 +13,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 | 3. Spielzustand bündeln | Position, Geschwindigkeit, Sprünge, Herzen und Schutz schrittweise in einem Spielerzustand führen. Reset und Levelwechsel prüfen. | Abgeschlossen |
 | 4. Spielphasen vereinheitlichen | Spiel, Pause, Ziel, Abschied und Ergebnis mit expliziten Übergängen steuern. Demo und Neustart separat testen. | Abgeschlossen |
 | 5. Darstellung und Ton | Effekte, Audio und HUD aus Spielereignissen ableiten. Simulation ohne Zeichen- und Audiofunktionen testen. | Abgeschlossen |
-| 6. Module und Verzeichnisse | Abhängigkeiten über ES-Module ausdrücken. Zuerst lokale Startwege, Build, Linter, Testserver und Offline-Cache zusammen prüfen. | Folgearbeit |
+| 6. Module und Verzeichnisse | Abhängigkeiten über ES-Module ausdrücken. Zuerst lokale Startwege, Build, Linter, Testserver und Offline-Cache zusammen prüfen. | Abgeschlossen |
 | 7. Vergleich und Leistung | Nach jeder Etappe Tests ausführen. Vor Abschluss Bildvergleich, reproduzierbaren Lauf, Benchmark und Release-Build prüfen. | Laufend |
 
 ## Verbindliches Spielverhalten
@@ -36,9 +36,14 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 - Etappe 3 bündelt Bewegung, Herzen, Schutz und Sprungpuffer in `player`. `resetMotion()` behält beim Levelwechsel Herzen und Power-ups. 35 Node-Tests, zwölf Level, Kollisionen, Lint, Build und Start im Browser bestanden.
 - Etappe 4 regelt Moduswechsel über `enterMode()` und unterscheidet Lauf, Rettung, Abschied und Ziel über `runPhase()`. Die erneute Demo während eines laufenden Spiels wurde korrigiert. 36 Node-Tests und Browserprüfungen für Demo, Pause, Neustart, Rangliste, Kollisionen und Levelwechsel bestanden.
 - Etappe 5 trennt die Darstellung von Spiegelsee und Begleitern von der Spiellogik. Synchrones Feedback hält die Reihenfolge von Effekten und Tönen stabil. Die Tests simulieren Treffer und Abschied ohne Canvas oder Audio. 37 Node-Tests, zwölf Level, fünf Welten, Browserstart und Referenzlauf bestanden.
+- Etappe 6 ordnet die Skripte als ES-Module in `src/domain/`, `src/application/`, `src/infrastructure/`, `src/input/` und `src/presentation/` ein. Die Spielsteuerung erhält Browserdienste und Effekte über `connectGame()` in `src/application/runtime.js`. Gemeinsamer Laufzustand liegt in `src/application/session.js`. Build, Linter und Testserver sind angepasst.
+- Die Node-Tests laden die Module jetzt direkt statt zusammengefügter Skripte. `test/damage.test.cjs` führt `reset()` und `tick()` auf einer festen Teststrecke aus. Die Testfälle und Erwartungswerte bleiben gleich. Die Effektfolge beim letzten Treffer prüft nur noch `hit,ride,gameOver`, weil `resetParticles` aus der Vorbereitung stammt. Der Journaltest stellt nach dem Laden die Testuhr über `calendar()` ein. Alle 37 Node-Tests und Lint bestehen.
+- Prüfung von Etappe 6. Der Release-Build läuft. Der Testserver liefert `game.dev.js` aus, der Release-Start über `file://` funktioniert. Offline-Cache, Aktualisierung und Fehlerfall im Service Worker bestehen. Im Browser bestehen außerdem Kollisionen, Partikel, zwölf Level, Hilfe, Karte, Easter Egg, Benchmark, Start, Demo, Kombos, Rangliste, Ziele, Begleiter, Sammelobjekte, Outfits, Strecken, Balance, Layouts, Welten, Himmel, Auflösung, Highscore-Netzwerk und Querformat. In `resolution-test.cjs` ist der Quellpfad auf `src/presentation/core.js` angepasst.
+- Der Bildvergleich gegen den Stand `7b0b6f8` ergibt in allen 135 Aufnahmen dasselbe Bild, denselben Spielzustand und denselben Hintergrund. Die lokale Datei `test/parity-baseline.json` passt schon zu `7b0b6f8` nicht mehr und muss für Etappe 7 neu aufgezeichnet werden.
+- `play.cjs`, `exit-test.cjs` und `render-recovery.cjs` schlagen auf `7b0b6f8` an derselben Stelle fehl wie nach dem Umbau. `play.cjs` erwartet das Mint-Outfit nach 50 statt 100 Sammelobjekten. `exit-test.cjs` wartet vergeblich auf Vollbild und Musik. `render-recovery.cjs` meldet eine geänderte Pixelstelle im Blossom-Cache. Die Tests für Gerät und Emulator (`phone`, `android`) sowie gegen die Online-Stufe (`shared-test`) liefen nicht.
 
 ## Nächster Schritt
 
-Die Etappen 3 bis 6 folgen auf den veröffentlichten Stand `9900116`. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
+Etappe 7 abschließen. Bildreferenz auf dem gesicherten Stand neu aufzeichnen, Referenzlauf und Benchmark prüfen und die drei älteren Browsertests korrigieren. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
 
 Für jeden weiteren Block den Ausgangsstand sichern und die Prüfergebnisse hier ergänzen. Die versionierten Tests laufen mit `npm test`. Die lokalen Playwright-Prüfungen sind in `test/README.md` beschrieben. Vor und nach Änderungen dieselbe Taktung und dieselbe Browserversion verwenden.

@@ -1,0 +1,134 @@
+import {player} from '../application/player.js'
+import {run,session} from '../application/session.js'
+import {bunny} from './characters.js'
+import {H,W,X,Y,at,blossom,box,c,cacheCanvas,canvas,dream,end,grad,hud,label,oval,paint,path,pill,pink,scale,sprite,theme,useContext,velvet,white,winter} from './core.js'
+import {drawFriends} from './friends-view.js'
+import {starImage} from './sky.js'
+
+function lakeLift(){
+ const m=run.mirror
+ return m?Math.max(0,Math.min(1,(player.dist-m.start+340)/340,(m.end+340-player.dist)/340))*127:0
+}
+function jewel(x,y){
+ at(x,y,0,.92)
+ sprite('jewel',-23,-20,46,42,paintJewel)
+ end()
+}
+function paintJewel(){
+ path('M-19 -5 L-10 -16 H10 L19 -5 L0 18Z','#31ddff','#302458',4)
+ path('M-18 -5 H18 L0 17Z','#5381ef')
+ path('M-8 -5 L0 -15 L8 -5 L0 16Z','#90ffff')
+ path('M-16 -5 L-9 -14 H8 L-7 -5Z',white)
+}
+// Both bunnies bend towards the surface. The nose is anchored to the waterline.
+// Gradient and light rays repeat every W+300 units. One opaque strip replaces
+// a gradient fill and up to 18 translucent shapes per frame.
+const lakeLayers=new Map()
+function lakeWater(light,dark){
+ const span=W+300,key=[theme.id,W,H,scale].join('|')
+ let img=lakeLayers.get('water')
+ if(img?.key!==key){
+  img=cacheCanvas(lakeLayers,'water');img.key=key
+  // The camera lifts the world by at most 127 units over the lake.
+  const h=H-Y+140
+  img.width=Math.round(span*scale);img.height=Math.ceil(h*scale)
+  const previous=c
+  useContext(img.getContext('2d'))
+  c.scale(img.width/span,scale);c.lineJoin=c.lineCap='round'
+  try{
+   c.fillStyle=grad(0,light,dark,300);c.fillRect(0,0,span,h)
+   for(let i=0;i<9;i++)for(const shift of [-span,0,span]){
+    at(i*311%span+shift,0)
+    path('M0 0 L-105 285 L88 0Z','#ffffff10')
+    if(winter)path('M-140 0 Q-50 30 0 145 Q80 17 130 0Z','#b6faff26')
+    end()
+   }
+  }finally{useContext(previous)}
+  lakeLayers.set('water',img)
+ }
+ const m=c.getTransform()
+ const x=Math.round((((-player.dist*.19)%span+span)%span-150)*scale+m.e)
+ const y=Math.round(Y*scale+m.f)
+ c.save();c.resetTransform()
+ if(x>0)c.drawImage(img,x-img.width,y)
+ if(x<canvas.width)c.drawImage(img,x,y)
+ c.restore()
+}
+function drawLake(){
+ const m=run.mirror
+ if(!m||m.start-player.dist>W-X||m.end-player.dist< -X)return
+ const left=X+m.start-player.dist,right=X+m.end-player.dist
+ const [light,dark]=winter?['#58cce1','#36358d']:blossom?['#f88bba','#703d86']:
+  dream?['#9b93ff','#352472']:velvet?['#a041ad','#230d42']:['#ff809b','#8b1757']
+ c.save()
+ c.beginPath();c.rect(left,Y-100,right-left,H);c.clip()
+ lakeWater(light,dark)
+ const ripples=winter||velvet
+ if(ripples)c.beginPath()
+ for(let i=0;i<32;i++){
+  const x=((i*317-player.dist*.52)%W+W)%W,y=Y+25+i*79%270
+  if(blossom)oval(x,y,5,11,'#ffd7e8aa',null,0,i+session.t)
+  else if(ripples)c.roundRect(x,y,40+i%5*20,3,2)
+  else if(dream){at(x,y,i+session.t,.65);c.drawImage(starImage,-14,-14,28,28);end()}
+  else oval(x,y,7,7,'#ffffff19','#ffffff73',2)
+ }
+ if(ripples)paint('#ffffff3b')
+ box(left,Y-6,right-left,12,6,white,light,3)
+ for(const gem of m.gems){
+  const x=X+gem.x-player.dist
+  if(!gem.hit&&x> -30&&x<W+30)jewel(x,Y+.65*gem.y)
+ }
+ for(const h of m.hearts){
+  const x=X+h.x-player.dist
+  if(h.hit||x< -100||x>W+550)continue
+  const w=m.pace*.16
+  box(x-w,Y-7,2*w,14,7,pink,white,3)
+  for(const k of [-1,1]){
+   at(x+k*4,Y,0,k,1)
+   path('M0 -11 C9 -34 40 -17 22 4 L0 24Z',pink,white,3)
+   end()
+  }
+  const takeoff=x-m.pace*.8
+  oval(takeoff,Y-28,22,22,'#542c80',white,3)
+  label('↑',takeoff,Y-30,34,white)
+ }
+ // Compress depth below the surface so even a double jump remains visible.
+ c.save()
+ c.globalAlpha=.83
+ drawFriends({left,right})
+ end()
+ if(X>left-60&&X<right+60){
+  at(X,Y+.65*player.z,0,.81,-.81)
+  c.globalAlpha=.88
+  bunny(0,0,.89,false,true)
+  end()
+ }
+ end()
+}
+function kissHeart(){
+ const m=run.mirror
+ if(m?.glow>0){
+  const u=1-m.glow/.62
+  at(X+69,Y-15-90*u,0,1+u)
+  c.globalAlpha=Math.min(1,3*(1-u))
+  label('♥',0,0,49,pink,white,6)
+  end()
+ }
+}
+function mirrorHud(){
+ const m=run.mirror
+ if(!m||player.dist<m.start-270||player.dist>m.end)return
+ const s=Math.min(hud,1.4)
+ at(W/2,session.mode==='demo'?180*s:H-32*s,0,s)
+ pill(0,0,350,46,'#301943')
+ if(player.dist<m.start+m.pace*1.25)label('Jump at ↑  •  Land on ♥',0,0,23,white)
+ else{
+  jewel(-139,0)
+  label(m.crystals,-99,0,23,white)
+  label('♥ '+m.kisses+' / 3',-2,0,23,'#ffb0ca')
+  label(Math.ceil((m.end-player.dist)/m.pace)+'s',121,0,23,white)
+ }
+ end()
+}
+
+export {drawLake,jewel,kissHeart,lakeLift,mirrorHud}

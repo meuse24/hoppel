@@ -1,15 +1,26 @@
-const fs = require('node:fs')
+const fs=require('node:fs')
+const {rollup}=require('rollup')
+const page=fs.readFileSync('index.html','utf8')
+const block='<script src="game.dev.js"></script>'
+if(page.split(block).length!==2)throw Error('Expected one development entry in index.html')
 
-// The browser, bundler and development servers all use the same script order.
-const page = fs.readFileSync('index.html', 'utf8')
-const tags = [...page.matchAll(/<script src="(src\/[\w-]+\.js)"><\/script>/g)]
-const scripts = tags.map(tag => tag[1])
-if (!scripts.length || new Set(scripts).size !== scripts.length ||
-    scripts.length !== (page.match(/<script\b/gi) || []).length) {
-  throw Error('Expected unique classic script tags in index.html pointing to src/*.js')
+// Classic output keeps file:// usable. Only development includes test controls.
+async function bundle(development){
+ const build=await rollup({
+  input:development?'src/debug.js':'src/main.js',
+  preserveEntrySignatures:false,
+  treeshake:!development,
+  onwarn(warning){throw Error(warning.message)}
+ })
+ try{
+  const {output}=await build.generate({format:development?'es':'iife'})
+  if(output.length!==1||output[0].exports.length)throw Error('Expected a standalone game')
+  return output[0].code
+ }finally{await build.close()}
 }
-const block = page.slice(tags[0].index, tags.at(-1).index + tags.at(-1)[0].length)
-if (block.replace(/\s/g, '') !== tags.map(tag => tag[0]).join('').replace(/\s/g, '')) {
-  throw Error('Game scripts must form a single block in index.html')
+
+async function writeDevelopment(){
+ fs.writeFileSync('game.dev.js',await bundle(true))
 }
-module.exports = { page, scripts, block }
+if(require.main===module)writeDevelopment()
+module.exports={page,block,bundle,writeDevelopment}

@@ -4,7 +4,7 @@ import {join} from 'node:path'
 import {Linter} from 'eslint'
 import js from '@eslint/js'
 import globals from 'globals'
-import {scripts} from './game-scripts.cjs'
+import {bundle} from './game-scripts.cjs'
 
 const read=file=>fs.readFileSync(file,'utf8')
 const rules={...js.configs.recommended.rules,'no-empty':['error',{allowEmptyCatch:true}],
@@ -12,29 +12,22 @@ const rules={...js.configs.recommended.rules,'no-empty':['error',{allowEmptyCatc
 const linter=new Linter()
 let errors=0
 function check(files,bindings,sourceType='script'){
- // Classic scripts share one scope. Preserve the file and line in diagnostics.
- let code='',start=1
- const offsets=[]
- for(const file of files){
-  offsets.push({file,start})
-  const source=read(file)
-  code+=source+';\n'
-  start+=source.split('\n').length
- }
+ const [file]=files,code=read(file)
  const messages=linter.verify(code,{languageOptions:{globals:bindings,sourceType},rules})
  for(const {line,column,message,ruleId} of messages){
-  const {file,start}=offsets.findLast(o=>o.start<=line)
-  console.error(file+':'+(line-start+1)+':'+column,message,ruleId||'parse')
+  console.error(file+':'+(line)+':'+column,message,ruleId||'parse')
   errors++
  }
 }
-check(scripts,globals.browser)
+for(const file of fs.globSync('src/**/*.js'))check([file],globals.browser,'module')
 // Playwright callbacks reference the game and the two public test hooks.
 const browser={...globals.browser,...globals.node,advanceTime:'readonly',render_game_to_text:'readonly'}
-for(const v of linter.getSourceCode()?.scopeManager.globalScope.variables||[]){
+linter.verify(await bundle(true),{languageOptions:{sourceType:'script'}})
+for(const v of linter.getSourceCode().scopeManager.globalScope.variables){
  if(v.defs.length)browser[v.name]='writable'
 }
-for(const key of ['dist','z','v','jumps','life','inv','speed','hit','shield','magnet','queued'])browser[key]='writable'
+const aliases='dist z v jumps life inv speed hit shield magnet queued mode t points count items lands deadAt credit idleTime toastTime settings row fullError lockState entering displayPointer coinPointer unlocked music showFPS starsOn petalsOn snowLevel mute ctx fps frameCount sample lastRun submission useLocal hudKey scoreImage scoreValue lastSkyX'
+for(const key of aliases.split(' '))browser[key]='writable'
 check(['tools/sw-template.js'],{...globals.serviceworker,VERSION:'readonly',FILES:'readonly'})
 for(const file of fs.globSync(['tools/*.cjs','test/*.cjs','test/browser/*.cjs'])){
  const usesPage=/^(test\/browser\/|tools\/(icons|og-image|route-preview)\.cjs$)/.test(file.replaceAll('\\','/'))

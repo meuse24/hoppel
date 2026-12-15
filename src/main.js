@@ -1,12 +1,38 @@
-// Test hooks, the frame loop and the ?bench measurement.
-window.render_game_to_text=()=>JSON.stringify({info:guide.open,party,world:theme.id,worldGoal:worldGoal(),unlockedWorlds:worldCount(),run,mode,winter,mobile,portrait:portrait(),lockState,board,scores,rank:lastRun?scores.indexOf(lastRun)+1:null,total,outfit,queued:player.queued,toast:toastTime?toast:'',clouds,shield:player.shield,magnet:player.magnet,settings,credit,music,starsOn,petalsOn,snow:snowNames[snowLevel],bitmapSnow,showFPS,fps,fullscreen:isFull(),mute,best,score:score(),count,life:player.life,speed:player.speed,coordinates:'world px, x right, y up from grass',player:{x:player.dist,y:player.z,v:player.v,jumps:player.jumps,inv:player.inv},lands,items:items.filter(o=>o.x<player.dist+W-X)})
+import {journal} from './application/goals.js'
+import {enterMode,reset} from './application/play.js'
+import {connectGame} from './application/runtime.js'
+import {session} from './application/session.js'
+import {tick} from './application/simulation.js'
+import {generator} from './domain/random.js'
+import {gentle,stats,ui} from './infrastructure/preferences.js'
+import {addScore,best,board,refreshScores} from './infrastructure/scores.js'
+import {simulationBlocked} from './input/input.js'
+import {W,X,Y,adaptResolution,benchmark,bg,bitmapSnow,canvas,portrait,quality,resetResolution,resize,theme} from './presentation/core.js'
+import {browserFeedback} from './presentation/feedback.js'
+import {guide} from './presentation/guide.js'
+import {setEffectsRandom} from './presentation/particles.js'
+import {draw,rotateNotice} from './presentation/screens.js'
+import {frozen} from './presentation/sky.js'
+import './presentation/card.js'
+
+// Bind browser adapters once. Layout and user settings can change during a run.
+connectGame({
+ benchmark,blocked:simulationBlocked,addScore,refreshScores,
+ get best(){return best},
+ get gentle(){return gentle},
+ get width(){return W},
+ get playerX(){return X},
+ get groundY(){return Y},
+ get theme(){return theme}
+},browserFeedback)
+
 let acc=0,last=performance.now()
 function advance(ms){
  acc+=ms/1000
  while(acc>=1/120){tick(1/120);acc-=1/120}
  draw()
 }
-window.advanceTime=advance
+
 // ?bench measures the regular game for 30 s on a fixed route with autoplay.
 // Only visible, uninterrupted runs count.
 function startBenchmark(){
@@ -18,9 +44,9 @@ function startBenchmark(){
  const gaps=[],seconds=new Array(30)
  const resetTimer=()=>{warm=start=undefined}
  function resetRun(){
-  if(mode!=='play')enterMode('play')
-  reset(20261213);t=0;steps=0
-  effectsRandom=generator(73)
+  if(session.mode!=='play')enterMode('play')
+  reset(20261213);session.t=0;steps=0
+  setEffectsRandom(generator(73))
  }
  function renderUntil(ms){
   const target=Math.min(3600,Math.floor(ms*.12))
@@ -61,8 +87,10 @@ function startBenchmark(){
    if(start===undefined){
     start=previous=now;gaps.length=0;seconds.fill(0);resetRun()
     drawTotal=drawCount=0
-    if(quality!==1){quality=1;resize()}
-    lowestWidth=canvas.width;chooseResolution=resolutionPolicy()
+    const resized=quality!==1
+    resetResolution()
+    if(resized)resize()
+    lowestWidth=canvas.width
    }else{
     adaptResolution(now-previous,true)
     lowestWidth=Math.min(lowestWidth,canvas.width)
@@ -97,12 +125,15 @@ function startBenchmark(){
  })
 }
 function frame(now){
- frameCount++
- if(now-sample>=500){
-  fps=Math.round(frameCount*1000/(now-sample))
-  sample=now;frameCount=0
+ stats.frameCount++
+ if(now-stats.sample>=500){
+  stats.fps=Math.round(stats.frameCount*1000/(now-stats.sample))
+  stats.sample=now;stats.frameCount=0
  }
- adaptResolution(now-last,(mode==='play'||mode==='demo')&&!document.hidden&&!settings&&!journal&&!board&&!guide.open&&!portrait())
+ adaptResolution(now-last,(session.mode==='play'||session.mode==='demo')&&!document.hidden&&!ui.settings&&!journal&&!board&&!guide.open&&!portrait())
  advance(Math.min(60,now-last));last=now;requestAnimationFrame(frame)}
+reset()
 if(benchmark)startBenchmark()
 else requestAnimationFrame(frame)
+
+export {advance}
