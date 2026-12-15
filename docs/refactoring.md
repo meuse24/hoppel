@@ -31,3 +31,11 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 - Etappe 1 ist in `f55bb88` gesichert. Für den Vergleich liegen lokal 135 Referenzen aus fünf Welten und drei Geräteprofilen vor. Jede Referenz umfasst Bild, Spielzustand und Hintergrund.
 - Etappe 2 trennt `src/damage-rules.js` von `src/damage.js`. Die Regeln berechnen den Kontakt, die Herzanzahl und den nächsten Schritt der Wolkenfahrt. Die Spielsteuerung übernimmt das Ergebnis und löst sichtbare und hörbare Effekte aus. Die Kollisionserkennung behält ihre Reihenfolge.
 - Nach dem Umbau bestehen 34 Node-Tests. Der Referenzlauf endet in denselben Schritten mit identischer Punktzahl und Sammelmenge. Kollisionen, Begleiter, Spiegelsee, Kombos und Release-Start wurden zusätzlich im Browser geprüft. Alle fünf Benchmark-Varianten erreichen den erwarteten Spielzustand. Lint und Release-Build bestehen.
+- Etappe 2 ist in `c27a1b2` gesichert. Die Browserprüfungen für den Demomodus, zwölf Level, Tore, Pause und gespeicherte Fortschritte bestehen ebenfalls.
+- Beim ersten Vergleich mit gebündelten Simulationsschritten stimmten 132 von 135 Referenzen überein. Abweichungen gab es bei Cherry Blossom auf dem Desktop am Startbildschirm und in der Demo. Mit der ursprünglichen Aufrufreihenfolge stimmten alle neun Referenzen dieses Profils überein. Die Ursache der vorübergehenden Abweichung ist nicht abschließend geklärt.
+
+## Nächster Schritt
+
+Etappe 3 beginnt mit dem Spielerzustand. Zuerst die Initialwerte beim Neustart und die Werte beim Levelwechsel in Tests festhalten. Dann Position und Geschwindigkeit gemeinsam verschieben. Die öffentliche Testausgabe und das Speicherformat bleiben dabei stabil.
+
+Für jeden weiteren Block den Ausgangsstand sichern und die Prüfergebnisse hier ergänzen. Die versionierten Tests laufen mit `npm test`. Die lokalen Playwright-Prüfungen sind in `test/README.md` beschrieben. Vor und nach Änderungen dieselbe Taktung und dieselbe Browserversion verwenden.
