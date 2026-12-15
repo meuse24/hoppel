@@ -9,9 +9,8 @@ function resolveTerrain(previousZ){
   const height=ledge?.[2]||0
   if(player.v< -200){
    gameEvent('land',ledge)
-   burst(player.dist,height,white,5)
    player.hit=.13
-   note(154,.08,80,.035)
+   feedback.land(height)
   }
   player.z=height
   player.v=player.jumps=0
@@ -27,9 +26,7 @@ function collectPowerUp(item){
  item.gone=true
  if(item.kind==='shield')player.shield=true
  else player.magnet=6
- burst(item.x,item.y,white,16)
- note(620,.26,1240)
- note(930,.22,1480,.06,.12)
+ feedback.powerUp(item)
 }
 
 function resolveItems(dt,previousZ){
@@ -52,8 +49,7 @@ function resolveItems(dt,previousZ){
   }else if(item.kind==='pad'){
    if(player.v<=0&&player.z<39&&previousZ>=-3){
     player.v=1010;player.jumps=1
-    burst(player.dist,player.z,pink)
-    note(190,.32,1150)
+    feedback.pad()
    }
   }else if(Math.abs(dx)<43&&player.z<item.y+44&&player.z+62>item.y){
    resolveHazard(item,previousZ)

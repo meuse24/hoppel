@@ -28,7 +28,7 @@ function reset(seed=Math.floor(Math.random()*4294967296)){
  lastRun=null;submission=null
  resetPlayer()
  toastTime=points=count=0;record=false
- resetParticles()
+ feedback.resetParticles()
  beginLevel(1,0)
  if(mode==='demo')prepareDemo()
  resetRoute(seed)
@@ -50,7 +50,7 @@ function moveClouds(dt){
   if(cloud[3]==='lift')cloud[2]=(cloud.base??=before)+17*sin(run.seconds*3+cloud[0])
   if(cloud.timer>0){
    cloud.timer-=dt
-   if(cloud.timer<=0){cloud.broken=true;burst((cloud[0]+cloud[1])/2,before,white)}
+   if(cloud.timer<=0){cloud.broken=true;feedback.cloudBreak((cloud[0]+cloud[1])/2,before)}
   }
   if(cloud===run.support&&player.v===0)player.z+=cloud[2]-before
  }
@@ -62,8 +62,7 @@ function jump(){
  player.queued=0
  gameEvent('jump')
  if(player.jumps)run.flip=.46
- player.v=player.jumps?710:760;player.jumps++;burst(player.dist,player.z+6,player.jumps===2?gold:white)
- note(player.jumps===1?310:510,.21,player.jumps===1?820:1150)
+ player.v=player.jumps?710:760;player.jumps++;feedback.jump()
 }
 function score(){return Math.floor(player.dist/40)+points}
 function die(){
@@ -71,7 +70,7 @@ function die(){
  if(!enterMode('over'))return
  idleTime=0;deadAt=performance.now();record=score()>best
  gameEvent('end')
- ;[494,392,262].forEach((a,i)=>note(a,.34,a*.8,.08,i*.13))
+ feedback.gameOver()
 }
 function waitingForCoin(){
  return !credit&&['home','demo','scores'].includes(mode)
@@ -102,7 +101,7 @@ function demoJump(){
 function runSpeed(x){return levelRules.speed(run.level,x)}
 function tick(dt){
  if(mode==='bye'){if(!gentle)t+=dt;return}
- if(updating||guide.open||wardrobe.open||journal||portrait()||board||settings||mode==='pause'||document.activeElement===nameField)return
+ if(mode==='pause'||simulationBlocked())return
  idleTime+=dt
  if(run.lostHeart){
   run.lostHeart.time+=dt
@@ -127,7 +126,7 @@ function tick(dt){
  switch(phase){
   case 'finish':return updateFinish(dt)
   case 'farewell':
-   updateParticles(dt)
+   feedback.updateParticles(dt)
    return rideCloud(dt)
  }
  advanceRun(dt,phase==='rescue')
@@ -172,5 +171,5 @@ function advanceRun(dt,riding){
  let kept=0
  for(const o of items)if(!o.gone&&o.x>player.dist-X-70)items[kept++]=o
  items.length=kept
- updateParticles(dt)
+ feedback.updateParticles(dt)
 }

@@ -28,12 +28,11 @@ function resetLooks(){
 function changeLook(){
  do{outfit=(outfit+1)%outfits.length}while(!owned.has(outfit))
  saveLook();idleTime=0
- audio();note(740,.15,990)
+ feedback.outfit()
 }
 function reward(text){
  toast=text;toastTime=1.6
- burst(player.dist,player.z+64,gold,14)
- note(784,.18,784,.06,.05);note(1047,.28,1047,.07,.17)
+ feedback.bonus()
 }
 
 function collect(item){
@@ -48,7 +47,7 @@ function collect(item){
  item.gone=true
  points+=result.berryPoints
  count=result.count
- pickupEffect(item,count)
+ feedback.pickupEffect(item,count)
  if(!earnProgress)return
 
  total=result.total

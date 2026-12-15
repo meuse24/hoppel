@@ -9,14 +9,13 @@ const source=scripts.map(name=>fs.readFileSync('src/'+name+'.js','utf8')).join('
 function game(){
  const noop=()=>{}
  const context=vm.createContext({
-  mode:'play',dayKey:'today',benchmark:false,updating:false,guide:{},wardrobe:{},
-  journal:false,board:false,settings:false,portrait:()=>false,document:{},nameField:{},
+  mode:'play',dayKey:'today',benchmark:false,simulationBlocked:()=>false,
   matchMedia:()=>({matches:false}),performance:{now:()=>1000},idleTime:0,t:0,best:0,
   X:300,Y:632,PI:Math.PI,sin:Math.sin,white:'white',pink:'pink',gold:'gold',
   clouds:[],lands:[[-500,1000]],items:[],ends:0,
-  resetParticles:noop,resetRoute:noop,updateParty:noop,calendar:noop,syncRunDay:noop,
-  updateCombo:noop,updateParticles:noop,extend:noop,updateFriends:noop,updateMirror:noop,
-  burst:noop,note:noop,journalEvent:noop,loseFriend:noop
+  resetRoute:noop,updateParty:noop,calendar:noop,syncRunDay:noop,
+  updateCombo:noop,extend:noop,updateFriends:noop,updateMirror:noop,
+  events:[],feedback:new Proxy({},{get:(_,key)=>()=>context.events.push(key)}),journalEvent:noop,loseFriend:noop
  })
  vm.runInContext(source+`
  function beginLevel(){run.level={...levelRules.create(1,0),damage:0}}
@@ -52,6 +51,12 @@ test('contact order determines whether the shield absorbs the hit',()=>{
  read("reset();place('spike','shield','blob');steps()")
  assert.equal(read('life===2&&shield&&inv===1.3&&run.lostHeart.slot===2'),true)
  assert.equal(read('run.level.damage'),1)
+})
+
+test('the last hit cues the cloud and the result in order without audio or canvas',()=>{
+ const read=game()
+ read("life=1;place('blob');steps(225)")
+ assert.equal(read("events.filter(e=>e!=='updateParticles').join()"),'resetParticles,hit,ride,gameOver')
 })
 
 test('stomping a blob bounces and scores without consuming a heart',()=>{

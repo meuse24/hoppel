@@ -1,3 +1,6 @@
+function simulationBlocked(){
+ return updating||guide.open||wardrobe.open||journal||portrait()||board||settings||document.activeElement===nameField
+}
 // Pause, full screen, settings toggles, pointer and keyboard input.
 function pause(){
  if(mode==='play')enterMode('pause')

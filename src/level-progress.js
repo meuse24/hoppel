@@ -1,7 +1,7 @@
 const resultsTime=2.17
 const worldCardTime=1.65
 function beginLevel(number,start){
- tiles.delete('finish')
+ feedback.levelStart()
  run.level={...levelRules.create(number,start),available:0,berries:0,combo:0,carried:run.chain,damage:0}
  run.finish=null
  startFriends()
@@ -24,22 +24,22 @@ function finishLevel(){
    f.newWorld=world.name
    f.duration+=worldCardTime
    // Decode during the tally without changing the active sky or soundtrack.
-   prepareWorldPreview(f,world)
+   feedback.prepareWorldPreview(f,world)
   }
  }
  player.queued=0
  run.smile=.65
- if(mode!=='demo')gateSound()
+ if(mode!=='demo')feedback.gateSound()
 }
 function updateFinish(dt){
  const f=run.finish
  f.time+=dt
- if(f.reunion&&f.time-dt<resultsTime&&f.time>=resultsTime)familyCheer(run.level.friends)
+ if(f.reunion&&f.time-dt<resultsTime&&f.time>=resultsTime)feedback.familyCheer(run.level.friends)
  const reveal=resultsTime+f.reunion
- if(f.newWorld&&f.time-dt<reveal&&f.time>=reveal)worldChime()
+ if(f.newWorld&&f.time-dt<reveal&&f.time>=reveal)feedback.worldChime()
  while(f.arrivals<8&&f.time>=1.14+.112*f.arrivals){
-  levelChime(f.arrivals++)
-  if(f.arrivals===8)levelJingle()
+  feedback.levelChime(f.arrivals++)
+  if(f.arrivals===8)feedback.levelJingle()
  }
  if(f.time+1e-8<f.duration)return
  const level=run.level

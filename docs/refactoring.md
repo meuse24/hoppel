@@ -12,7 +12,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 | 2. Schaden und Wolkenfahrt | Reine Regeln entscheiden über Kontakte, Herzabzug und Flugverlauf. Die Spielsteuerung wendet sie an. Kein doppelter Abzug, unveränderte Zeiten und Punkte. | Abgeschlossen |
 | 3. Spielzustand bündeln | Position, Geschwindigkeit, Sprünge, Herzen und Schutz schrittweise in einem Spielerzustand führen. Reset und Levelwechsel prüfen. | Abgeschlossen |
 | 4. Spielphasen vereinheitlichen | Spiel, Pause, Ziel, Abschied und Ergebnis mit expliziten Übergängen steuern. Demo und Neustart separat testen. | Abgeschlossen |
-| 5. Darstellung und Ton | Effekte, Audio und HUD aus Spielereignissen ableiten. Simulation ohne Zeichen- und Audiofunktionen testen. | Folgearbeit |
+| 5. Darstellung und Ton | Effekte, Audio und HUD aus Spielereignissen ableiten. Simulation ohne Zeichen- und Audiofunktionen testen. | Abgeschlossen |
 | 6. Module und Verzeichnisse | Abhängigkeiten über ES-Module ausdrücken. Zuerst lokale Startwege, Build, Linter, Testserver und Offline-Cache zusammen prüfen. | Folgearbeit |
 | 7. Vergleich und Leistung | Nach jeder Etappe Tests ausführen. Vor Abschluss Bildvergleich, reproduzierbaren Lauf, Benchmark und Release-Build prüfen. | Laufend |
 
@@ -35,6 +35,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 - Beim ersten Vergleich mit gebündelten Simulationsschritten stimmten 132 von 135 Referenzen überein. Abweichungen gab es bei Cherry Blossom auf dem Desktop am Startbildschirm und in der Demo. Mit der ursprünglichen Aufrufreihenfolge stimmten alle neun Referenzen dieses Profils überein. Die Ursache der vorübergehenden Abweichung ist nicht abschließend geklärt.
 - Etappe 3 bündelt Bewegung, Herzen, Schutz und Sprungpuffer in `player`. `resetMotion()` behält beim Levelwechsel Herzen und Power-ups. 35 Node-Tests, zwölf Level, Kollisionen, Lint, Build und Start im Browser bestanden.
 - Etappe 4 regelt Moduswechsel über `enterMode()` und unterscheidet Lauf, Rettung, Abschied und Ziel über `runPhase()`. Die erneute Demo während eines laufenden Spiels wurde korrigiert. 36 Node-Tests und Browserprüfungen für Demo, Pause, Neustart, Rangliste, Kollisionen und Levelwechsel bestanden.
+- Etappe 5 trennt die Darstellung von Spiegelsee und Begleitern von der Spiellogik. Synchrones Feedback hält die Reihenfolge von Effekten und Tönen stabil. Die Tests simulieren Treffer und Abschied ohne Canvas oder Audio. 37 Node-Tests, zwölf Level, fünf Welten, Browserstart und Referenzlauf bestanden.
 
 ## Nächster Schritt
 

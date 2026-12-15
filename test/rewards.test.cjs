@@ -10,7 +10,7 @@ function game(localStorage,options={}){
  const context=vm.createContext({
   localStorage,mode:'play',benchmark:false,pink:'pink',gold:'gold',
   run:{longest:0,chain:0,fever:false,mult:1},count:49,player:{life:2,dist:0,z:0},points:0,
-  burst(){},note(){},pickupEffect(){},...options
+  feedback:{bonus(){},pickupEffect(){}},...options
  })
  vm.runInContext(source,context)
  return expression=>vm.runInContext(expression,context)

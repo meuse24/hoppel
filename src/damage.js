@@ -17,18 +17,15 @@ function resolveHazard(item,previousZ){
    item.gone=true
    gameEvent('stomp',item.kind)
    player.v=result.velocity;player.jumps=1
-   burst(item.x,item.y+26,gold)
-   note(490,.17,160)
+   feedback.stomp(item)
    break
   case 'block':
    player.shield=false;player.inv=result.protection
-   burst(player.dist,player.z+45,'#49e5ff',18)
-   note(850,.25,220)
+   feedback.block()
    break
   case 'hit':
    player.inv=result.protection;player.v=result.velocity;player.jumps=1
-   burst(player.dist,player.z,pink)
-   note(245,.32,55,.09,0,'triangle')
+   feedback.hit()
    gameEvent('damage',item.kind)
    if(player.life===0)startCloudRide()
    break
@@ -40,8 +37,7 @@ function startCloudRide(){
  player.v=player.queued=run.flip=0
  run.support=null
  run.smile=run.rescue.sky?damageRules.farewellDuration:1.2
- note(392,.38,784,.05)
- note(659,.32,988,.04,.22)
+ feedback.ride()
 }
 
 function rideCloud(dt){
@@ -56,5 +52,5 @@ function rideCloud(dt){
  run.rescue=null
  player.jumps=0
  player.inv=next.protection
- burst(player.dist,8,white,6)
+ feedback.landed()
 }
