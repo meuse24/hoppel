@@ -1,0 +1,58 @@
+const resultsTime=2.17
+const worldCardTime=1.65
+function beginLevel(number,start){
+ tiles.delete('finish')
+ run.level={...levelRules.create(number,start),available:0,berries:0,combo:0,carried:run.chain,damage:0}
+ run.finish=null
+ startFriends()
+ run.mirror=mirrorCourse(run.level)
+}
+function finishLevel(){
+ const level=run.level
+ const bonus=levelReward(level,life)
+ if(level.friends&&!benchmark&&mode==='play')rememberFamily()
+ const reunion=mode!=='demo'&&level.friendGoal&&level.friends===level.friendGoal?2.5:0
+ const duration=(level.number<=2?4.5:2.9)+reunion
+ run.finish={time:0,duration,reunion,bonus,arrivals:0,height:Math.max(0,z)}
+ if(reunion&&unlockLook(3))run.finish.honey=true
+ points+=bonus.total
+ if(!benchmark&&mode==='play'){
+  const before=worldCount()
+  levelStore.finish(levelRecords,level.number,bonus.stars)
+  if(worldCount()>before){
+   const world=worlds[before],f=run.finish
+   f.newWorld=world.name
+   f.duration+=worldCardTime
+   // Decode during the tally without changing the active sky or soundtrack.
+   prepareWorldPreview(f,world)
+  }
+ }
+ queued=0
+ run.smile=.65
+ if(mode!=='demo')gateSound()
+}
+function updateFinish(dt){
+ const f=run.finish
+ f.time+=dt
+ if(f.reunion&&f.time-dt<resultsTime&&f.time>=resultsTime)familyCheer(run.level.friends)
+ const reveal=resultsTime+f.reunion
+ if(f.newWorld&&f.time-dt<reveal&&f.time>=reveal)worldChime()
+ while(f.arrivals<8&&f.time>=1.14+.112*f.arrivals){
+  levelChime(f.arrivals++)
+  if(f.arrivals===8)levelJingle()
+ }
+ if(f.time+1e-8<f.duration)return
+ const level=run.level
+ beginLevel(level.number+1,level.finish)
+ if(run.level.number===3&&unlockLook(2))reward('Grape outfit!')
+ if(run.level.number===10&&unlockLook(5))reward('Golden Bunny unlocked!')
+ run.level.available=routeBerries.get(run.level.number)||0
+ routeBerries.delete(level.number)
+ z=v=jumps=hit=run.flip=0
+ run.support=null
+ run.trail.length=0
+}
+function visibleScore(){
+ const f=run.finish
+ return f?score()-f.bonus.total+Math.round(f.bonus.total*f.arrivals/8):score()
+}

@@ -1,0 +1,57 @@
+# m24 Hoppelpop
+
+Knuddeliges Endlos-Jump-&-Run mit HTML5 Canvas und Web Audio, installierbar als PWA.
+Ohne Framework, ohne Laufzeitabhängigkeiten.
+
+**[Jetzt spielen](https://meuse24.info/apps/hoppel/)**
+
+## Voraussetzungen
+
+- Node.js 22 ab 22.22 oder Node.js ab 24.8
+- PHP-CLI (nur für `npm run lint`, prüft `highscores.php`)
+
+## Lokal starten
+
+```
+npm ci
+npm start
+```
+
+Danach <http://127.0.0.1:5217/> öffnen. Der Entwicklungsserver beendet sich nach 30 Minuten.
+Über `file://` kann Chromium die Schrift blockieren. Die Offline-Funktion gibt es nur im
+Release-Build auf localhost oder über HTTPS.
+
+## Befehle
+
+| Befehl | Zweck |
+|---|---|
+| `npm start` | Entwicklungsserver für die Dateien in `src/` und `assets/` |
+| `npm run build` | Minifiziertes Release mit Service Worker in `dist/` |
+| `npm test` | Node-Tests für Belohnungen, Tagesziele, Abzeichen und Level |
+| `npm run lint` | ESLint, Stylelint, HTML-Validate und PHP-Syntaxprüfung |
+
+## Projektaufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `index.html` | Einstiegsseite, legt die Ladereihenfolge der Skripte fest |
+| `src/` | Spielcode als klassische Skripte |
+| `assets/` | Bilder, Musik, Icons, Schrift und Schriftlizenz |
+| `tools/` | Build, Entwicklungsserver, Service-Worker-Vorlage, Icon- und Vorschaubild-Erzeugung |
+| `highscores.php` | Serverseitige Online-Bestenliste |
+| `manifest.webmanifest` | PWA-Manifest |
+| `test/` | Node-Tests (`*.test.cjs`) |
+| `docs/` | Weiterführende Dokumentation |
+
+## Dokumentation
+
+- [Spielregeln](docs/gameplay.md): Steuerung, Welten, Level, Sterne und Sonderabschnitte
+- [Architektur](docs/architecture.md): Skripte, Regeln für Änderungen, Start und Offline-Modus, Leistung
+- [Bauen und veröffentlichen](docs/deployment.md): Build, Linkvorschau, Upload-Reihenfolge
+
+## Lizenzen
+
+Der Quellcode steht unter der [MIT-Lizenz](LICENSE).
+Musik, Bilder und Icons in `assets/` sind davon ausgenommen, alle Rechte vorbehalten.
+Die Schrift Fredoka steht unter der SIL Open Font License.
+Details: [ASSETS-LICENSE.md](ASSETS-LICENSE.md).

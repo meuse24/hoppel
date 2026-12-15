@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="preload" href="./assets/fredoka.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta name="theme-color" content="#83defa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>m24 Hoppelpop</title>
+<meta name="description" content="Hüpf mit dem Hasen durch die Christmas-Welt: Beeren sammeln, Level meistern, Highscores knacken. Gratis im Browser und als App installierbar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="meuse24.info">
+<meta property="og:title" content="m24 Hoppelpop">
+<meta property="og:description" content="Hüpf mit dem Hasen durch die Christmas-Welt: Beeren sammeln, Level meistern, Highscores knacken. Gratis im Browser und als App installierbar.">
+<meta property="og:url" content="https://meuse24.info/apps/hoppel/">
+<meta property="og:image" content="https://meuse24.info/apps/hoppel/og-christmas.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Merry Christmas! Hoppelpop-Hase mit Weihnachtsmütze in einer verschneiten Winterwelt">
+<meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:Pop;src:url(assets/fredoka.ttf)}body{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);margin:0;background:#83defa;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none}</style>
+<style>
+#playerName{position:absolute;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;border:3px solid #ffafc5;border-radius:30px;background:#fff0f5;font-family:Pop,sans-serif;text-align:center;color:#562e4a}
+#install{position:absolute;bottom:3%;right:2%;background:#7633a9;color:white;border:3px solid white;border-radius:32px;box-shadow:0 4px #562e4a55;font:clamp(15px,2.4vmin,24px) Pop,sans-serif;cursor:pointer;padding:.42em 1em;touch-action:manipulation}
+@media(orientation:portrait){#install{bottom:1%;right:50%;transform:translateX(50%)}}
+#report button,#report a{color:white;background:#7633a9;text-decoration:none;border:solid 2px white;border-radius:2em;padding:.35em 1em;cursor:pointer;font:inherit;margin:0 .2em;display:inline-block}
+#report{position:absolute;inset:0;background:#251836b8;z-index:5;overflow:auto;text-align:center;color:#562e4a;font:600 clamp(13px,3.8vmin,42px)/1.15 Pop,sans-serif}
+#report:not([hidden]){display:grid;place-items:center}
+#report article{background:#fffcf8;border:.16em solid #ffafc5;border-radius:1.2em;padding:.8em 1.1em;width:min(17em,80vw)}
+#report h1{color:#cd2460;font-size:1.35em;margin:0}
+#report h2{color:#7633a9;font-size:.95em;margin:.4em 0}
+#report dl{display:grid;grid-template-columns:1fr auto;gap:.45em;background:#faeaf3;border-radius:.6em;padding:.65em;text-align:left;margin:.6em 0}
+#report dd{text-align:right;margin:0;color:#087e71}
+#report a{background:#087e71}
+#perf{position:absolute;right:1.6%;z-index:1;pointer-events:none;white-space:pre;color:#fff;background:#251836de;border-radius:.65em;padding:.5em .7em;font:600 clamp(10px,1.7vmin,22px)/1.32 monospace;font-variant-numeric:tabular-nums}
+#info{-webkit-tap-highlight-color:transparent;position:absolute;top:calc(29 * var(--unit));right:calc(105 * var(--unit));width:calc(56 * var(--unit));height:calc(56 * var(--unit));padding:0;border:0;border-radius:50%;background:white;color:#7633a9;font:700 calc(42 * var(--unit))/1 Pop,sans-serif;box-shadow:0 0 0 2px white,0 4px #63315e44;cursor:pointer;touch-action:manipulation}
+#card p{margin:0;color:#fffdf4;font:700 clamp(16px,3.2vmin,30px) Pop,sans-serif;text-shadow:0 3px #9a4569;animation:card-hint 1.6s ease-in-out 2s infinite both}
+#guide{box-sizing:border-box;width:min(94vw,850px);max-width:96vw;max-height:96dvh;padding:1em;border:4px solid #ffb3c8;border-radius:1.75em;color:#49223f;background:#fffdf6;box-shadow:0 6px #9a4569,0 16px 50px #30113b55;font:500 clamp(15px,2.4vmin,19px)/1.28 Pop,sans-serif}
+#guide::backdrop,#wardrobe::backdrop{background:#331540a6}
+#wardrobe{box-sizing:border-box;width:min(94vw,730px);max-width:96vw;max-height:96dvh;padding:1em;border:4px solid #ffb3c8;border-radius:1.6em;background:#fffdf6;color:#49223f;font:500 clamp(14px,2.4vmin,18px)/1.3 system-ui,sans-serif}
+#wardrobe .look-actions{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+#wardrobe h2{margin:0;color:#c82058;font:1.65em Pop,sans-serif}
+#wardrobe button{font:1em Pop,sans-serif;cursor:pointer;border:none;padding:.55em .9em;border-radius:2em;background:#873a9c;color:white;touch-action:manipulation}
+#wardrobe .reset{background:#ffe0eb;color:#a91e52}
+#looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;margin:.8em 0}
+#looks button{background:#f3eafa;color:#542a66;padding:.65em .8em;border-radius:.9em;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-content:center;align-items:center;gap:.23em .4em}
+#looks i{width:1em;height:1em;border-radius:50%;border:2px solid #542a66}
+#looks small{font-size:.84em}
+#looks span{grid-column:1/-1;font:500 .9em/1.26 system-ui,sans-serif;text-wrap:pretty}
+#wardrobe p{text-wrap:pretty}
+@media(max-width:540px){
+ #looks{grid-template-columns:1fr}
+ #wardrobe{padding:.75em}
+}
+@media(max-height:400px) and (orientation:landscape){
+ #wardrobe{padding:.55em .8em;font-size:13px}
+ #looks{gap:.35em;margin:.45em 0}
+ #looks button{padding:.38em .6em}
+ #wardrobe button{padding:.4em .8em}
+}
+#guide header,#guide h1,#guide button{display:flex;align-items:center}
+#guide header{justify-content:space-between}
+#guide h1,#guide h2,#guide p,#guide figure,#guide ol{margin:0}
+#guide h1{gap:.5em;color:#db215b;font-size:1.65em;line-height:1}
+#guide h1 span{font-size:.58em;color:#774390}
+#guide button{-webkit-tap-highlight-color:transparent;justify-content:center;cursor:pointer;border:none;background:none;color:inherit;font:inherit;font-weight:700;border-radius:2em;min-height:2.25em;touch-action:manipulation}
+#guide form button{background:#ffe0eb;color:#a91e52;font-size:1.6em;width:1.4em;min-height:1.4em;padding:0 0 .11em}
+#guide button:focus-visible,#wardrobe button:focus-visible{outline:3px solid #087e71;outline-offset:2px}
+#looks button:disabled{cursor:default;background:#f3eff2;color:#684f68}
+#looks button[aria-pressed=true]{background:#daf6ed;box-shadow:inset 0 0 0 2px #087e71;color:#075d51}
+#looks button:not(:disabled):hover{background:#eadbff}
+#guide [role=tablist]{display:grid;grid-template-columns:repeat(7,auto);padding:.25em;background:#f1e7f6;border-radius:3em;margin:.8em 0;gap:.2em;color:#63306e}
+#guide [role=tab]{padding:0 .2em}
+#guide [role=tab]:hover{background:#fff9fc}
+#guide [aria-selected=true],#guide [aria-selected=true]:hover{background:#873a9c;box-shadow:0 2px #552568;color:white}
+.guide-body{display:grid;grid-template-columns:36% 1fr;gap:1.15em;min-height:16.5em}
+#guide figure{position:relative;overflow:hidden;border-radius:1.15em;background:#fee7f3 center / cover}
+#guide canvas{position:absolute;object-fit:contain;height:calc(100% - 2em);top:0;left:0;pointer-events:none}
+#guide figcaption{position:absolute;bottom:.6em;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.25em 1em;color:white;background:#442146e8;border-radius:2em;font-size:.88em;font-weight:700}
+#guide section{grid-area:1/2;align-self:center;min-width:0;text-wrap:pretty;font-family:system-ui,sans-serif}
+#guide h2,#guide b,#guide li:before{font-family:Pop,sans-serif}
+#guide h2,#guide li span,#help-credits p{text-wrap:balance}
+#guide b,#guide [data-pickup],#guide .keep{white-space:nowrap}
+#guide .tip{border-radius:.7em;padding:.5em .7em;background:#f4eafa}
+#guide .world-list{display:grid;gap:.25em;margin:.4em 0;font-size:.95em}
+#guide .world-list div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5em;padding:.23em .65em;border-radius:.65em;background:#f3eef5}
+#guide .world-list [data-state=next]{background:#ffedab;color:#663718}
+#guide .world-list [data-state=open]{background:#d9f6ec;color:#075d51}
+#guide .world-list strong{font-family:Pop,sans-serif}
+#guide .world-list span{font-size:.92em;font-weight:600;white-space:nowrap}
+#guide .tip,#help-play p,#help-info p{text-wrap:balance}
+#guide section[hidden]{display:block;visibility:hidden}
+#guide h2{color:#ad1f55;font-size:1.38em;line-height:1.1;margin-bottom:.5em}
+#guide p+p,#guide ol+p,#guide .guide-keys+p{margin-top:.65em}
+#guide b{color:#783884}
+#guide ol{list-style:none;padding:0;counter-reset:stars}
+#guide li{counter-increment:stars;display:flex;gap:.6em;align-items:center;margin:.45em 0}
+#guide li:before{content:counter(stars);font-weight:700;background:#ffdd75;color:#702e26;flex:0 0 1.75em;line-height:1.75;text-align:center;border-radius:50%}
+.guide-keys{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+#guide .guide-keys span{display:flex;align-items:center;gap:.5em;white-space:nowrap}
+.guide-keys span:nth-child(odd) kbd{min-width:3.3em}
+#guide kbd{display:inline-block;text-align:center;background:#f2e7fb;border-radius:.42em;min-width:1.5em;padding:.1em .2em;font:inherit;font-weight:700;color:#65368b}
+@media(max-height:500px),(max-width:600px){
+ #guide{padding:.65em;font-size:clamp(13px,3.8vmin,16px);border-radius:1.2em}
+ #guide h1{font-size:1.35em}
+ #guide [role=tablist]{margin:.45em 0}
+ .guide-body{gap:.75em;grid-template-columns:30% 1fr;min-height:0}
+ #guide h2{font-size:1.2em;margin-bottom:.3em}
+ #guide p+p,#guide ol+p,#guide .guide-keys+p{margin-top:.38em}
+ .guide-keys{gap:.22em}
+}
+@media(max-width:540px) and (orientation:portrait){
+ .guide-body{grid-template-columns:1fr}
+ #guide section{grid-area:2/1}
+ #guide figure{height:clamp(90px,22vh,170px)}
+ #guide canvas{height:100%;width:62%}
+ #guide figcaption{left:auto;right:.45em;transform:none;padding:.25em .6em}
+ #guide [role=tablist]{gap:0;grid-template-columns:repeat(12,1fr);border-radius:1.25em}
+ #guide [role=tab]{grid-column:span 3}
+ #guide [role=tab]:nth-child(n+5){grid-column:span 4}
+ #guide button{min-height:2.65em}
+}
+@media(max-height:350px){
+ #guide{font-size:13px;line-height:1.18}
+ #guide [role=tablist]{margin:.28em 0}
+ #guide h1{font-size:1.3em}
+ #guide li{margin:.25em 0}
+ #guide .tip{padding:.32em .5em}
+}
+@media(max-height:285px) and (orientation:landscape){
+ #guide{padding:.4em .65em;max-height:98dvh}
+ #guide header{float:right}
+ #guide h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #guide [role=tablist]{margin:0 2.8em .35em 0;padding:.1em}
+ #guide [role=tab]{min-height:2em}
+ .guide-body{clear:both;grid-template-columns:25% 1fr}
+ .guide-keys{grid-template-columns:repeat(3,1fr)}
+ .guide-keys span:nth-child(odd) kbd{min-width:1.5em}
+ #guide h2{margin-bottom:.2em}
+}
+#playerName:focus{outline:3px solid #9746ba}
+#card{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:1.2em;overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(3px 3px at 20px 30px,#fff,#0000),radial-gradient(4px 4px at 90px 120px,#fffc,#0000),radial-gradient(2.5px 2.5px at 160px 60px,#fff,#0000),radial-gradient(4.5px 4.5px at 60px 170px,#fffd,#0000),radial-gradient(ellipse at 50% 30%,#5a3a9a,#241339 70%);
+ background-size:190px 190px,190px 190px,190px 190px,190px 190px,100% 100%;animation:card-snow 9s linear infinite,card-fade .5s ease-out}
+#card[hidden]{display:none}
+#card figure{position:relative;margin:0;width:min(92vw,calc(70dvh * 1200 / 630),1000px);aspect-ratio:1200/630;border:clamp(4px,.8vmin,8px) solid #fffdf4;border-radius:clamp(10px,2vmin,22px);overflow:hidden;box-shadow:0 10px 0 #9a4569,0 24px 60px #0008;
+ animation:card-in 1.15s cubic-bezier(.2,1.5,.4,1) both,card-float 4s ease-in-out 1.15s infinite}
+#card img{display:block;width:100%;height:100%;animation:card-zoom 7.5s ease-out both}
+#card figure:after{content:'';position:absolute;inset:-10% auto -10% -60%;width:40%;background:linear-gradient(100deg,#fff0,#fff9,#fff0);transform:skewX(-18deg);animation:card-shine 3.2s ease-in-out .9s 2}
+#card i{width:min(40vw,320px);height:6px;border-radius:3px;background:#ffffff33;overflow:hidden}
+#card i:before{content:'';display:block;height:100%;background:#ffce38;transform-origin:left;animation:card-time 7.2s linear both}
+#card.leaving{animation:card-out .7s ease-in forwards}
+#card.leaving figure{animation:card-away .7s ease-in forwards}
+@keyframes card-snow{to{background-position:30px 190px,-20px 190px,10px 190px,-30px 190px,0 0}}
+@keyframes card-fade{from{opacity:0}}
+@keyframes card-in{from{transform:translateY(60vh) rotate(-14deg) scale(.35);opacity:0}60%{opacity:1}to{transform:none}}
+@keyframes card-float{50%{transform:translateY(-1.2%) rotate(.7deg)}}
+@keyframes card-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes card-shine{to{left:130%}}
+@keyframes card-hint{from{opacity:0}50%{opacity:1}to{opacity:.35}}
+@keyframes card-time{from{transform:scaleX(0)}}
+@keyframes card-out{to{opacity:0}}
+@keyframes card-away{to{transform:scale(1.15) rotate(3deg);opacity:0}}
+/* Portrait: a larger square card pans from the greeting to the bunny, the house and back. */
+@media(orientation:portrait){
+ #card figure{width:min(92vw,62dvh);aspect-ratio:1}
+ #card img{object-fit:cover;animation:card-pan 7.2s ease-in-out both}
+ #card p{font-size:clamp(18px,5vw,30px)}
+}
+@keyframes card-pan{0%,20%{object-position:50% 50%}42%,50%{object-position:0 50%}72%,80%{object-position:100% 50%}100%{object-position:50% 50%}}
+@media(prefers-reduced-motion:reduce){#card,#card figure,#card img,#card figure:after{animation:card-fade .5s ease-out}#card.leaving,#card.leaving figure{animation:card-out .5s forwards}}
+</style>
+</head>
+<body>
+<canvas role="application" aria-label="m24 Hoppelpop. Tap or press Space to insert a coin, then again to start. Tap or press Space to jump. Jump again in the air for a double jump. P to pause, F for full screen, M for music, D for daily goals, C to change world, E for settings, I for info, H for high scores on the title or game over screen. X to exit after game over or once a coin is in. Enter to return home."></canvas>
+<button hidden id="info" type="button" aria-label="Game info" aria-haspopup="dialog">i</button>
+<dialog id="guide" aria-labelledby="guide-title">
+ <header>
+  <h1 id="guide-title">Hoppelpop <span>Game guide</span></h1>
+  <form method="dialog"><button type="submit" autofocus aria-label="Close guide">×</button></form>
+ </header>
+ <div role="tablist" aria-label="Guide topics">
+  <button type="button" role="tab" id="tab-play" aria-controls="help-play" aria-selected="true">Play</button>
+  <button type="button" role="tab" id="tab-items" aria-controls="help-items" aria-selected="false" tabindex="-1">Items</button>
+  <button type="button" role="tab" id="tab-levels" aria-controls="help-levels" aria-selected="false" tabindex="-1">Levels</button>
+  <button type="button" role="tab" id="tab-worlds" aria-controls="help-worlds" aria-selected="false" tabindex="-1">Worlds</button>
+  <button type="button" role="tab" id="tab-keys" aria-controls="help-keys" aria-selected="false" tabindex="-1">Keys</button>
+  <button type="button" role="tab" id="tab-info" aria-controls="help-info" aria-selected="false" tabindex="-1">Info</button>
+  <button type="button" role="tab" id="tab-credits" aria-controls="help-credits" aria-selected="false" tabindex="-1">Credits</button>
+ </div>
+ <div class="guide-body">
+  <figure aria-hidden="true"><canvas width="600" height="520"></canvas><figcaption></figcaption></figure>
+  <section role="tabpanel" id="help-play" aria-labelledby="tab-play">
+   <h2>Ready, set, hop!</h2>
+   <p><b>Start.</b> Tap or press Space to insert a coin. Do it again to start your run.</p>
+   <p><b>Jump.</b> Tap or press Space. Jump again in midair to cross wide gaps.</p>
+   <p><b>Bounce.</b> Land on enemies from above. Jump over spikes.</p>
+   <p class="tip"><b>Rescue the babies!</b> Touch them to lead them home. If one runs ahead, jump to catch it.</p>
+  </section>
+  <section hidden role="tabpanel" id="help-items" aria-labelledby="tab-items">
+   <h2><span data-pickup="title"></span> &amp; power-ups</h2>
+   <p><b>Hearts.</b> Every 25 pickups earn 100 points. At 50, 125 and 225, you heal instead if you need a heart.</p>
+   <p><b>Shield.</b> Stops one hit from an enemy or spikes. Gaps are still dangerous!</p>
+   <p><b>Magnet.</b> Pulls in <span data-pickup="many"></span> for 6 seconds.</p>
+   <p class="tip"><b>Rainbow Fever.</b> Chain 30 pickups less than 2.5 seconds apart. Each pickup scores 8× points for 10 seconds.</p>
+  </section>
+  <section hidden role="tabpanel" id="help-levels" aria-labelledby="tab-levels">
+   <h2>Earn three stars</h2>
+   <ol>
+    <li><span>Reach the gate.</span></li>
+    <li><span>Collect at least 60% of the level’s <span data-pickup="many"></span>.</span></li>
+    <li><span>Keep every heart. Shielded hits are safe.</span></li>
+   </ol>
+   <p><b>Family party!</b> Bring home all 3 babies in Level 2 or all 5 in later levels. Earn +100 per baby and +500 for a full family.</p>
+   <p class="tip"><b>Mirror lake.</b> Jump at ↑ for gems. Land on all 3 hearts to heal or earn +500 at full health.</p>
+  </section>
+  <section hidden role="tabpanel" id="help-worlds" aria-labelledby="tab-worlds">
+   <h2>Unlock new worlds</h2>
+   <p>Start in <b>Classic</b>. One star per level is enough.</p>
+   <div class="world-list"></div>
+   <p class="tip">Switch when you like. Tap the world name on the title screen or press C.</p>
+  </section>
+  <section hidden role="tabpanel" id="help-keys" aria-labelledby="tab-keys">
+   <h2>Keyboard shortcuts</h2>
+   <div class="guide-keys">
+    <span><kbd>Space</kbd> Jump</span><span><kbd>P</kbd> Pause</span>
+    <span><kbd>F</kbd> Full screen</span><span><kbd>M</kbd> Music</span>
+    <span><kbd>E</kbd> Settings</span><span><kbd>I</kbd> Guide</span>
+    <span><kbd>C</kbd> World</span><span><kbd>O</kbd> Outfit</span>
+    <span><kbd>D</kbd> Daily goals</span><span><kbd>H</kbd> Scores</span>
+    <span><kbd>S</kbd> Post score</span><span><kbd>X</kbd> Exit</span>
+   </div>
+   <p>On the title screen, O cycles outfits. In Settings, O opens the list. Post or exit after a run.</p>
+  </section>
+  <section hidden role="tabpanel" id="help-info" aria-labelledby="tab-info">
+   <h2>Outfits &amp; progress</h2>
+   <p class="tip" id="guide-look"></p>
+   <p><b>Outfits.</b> Tap Outfit to see all six looks. Earn them in any order.</p>
+   <p><b>Reset.</b> <span class="keep">Settings → Outfits</span> resets only outfits and their pickup count. Worlds, stars and daily goals stay.</p>
+   <p><b>Scores.</b> Tap the heading to switch tables. Choose <b>Post score</b> to share a run online.</p>
+  </section>
+  <section hidden role="tabpanel" id="help-credits" aria-labelledby="tab-credits">
+   <h2>Credits</h2>
+   <p><b>Game.</b> © 2026 MEUSE24 · Günther Meusburger</p>
+   <p><b>Code.</b> OpenAI Codex (GPT-6.3) &amp; <span class="keep">Anthropic Claude Code (Opus 5.5)</span></p>
+   <p><b>Music.</b> Suno</p>
+   <p><b>Built with.</b> Canvas, JS, Web Audio, PHP and PWA</p>
+   <p><b>Minified with.</b> Terser, <span class="keep">html-minifier-terser</span> and <span class="keep">clean-css</span></p>
+   <p><b>Psst.</b> The bunny loves a party. Say its name on the title screen.</p>
+  </section>
+ </div>
+</dialog>
+<dialog id="wardrobe" aria-labelledby="looks-title">
+ <div class="look-actions">
+  <h2 id="looks-title">Outfits</h2>
+  <form method="dialog"><button type="submit" autofocus>Done</button></form>
+ </div>
+ <div id="look-list">
+  <div id="looks"></div>
+  <div class="look-actions">
+   <span id="look-count" role="status"></span>
+   <button type="button" class="reset" id="reset-looks">Reset outfits</button>
+  </div>
+ </div>
+ <div id="confirm-looks" hidden>
+  <p><strong>Reset all outfit progress?</strong></p>
+  <p>Only Berry will stay unlocked. Your outfit pickup count will return to zero. This cannot be undone.</p>
+  <p>Your scores, stars, daily goals and scarves will stay.</p>
+  <div class="look-actions">
+   <button type="button" id="cancel-looks">Cancel</button>
+   <button type="button" class="reset" id="erase-looks">Reset outfits</button>
+  </div>
+ </div>
+</dialog>
+<section id="report" hidden aria-labelledby="test-title">
+ <article>
+  <h1 id="test-title">Hoppelpop · 30 s test</h1>
+  <h2>Results</h2>
+  <dl>
+   <dt>Average FPS</dt><dd></dd>
+   <dt>Lowest FPS in 1 s</dt><dd></dd>
+   <dt>P95 frame time</dt><dd></dd>
+   <dt>Late frames</dt><dd></dd>
+   <dt>Draw time per frame</dt><dd></dd>
+   <dt>World width min / end</dt><dd></dd>
+  </dl>
+  <button type="button">Run again</button><a href="./">Play</a>
+ </article>
+</section>
+<button hidden id="install" type="button">Install app</button>
+<div id="card" hidden role="dialog" aria-label="Christmas card">
+ <figure><img loading="lazy" src="assets/og-christmas.jpg" alt="Merry Christmas! Have a great holiday season! The Hoppelpop bunny in a snowy Christmas world." width="1200" height="630"></figure>
+ <p>Tap to insert coin</p>
+ <i></i>
+</div>
+<input type="text" id="playerName" hidden aria-label="Your high score name" maxlength="10" placeholder="Your name" autocomplete="off" spellcheck="false" enterkeyhint="done">
+<script src="src/reward-rules.js"></script>
+<script src="src/random.js"></script>
+<script src="src/goal-rules.js"></script>
+<script src="src/journal-store.js"></script>
+<script src="src/goals.js"></script>
+<script src="src/pwa.js"></script>
+<script src="src/level-store.js"></script>
+<script src="src/core.js"></script>
+<script src="src/collectibles.js"></script>
+<script src="src/card.js"></script>
+<script src="src/scores.js"></script>
+<script src="src/settings.js"></script>
+<script src="src/level-rules.js"></script>
+<script src="src/level-rewards.js"></script>
+<script src="src/level-audio.js"></script>
+<script src="src/friends.js"></script>
+<script src="src/mirror.js"></script>
+<script src="src/level-progress.js"></script>
+<script src="src/level-view.js"></script>
+<script src="src/route.js"></script>
+<script src="src/particles.js"></script>
+<script src="src/collisions.js"></script>
+<script src="src/outfit-store.js"></script>
+<script src="src/rewards.js"></script>
+<script src="src/play.js"></script>
+<script src="src/velvet.js"></script>
+<script src="src/art.js"></script>
+<script src="src/journal-view.js"></script>
+<script src="src/screens.js"></script>
+<script src="src/party.js"></script>
+<script src="src/guide.js"></script>
+<script src="src/wardrobe.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
+

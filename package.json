@@ -1,0 +1,24 @@
+{
+  "name": "hoppelpop",
+  "private": true,
+  "description": "Knuddeliges Endlos-Jump-&-Run mit HTML5 Canvas und Web Audio",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-minifier-terser": "^7.2.0",
+    "html-validate": "^11.29.0",
+    "playwright": "^1.66.0",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-recommended": "^18.0.0",
+    "terser": "^5.51.4"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "start": "node tools/serve.cjs",
+    "test": "node --test test/*.test.cjs",
+    "lint": "node tools/lint.mjs && stylelint index.html && html-validate index.html"
+  }
+}

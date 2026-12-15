@@ -1,0 +1,11 @@
+{
+ "id":"./","name":"m24 Hoppelpop","short_name":"Hoppelpop","lang":"en",
+ "description":"Hop across clouds, collect berries and beat your best score.",
+ "scope":"./","start_url":"./","display":"fullscreen","orientation":"landscape",
+ "theme_color":"#83defa","background_color":"#83defa",
+ "icons":[
+  {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"},
+  {"src":"assets/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}

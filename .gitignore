@@ -1,0 +1,26 @@
+# Zugangsdaten und lokale Konfiguration
+ftp.txt
+.env
+.env.*
+.claude/settings.local.json
+
+# Abhängigkeiten und erzeugte Dateien
+node_modules/
+dist/
+*.log
+*.zip
+__pycache__/
+
+# Nur lokal: Archiv, Originalvorlagen und Tests
+archive/
+Originale/
+# test/ bleibt lokal, nur die Node-Tests kommen ins Repository
+test/*
+!test/*.test.cjs
+
+# Betriebssystem und Editoren
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
