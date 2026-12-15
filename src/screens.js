@@ -113,7 +113,8 @@ function results(){
 }
 async function exitGame(){
  nameField.blur()
- mode='bye';music=unlocked=credit=false
+ if(!enterMode('bye'))return
+ music=unlocked=credit=false
  song.pause();song.currentTime=0
  if(ctx){ctx.close().catch(()=>{});ctx=null}
  player.hit=player.inv=player.v=0

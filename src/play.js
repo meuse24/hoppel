@@ -2,6 +2,11 @@
 let record=false
 let gentle=matchMedia("(prefers-reduced-motion: reduce)").matches
 let run
+function enterMode(next){
+ if(!canEnter(mode,next))return false
+ mode=next
+ return true
+}
 function gameEvent(type,object){
  if(type==='berry'){
   collect(object)
@@ -52,7 +57,7 @@ function moveClouds(dt){
 }
 reset()
 function jump(){
- if(run.finish||run.rescue)return
+ if(runPhase(run)!=='running')return
  if(player.jumps>=2){player.queued=.13;return}
  player.queued=0
  gameEvent('jump')
@@ -63,7 +68,8 @@ function jump(){
 function score(){return Math.floor(player.dist/40)+points}
 function die(){
  if(mode==='demo')return attract('scores')
- idleTime=0;mode='over';deadAt=performance.now();record=score()>best
+ if(!enterMode('over'))return
+ idleTime=0;deadAt=performance.now();record=score()>best
  gameEvent('end')
  ;[494,392,262].forEach((a,i)=>note(a,.34,a*.8,.08,i*.13))
 }
@@ -71,7 +77,10 @@ function waitingForCoin(){
  return !credit&&['home','demo','scores'].includes(mode)
 }
 function attract(nextMode='home'){
- mode=nextMode;reset();idleTime=0;credit=false
+ // Starting a fresh run or demo discards the previous run, even mid-demo.
+ if(nextMode==='demo'||nextMode==='play')enterMode('home')
+ if(!enterMode(nextMode))return
+ reset();idleTime=0;credit=false
  if(mode==='scores'){useLocal=false;refreshScores()}
 }
 function demoJump(){
@@ -114,12 +123,16 @@ function tick(dt){
   return
  }
  if(mode==='demo'&&run.seconds+(run.finish?.time||0)>=20)return attract('scores')
- if(run.finish)return updateFinish(dt)
- // Only animate the farewell. No extra pickups or survival time.
- if(run.rescue?.sky){
-  updateParticles(dt)
-  return rideCloud(dt)
+ const phase=runPhase(run)
+ switch(phase){
+  case 'finish':return updateFinish(dt)
+  case 'farewell':
+   updateParticles(dt)
+   return rideCloud(dt)
  }
+ advanceRun(dt,phase==='rescue')
+}
+function advanceRun(dt,riding){
  if(benchmark||mode==='demo')demoJump()
  run.seconds+=dt;run.safe+=dt;run.dailySafe+=dt
  if(Math.floor(run.seconds)!==Math.floor(run.seconds-dt))calendar()
@@ -135,7 +148,6 @@ function tick(dt){
  run.flip=Math.max(0,run.flip-dt)
  player.queued=Math.max(0,player.queued-dt);toastTime=Math.max(0,toastTime-dt)
  player.speed=runSpeed(player.dist)
- const riding=!!run.rescue
  if(riding)rideCloud(dt)
  else player.dist=Math.min(run.level.finish,player.dist+player.speed*dt)
  player.inv=Math.max(0,player.inv-dt);player.hit=Math.max(0,player.hit-dt)

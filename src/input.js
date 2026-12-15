@@ -1,7 +1,7 @@
 // Pause, full screen, settings toggles, pointer and keyboard input.
 function pause(){
- if(mode==='play')mode='pause'
- else if(mode==='pause'){if(restoreDisplay())return;mode='play'}
+ if(mode==='play')enterMode('pause')
+ else if(mode==='pause'){if(restoreDisplay())return;enterMode('play')}
  soundtrack()
 }
 function menu(){
@@ -75,7 +75,7 @@ function action(){
   note(988,.11);note(1480,.32,1480,.085,.09)
  }else if(mode==='pause')pause()
  else if(mode==='play')jump()
- else{if(restoreDisplay())return;reset();credit=false;mode='play';note(520,.18,850)}
+ else{if(restoreDisplay()||!enterMode('play'))return;reset();credit=false;note(520,.18,850)}
 }
 // Touch and pen grant fullscreen activation on release. Keep jumps on press.
 let coinPointer=null

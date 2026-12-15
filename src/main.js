@@ -18,7 +18,8 @@ function startBenchmark(){
  const gaps=[],seconds=new Array(30)
  const resetTimer=()=>{warm=start=undefined}
  function resetRun(){
-  reset(20261213);mode='play';t=0;steps=0
+  if(mode!=='play')enterMode('play')
+  reset(20261213);t=0;steps=0
   effectsRandom=generator(73)
  }
  function renderUntil(ms){
