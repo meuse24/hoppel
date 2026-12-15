@@ -8,7 +8,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 
 | Etappe | Ergebnis und Abnahmekriterium | Stand |
 | --- | --- | --- |
-| 1. Verhalten absichern | Reproduzierbare Tests für Treffer, Schild, Sprung, Lücke und letztes Herz laufen bereits auf dem Ausgangscode. Referenzlauf und Bilder sichern. | Geplant |
+| 1. Verhalten absichern | Reproduzierbare Tests für Treffer, Schild, Sprung, Lücke und letztes Herz laufen bereits auf dem Ausgangscode. Referenzlauf und Bilder sichern. | Tests bestanden, Bildaufnahme läuft |
 | 2. Schaden und Wolkenfahrt | Reine Regeln entscheiden über Kontakte, Herzabzug und Flugverlauf. Die Spielsteuerung wendet sie an. Kein doppelter Abzug, unveränderte Zeiten und Punkte. | Geplant |
 | 3. Spielzustand bündeln | Position, Geschwindigkeit, Sprünge, Herzen und Schutz schrittweise in einem Spielerzustand führen. Reset und Levelwechsel prüfen. | Folgearbeit |
 | 4. Spielphasen vereinheitlichen | Spiel, Pause, Ziel, Abschied und Ergebnis mit expliziten Übergängen steuern. Demo und Neustart separat testen. | Folgearbeit |
@@ -27,3 +27,4 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 ## Fortschritt
 
 - Vorarbeit abgeschlossen. Wolkenrettung, Herzbruch und Abschied sind in `ef9770a` gesichert.
+- Etappe 1. Sieben neue Tests in `test/damage.test.cjs` führen die echte Spielschleife ohne Browser aus. Alle 31 Node-Tests und der lokale Kollisionstest bestehen vor dem Umbau. Referenzlauf mit Startwert 42 ergibt 1.338 Punkte und 40 Sammelobjekte. Treffer in Schritt 970 (Stacheln), 1170 (Bodengegner) und 1603 (Lücke).

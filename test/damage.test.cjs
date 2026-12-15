@@ -1,0 +1,75 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const vm=require('node:vm')
+
+// Exercise the real 120 Hz loop with a small fixed route and silent effects.
+const scripts=['reward-rules','level-rules','collisions','play']
+const source=scripts.map(name=>fs.readFileSync('src/'+name+'.js','utf8')).join(';\n')
+function game(){
+ const noop=()=>{}
+ const context=vm.createContext({
+  mode:'play',dayKey:'today',benchmark:false,updating:false,guide:{},wardrobe:{},
+  journal:false,board:false,settings:false,portrait:()=>false,document:{},nameField:{},
+  matchMedia:()=>({matches:false}),performance:{now:()=>1000},idleTime:0,t:0,best:0,
+  X:300,Y:632,PI:Math.PI,sin:Math.sin,white:'white',pink:'pink',gold:'gold',
+  clouds:[],lands:[[-500,1000]],items:[],ends:0,
+  resetParticles:noop,resetRoute:noop,updateParty:noop,calendar:noop,syncRunDay:noop,
+  updateCombo:noop,updateParticles:noop,extend:noop,updateFriends:noop,updateMirror:noop,
+  burst:noop,note:noop,journalEvent:noop,loseFriend:noop
+ })
+ vm.runInContext(source+`
+ function beginLevel(){run.level={...levelRules.create(1,0),damage:0}}
+ function endCombo(){run.chain=0}
+ function addScore(){ends++}
+ function steps(n=1){for(let i=0;i<n;i++)tick(1/120)}
+ function place(...kinds){items=kinds.map(kind=>({kind,x:3,y:kind==='shield'?40:0}))}
+ `,context)
+ return expression=>vm.runInContext(expression,context)
+}
+
+test('contact order determines whether the shield absorbs the hit',()=>{
+ const read=game()
+ read("place('shield','spike','blob');steps()")
+ assert.equal(read('life===3&&!shield&&inv===1.4&&!run.lostHeart'),true)
+ read("reset();place('spike','shield','blob');steps()")
+ assert.equal(read('life===2&&shield&&inv===1.3&&run.lostHeart.slot===2'),true)
+ assert.equal(read('run.level.damage'),1)
+})
+
+test('stomping a blob bounces and scores without consuming a heart',()=>{
+ const read=game()
+ read("place('blob');z=32;v=-200;steps()")
+ assert.equal(read('v===620&&life===3&&points===50&&items.length===0'),true)
+})
+
+test('a gap costs one heart on landing, preserves pickups and blocks jumps in transit',()=>{
+ const read=game()
+ read("lands=[[-500,0],[150,1000]];dist=100;z=-131;count=8;shield=true;steps()")
+ read("mode='pause';steps(60);mode='play';jump()")
+ assert.equal(read('run.rescue.time===0&&v===0&&queued===0'),true)
+ read('steps(57)')
+ assert.equal(read('z>50&&life===3&&run.level.damage===0'),true)
+ read('steps(60)')
+ assert.equal(read('!run.rescue&&dist>=234&&z===0&&inv>0&&life===2&&count===8&&shield'),true)
+ assert.equal(read('run.level.damage'),1)
+ assert.equal(read('jump();v'),760)
+})
+
+for(const kind of ['blob','bird','spike','gap']){
+ test('last heart via '+kind+' freezes the run and ends exactly once',()=>{
+  const read=game()
+  read("life=1;"+(kind==='gap'?'z=-131':"place('"+kind+"','berry');z="+(kind==='bird'?100:0)))
+  read('steps();const x0=dist,y0=z,elapsed=run.seconds;jump()')
+  assert.equal(read('life'),kind==='gap'?1:0)
+  read('steps(108)')
+  assert.equal(read("mode==='play'&&z>y0&&z<Y&&dist===x0&&run.seconds===elapsed&&ends===0"),true)
+  read('steps(96)')
+  assert.equal(read("mode==='play'&&z>Y+50"),true)
+  read('steps(24)')
+  assert.equal(read("mode==='over'&&life===0&&run.level.damage===1&&count===0"),true)
+  assert.equal(read('run.cause'),kind)
+  assert.equal(read('steps(100);ends'),1)
+  assert.equal(read('run.lostHeart'),null)
+ })
+}
