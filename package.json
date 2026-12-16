@@ -20,6 +20,7 @@
     "build": "node tools/build.cjs",
     "start": "node tools/serve.cjs",
     "test:browser": "npm run dev && node test/browser/replay.cjs && node test/browser/home.cjs && node test/browser/party.cjs && node test/browser/guide.cjs",
+    "test:hardening": "npm run build && node test/highscores.cjs && node test/browser/failures.cjs && node test/browser/score-network.cjs && node test/browser/render-recovery.cjs && node test/browser/pwa-test.cjs && node test/browser/release-test.cjs",
     "test": "node --test test/*.test.cjs",
     "lint": "node tools/lint.mjs && stylelint index.html && html-validate index.html",
     "prepare": "node tools/game-scripts.cjs",

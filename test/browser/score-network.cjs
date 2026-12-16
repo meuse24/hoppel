@@ -8,12 +8,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    if(!/^(?:(?:src|assets)\/)?[a-z0-9.-]+$/.test(name)||!require('fs').existsSync(name))return route.abort()
    return route.fulfill({path:name})
   })
-  let attempts=[],reply={scores:[],rank:1}
+  let attempts=[],reply={scores:[{name:'Player',points:610,berries:0}],rank:1}
   await p.route('**/highscores.php',route=>{
    const req=route.request()
    if(req.method()==='POST'){
     attempts.push([req.url(),req.postDataJSON().id])
     if(attempts.length===1)return route.abort()
+    if(attempts.length===2)return route.fulfill({status:429,json:{error:true}})
    }
    return route.fulfill({json:reply})
   })
@@ -26,6 +27,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   assert.equal(await p.evaluate(()=>localStorage.popBest2),'610')
   await p.evaluate(()=>Promise.all([publishScore(),publishScore()]))
   assert.equal(attempts.length,2)
+  assert.equal(await p.evaluate(()=>submission.status),'Try in 1 min')
+  assert.equal(await p.evaluate(()=>localStorage.popBest2),'610')
+  await p.evaluate(()=>publishScore())
+  assert.equal(await p.evaluate(()=>submission.status),'Online rank 1')
+  assert.deepEqual(attempts[1],attempts[2])
   assert.deepEqual(attempts[0],attempts[1])
   assert(attempts[0][0].endsWith('/highscores.php'))
   await p.evaluate(()=>advanceTime(4200))

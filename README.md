@@ -8,7 +8,7 @@ Ohne Framework, ohne Laufzeitabhängigkeiten.
 ## Voraussetzungen
 
 - Node.js 22 ab 22.22 oder Node.js ab 24.8
-- PHP-CLI (nur für `npm run lint`, prüft `highscores.php`)
+- PHP-CLI für `npm run lint` und `npm run test:hardening` (bei Bedarf den Pfad in `PHP_BINARY` angeben)
 
 ## Lokal starten
 
@@ -29,6 +29,7 @@ Release-Build auf localhost oder über HTTPS.
 | `npm run build` | Minifiziertes Release mit Service Worker in `dist/` |
 | `npm test` | Node-Tests für Spielregeln, Fortschritt, Speicher und Startlayout |
 | `npm run test:browser` | Playwright prüft Referenzlauf, Startseite, Dialoge, Party und Hilfe |
+| `npm run test:hardening` | Lokale PHP-, Fehler-, Langlauf-, Offline- und Release-Tests |
 | `npm run lint` | ESLint, Stylelint, HTML-Validate und PHP-Syntaxprüfung |
 
 Für Playwright mit `npx playwright install chromium` den Browser installieren oder die Umgebungsvariable `CHROME` auf die vorhandene Chrome-Anwendung setzen. Hinweise zum Bildvergleich stehen im [Refactoring-Protokoll](docs/refactoring.md).
@@ -37,8 +38,8 @@ Für Playwright mit `npx playwright install chromium` den Browser installieren o
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html` | Einstiegsseite, legt die Ladereihenfolge der Skripte fest |
-| `src/` | Spielcode als klassische Skripte |
+| `index.html` | Einstiegsseite mit Spielfläche und Dialogen |
+| `src/` | Spielcode als ES-Module, mit Rollup gebündelt |
 | `assets/` | Bilder, Musik, Icons, Schrift und Schriftlizenz |
 | `tools/` | Build, Entwicklungsserver, Service-Worker-Vorlage, Icon- und Vorschaubild-Erzeugung |
 | `highscores.php` | Serverseitige Online-Bestenliste |
@@ -51,6 +52,7 @@ Für Playwright mit `npx playwright install chromium` den Browser installieren o
 - [Spielregeln](docs/gameplay.md): Steuerung, Welten, Level, Sterne und Sonderabschnitte
 - [Architektur](docs/architecture.md): Skripte, Regeln für Änderungen, Start und Offline-Modus, Leistung
 - [Refactoring-Plan und Fortschritt](docs/refactoring.md)
+- [Härtung, Grenzen und Prüfungen](docs/hardening.md)
 - [Bauen und veröffentlichen](docs/deployment.md): Build, Linkvorschau, Upload-Reihenfolge
 
 ## Lizenzen

@@ -1,57 +1,58 @@
 # Architektur
 
-## Skriptreihenfolge
+## Module und Startpunkte
 
-Das Spiel besteht aus klassischen Skripten ohne Framework. Sie teilen sich einen gemeinsamen
-globalen Gültigkeitsbereich. Die Reihenfolge in `index.html` gilt auch für das Release.
-`tools/game-scripts.cjs` liest die Skriptliste für den Build und den lokalen Server (`tools/server.cjs`) aus.
+Rollup bündelt die ES-Module über `tools/game-scripts.cjs`. Der Entwicklungsserver und `npm run dev` verwenden `src/debug.js` mit den lokalen Testfunktionen. Der Release startet in `src/main.js` und enthält diese Testfunktionen nicht. Beide Varianten laden ein einzelnes Skript.
+
+Die Spielregeln stehen in `src/domain/`, der Spielablauf in `src/application/`. Speicher, Audio und Netzwerk liegen in `src/infrastructure/`. Eingaben und Ansichten sind auf `src/input/` und `src/presentation/` aufgeteilt. Die [Härtungsprüfungen](hardening.md) decken das Zusammenspiel dieser Module bei Ausfällen ab.
 
 | Datei | Inhalt |
 |---|---|
-| `src/reward-rules.js` | Spielregeln für Kombos, Zeitfenster, Sammelboni und freigeschaltete Outfits |
-| `src/random.js` | Reproduzierbarer Zufall für Tagesziele, Strecken und Benchmark |
-| `src/goal-rules.js` | Tagesauswahl, Fortschritt, Abzeichen und Schal-Freischaltungen |
-| `src/journal-store.js` | Journal aus dem lokalen Speicher laden und speichern |
-| `src/goals.js` | Lokale Uhr, Tageswechsel und Spielereignisse mit dem Journal verbinden |
-| `src/pwa.js` | Installationsangebot, Service-Worker-Updates |
-| `src/core.js` | Canvas, Himmelsebene, Layout, automatische Auflösung, Zeichenfunktionen, gemeinsamer Spielzustand |
-| `src/collectibles.js` | Motive, Bezeichnungen und Sammelklänge für die fünf Welten |
-| `src/scores.js` | Bestenliste auf dem Gerät und online (`highscores.php`) |
-| `src/settings.js` | Gespeicherte Einstellungen, Musik, Soundeffekte |
-| `src/level-rules.js` | Namen, Streckenlängen, Geschwindigkeit und Fortschritt |
-| `src/level-rewards.js` | Sterne und Punkte pro Abschnitt |
-| `src/friends.js` | Tierkinder, Sprungverlauf, Wiedersehen und Sammlung |
-| `src/mirror.js` | Spiegelsee, Kristalle, Landungen und Spiegelhase |
-| `src/level-store.js` | Lokale Bestleistungen in `hoppelLevels` |
-| `src/level-audio.js` | Töne zum Punkteflug und Jingles für die fünf Welten |
-| `src/level-progress.js` | Levelübergang und zeitlicher Ablauf der Belohnung |
-| `src/level-view.js` | Fortschrittsanzeige, Tore und Animationen |
-| `src/route.js` | Startstrecke, Abschnittsmuster und zufällige Reihenfolge mit festem Startwert |
-| `src/particles.js` | Sternpartikel bei Sprüngen, Landungen, Belohnungen und Treffern |
-| `src/collisions.js` | Gelände prüfen und Kontakte in Streckenreihenfolge erkennen |
-| `src/damage-rules.js` | Entscheidungen über Gegnerkontakte, Herzabzug, Wolkenflug und Landung |
-| `src/damage.js` | Schaden und Wolkenfahrt auf den Lauf anwenden, Effekte und Spielende auslösen |
-| `src/outfit-store.js` | Outfit und Gesamtzahl der Sammelobjekte in `localStorage` lesen und speichern |
-| `src/rewards.js` | Belohnungen auf den Lauf anwenden, Outfit auswählen, Meldungen und Effekte auslösen |
-| `src/play.js` | Spielereignisse, bewegliche Wolken und Simulation (`tick`) |
-| `src/velvet.js` | Accessoires, Gegner und Plattformen für Velvet Doom |
-| `src/art.js` | Figuren, Gelände, Schnee, Sterne, Blüten und die scrollende Welt |
-| `src/journal-view.js` | Journal zeichnen und den Zielhinweis für den Ergebnisbildschirm formulieren |
-| `src/screens.js` | HUD, Startbildschirm, Einstellungen, Bestenliste, Ergebnis- und Abschiedsbildschirm |
-| `src/card.js` | Weihnachtskarte: `?card` zeigt das Vorschaubild etwa sieben Sekunden animiert vor dem Spiel, im Hochformat als große quadratische Karte mit Kameraschwenk. Tippen oder Taste schließt sie und wirft gleich die Münze ein, danach startet der nächste Tipp das Spiel |
-| `src/party.js` | Easter Egg: BUNNY tippen oder das m24-Schild fünfmal antippen startet eine kosmetische Party auf dem Startbildschirm |
-| `src/guide.js` | Spielhilfe mit sieben Reitern inklusive Weltübersicht, Credits, Tastatursteuerung und Illustrationen der aktuellen Welt |
-| `src/input.js` | Pause, Vollbild, Umschalter, Zeiger- und Tastatureingabe |
-| `src/main.js` | Testschnittstellen, Hauptschleife und der `?bench`-Test |
+| `src/application/simulation.js` | Simulation in 120 Schritten pro Sekunde |
+| `src/application/progress.js` | Ausstehende Speicherungen von Friends und Hoppelhome |
+| `src/infrastructure/progress-store.js` | JSON-Speicher für Freunde und Dorf |
+| `src/input/dialogs.js` | Dialogsteuerung und Pausieren der Simulation |
+| `src/presentation/home-layout.js` | Positionen und Trefferbereiche der Startseite |
+| `src/domain/reward-rules.js` | Spielregeln für Kombos, Zeitfenster, Sammelboni und freigeschaltete Outfits |
+| `src/domain/random.js` | Reproduzierbarer Zufall für Tagesziele, Strecken und Benchmark |
+| `src/domain/goal-rules.js` | Tagesauswahl, Fortschritt, Abzeichen und Schal-Freischaltungen |
+| `src/infrastructure/journal-store.js` | Journal aus dem lokalen Speicher laden und speichern |
+| `src/application/goals.js` | Lokale Uhr, Tageswechsel und Spielereignisse mit dem Journal verbinden |
+| `src/infrastructure/pwa.js` | Installationsangebot, Service-Worker-Updates |
+| `src/presentation/core.js` | Canvas, Himmelsebene, Layout, automatische Auflösung, Zeichenfunktionen und Grafikpuffer |
+| `src/presentation/collectibles.js` | Motive, Bezeichnungen und Sammelklänge für die fünf Welten |
+| `src/infrastructure/scores.js` | Bestenliste auf dem Gerät und online (`highscores.php`) |
+| `src/infrastructure/settings.js` | Gespeicherte Einstellungen, Musik, Soundeffekte |
+| `src/domain/level-rules.js` | Namen, Streckenlängen, Geschwindigkeit und Fortschritt |
+| `src/domain/level-rewards.js` | Sterne und Punkte pro Abschnitt |
+| `src/application/friends.js` | Tierkinder, Sprungverlauf, Wiedersehen und Sammlung |
+| `src/application/mirror.js` | Spiegelsee, Kristalle, Landungen und Spiegelhase |
+| `src/infrastructure/level-store.js` | Lokale Bestleistungen in `hoppelLevels` |
+| `src/presentation/level-audio.js` | Töne zum Punkteflug und Jingles für die fünf Welten |
+| `src/application/level-progress.js` | Levelübergang und zeitlicher Ablauf der Belohnung |
+| `src/presentation/level-view.js` | Fortschrittsanzeige, Tore und Animationen |
+| `src/application/route.js` | Startstrecke, Abschnittsmuster und zufällige Reihenfolge mit festem Startwert |
+| `src/presentation/particles.js` | Sternpartikel bei Sprüngen, Landungen, Belohnungen und Treffern |
+| `src/application/collisions.js` | Gelände prüfen und Kontakte in Streckenreihenfolge erkennen |
+| `src/domain/damage-rules.js` | Entscheidungen über Gegnerkontakte, Herzabzug, Wolkenflug und Landung |
+| `src/application/damage.js` | Schaden und Wolkenfahrt auf den Lauf anwenden, Effekte und Spielende auslösen |
+| `src/infrastructure/outfit-store.js` | Outfit und Gesamtzahl der Sammelobjekte in `localStorage` lesen und speichern |
+| `src/application/rewards.js` | Belohnungen auf den Lauf anwenden, Outfit auswählen, Meldungen und Effekte auslösen |
+| `src/application/play.js` | Spielereignisse und Moduswechsel |
+| `src/presentation/velvet.js` | Accessoires, Gegner und Plattformen für Velvet Doom |
+| `src/presentation/art.js` | Figuren, Gelände, Schnee, Sterne, Blüten und die scrollende Welt |
+| `src/presentation/journal-view.js` | Journal zeichnen und den Zielhinweis für den Ergebnisbildschirm formulieren |
+| `src/presentation/screens.js` | Zeichenreihenfolge für HUD, Startseite, Einstellungen, Rangliste und Ergebnis |
+| `src/presentation/card.js` | Weihnachtskarte: `?card` zeigt das Vorschaubild etwa sieben Sekunden animiert vor dem Spiel, im Hochformat als große quadratische Karte mit Kameraschwenk. Tippen oder Taste schließt sie und wirft gleich die Münze ein, danach startet der nächste Tipp das Spiel |
+| `src/presentation/party.js` | Easter Egg: BUNNY tippen oder das m24-Schild fünfmal antippen startet eine kosmetische Party auf dem Startbildschirm |
+| `src/presentation/guide.js` | Spielhilfe mit acht Reitern inklusive Weltübersicht, Credits, Tastatursteuerung und Illustrationen der aktuellen Welt |
+| `src/input/input.js` | Pause, Vollbild, Umschalter, Zeiger- und Tastatureingabe |
+| `src/main.js` | Browseranbindung, Hauptschleife und der `?bench`-Test |
 
 Regeln für Änderungen:
 
-- Code, der beim Laden sofort ausgeführt wird, darf nur Funktionen und Variablen aus derselben
-  oder einer früher geladenen Datei verwenden. Innerhalb von Funktionen, die erst später
-  aufgerufen werden, ist alles erreichbar.
-- Neue Skripte nur in `index.html` in den zusammenhängenden Block mit
-  `<script src="src/name.js"></script>` einfügen. Neue Mediendateien in
-  `assets/` ablegen und in `tools/assets.cjs` eintragen. Build und Testserver lesen dieselbe Liste.
+- Neue Module über explizite Imports einbinden und zyklische Abhängigkeiten vermeiden.
+- Neue Mediendateien in `assets/` ablegen und in `tools/assets.cjs` eintragen. Build und Testserver lesen dieselbe Liste.
 - `tick()` merkt sich die Höhe nach der Wolkenbewegung und vor dem freien Fall.
   `resolveTerrain()` und `resolveItems()` nutzen beide diese Höhe. Die Reihenfolge
   der Objekte ist wichtig, weil Schild und Magnet sofort wirken.
@@ -136,7 +137,7 @@ den Schlüssel `hoppelJournal`. Die Texte und Zeichenbefehle liegen in `journal-
   Partikel im selben Durchlauf zur Wiederverwendung aus. Bei reduzierter Bewegung
   erzeugt `burst()` höchstens zwei Partikel pro Aufruf.
 - Spiegelsee: Wasserverlauf und Lichtstrahlen liegen als vorgerenderter, sich wiederholender Streifen vor
-  (`lakeWater()` in `mirror.js`), pro Bild nur zwei Kopien statt bis zu 19 halbtransparenter Flächen.
+  (`lakeWater()` in `mirror-view.js`), pro Bild nur zwei Kopien statt bis zu 19 halbtransparenter Flächen.
   Spiegelhase und gespiegelte Tierkinder werden nur über dem Wasser gezeichnet.
 - Die Auflösung sinkt bei Überlast in Schritten bis 75 % und wird zurückgenommen, wenn es nichts bringt.
 - Einstellungen: Snow (Full, Light, Off), Stars, Petals, Show FPS.
