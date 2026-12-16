@@ -12,7 +12,7 @@ import {W,X,Y,adaptResolution,benchmark,bg,bitmapSnow,canvas,portrait,quality,re
 import {browserFeedback} from './presentation/feedback.js'
 import {setEffectsRandom} from './presentation/particles.js'
 import {draw} from './presentation/screens.js'
-import {rotateNotice} from './presentation/screens.js'
+import {rotateNotice} from './presentation/display-view.js'
 import {frozen} from './presentation/sky.js'
 import './presentation/card.js'
 

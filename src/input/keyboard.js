@@ -8,7 +8,7 @@ import {board,nameField,nextTable,publishScore,showScores} from '../infrastructu
 import {benchmark,portrait} from '../presentation/core.js'
 import {infoButton,openInfo} from '../presentation/guide.js'
 import {partyKey} from '../presentation/party.js'
-import {settingsRows} from '../presentation/screens.js'
+import {settingsRows} from '../presentation/options.js'
 import {openLooks} from '../presentation/wardrobe.js'
 import {full,pause,restoreDisplay} from './display.js'
 import {action,exitGame,menu,switchSeason,toggle} from './commands.js'

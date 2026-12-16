@@ -57,6 +57,10 @@ Die 135 Referenzbilder stammen aus dem unveränderten Stand 8b9292a. In home-lay
 
 Tastatur und Zeiger rufen gemeinsame Aktionen auf. dialogs.js bündelt die offenen Dialoge und die Eingabesperre. Der Wechsel zwischen Spiel und Pause bleibt in display.js. Die Tastatur unterscheidet weiterhin zwischen Buchstaben für BUNNY und physischen Tasten für die Spielsteuerung.
 
+### Etappe 10 · Ansichten
+
+screens.js koordiniert die Zeichenreihenfolge. Startseite, HUD, Einstellungen, Rangliste mit Ergebnis sowie Abschied und Drehhinweis liegen in eigenen Modulen. button.js enthält den gemeinsamen Canvas-Button.
+
 ## Nächster Schritt
 
 Die ersten sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
