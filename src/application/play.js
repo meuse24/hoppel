@@ -1,4 +1,5 @@
-import {flushBook,resetNotice} from './buddies.js'
+import {flushProgress} from './progress.js'
+import {resetNotice} from './buddies.js'
 import {damageRules} from '../domain/damage-rules.js'
 import {loseFriend} from './friends.js'
 import {canEnter,runPhase} from '../domain/flow.js'
@@ -16,7 +17,7 @@ import {villagePickup} from './village.js'
 let record=false
 function enterMode(next){
  if(!canEnter(session.mode,next))return false
- if(session.mode==='play')flushBook()
+ if(session.mode==='play')flushProgress()
  session.mode=next
  return true
 }

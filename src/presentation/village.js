@@ -7,6 +7,7 @@ import {at,box,end,gold,ink,label,path,pill,star,white} from './core.js'
 import {paintVillage,places} from './village-art.js'
 
 const villageDialog=document.querySelector('#village')
+villageDialog.querySelector('[data-per-heart]').textContent=perHeart
 const map=villageDialog.querySelector('#village-map')
 const scenery=map.querySelector('canvas')
 const build=villageDialog.querySelector('#construct')
@@ -48,7 +49,7 @@ function refresh(){
   button.setAttribute('aria-label',plots[i].name+(ready?' · Ready':''))
   button.setAttribute('aria-pressed',String(i===selected))
  })
- villageDialog.querySelector('output').textContent='♥ '+balance+' · '+village.houses.filter(h=>h.stage).length+'/5 homes'
+ villageDialog.querySelector('output').textContent='♥ '+balance+' · '+village.houses.filter(h=>h.stage).length+'/'+plots.length+' homes'
  villageDialog.querySelector('strong').textContent=plots[selected].name
  const hint=stage===2?'Fully upgraded':balance>=target?action+' now!':(target-balance)+' more ♥ to '+action.toLowerCase()
  const complete=village.houses.every(h=>h.stage===2)

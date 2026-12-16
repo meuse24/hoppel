@@ -61,6 +61,10 @@ Tastatur und Zeiger rufen gemeinsame Aktionen auf. dialogs.js bündelt die offen
 
 screens.js koordiniert die Zeichenreihenfolge. Startseite, HUD, Einstellungen, Rangliste mit Ergebnis sowie Abschied und Drehhinweis liegen in eigenen Modulen. button.js enthält den gemeinsamen Canvas-Button.
 
+### Etappe 11 · Speicher und Schwellenwerte
+
+Friends und Hoppelhome verwenden denselben JSON-Adapter mit den bisherigen Schlüsseln und Datenformaten. Die Werte für Schleife, Krone und Dorfherz kommen aus den Spielregeln. Das Dorf bündelt Sammelobjekte für eine Sekunde. Herzen, Bau und Farbe werden sofort gesichert. Beim Verlassen des Spielmodus, Ausblenden und Seitenwechsel werden ausstehende Änderungen gespeichert. Bei einem abrupten Prozessabbruch kann der letzte noch offene Block verloren gehen. Tests prüfen Bündelung, Pause und den erneuten Versuch nach einem Speicherfehler.
+
 ## Nächster Schritt
 
 Die ersten sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.

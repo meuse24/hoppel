@@ -1,4 +1,4 @@
-import {flushBook} from './application/buddies.js'
+import {flushProgress} from './application/progress.js'
 import {enterMode,reset} from './application/play.js'
 import {connectGame} from './application/runtime.js'
 import {session} from './application/session.js'
@@ -27,8 +27,8 @@ connectGame({
  get theme(){return theme}
 },browserFeedback)
 
-window.addEventListener('pagehide',flushBook)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flushBook()})
+window.addEventListener('pagehide',flushProgress)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress()})
 let acc=0,last=performance.now()
 function advance(ms){
  acc+=ms/1000

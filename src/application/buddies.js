@@ -1,14 +1,14 @@
-import {restoreBuddies,travel,names} from '../domain/buddies.js'
-import {loadBook,saveBook} from '../infrastructure/buddy-store.js'
+import {restoreBuddies,travel,names,crownDistance} from '../domain/buddies.js'
+import {buddyStore} from '../infrastructure/progress-store.js'
 import {feedback,runtime} from './runtime.js'
 import {session} from './session.js'
 
-const book=restoreBuddies(loadBook())
+const book=restoreBuddies(buddyStore.load())
 let notice=null,pending=0,saved=true
 function flushBook(){
  if(!pending)return
- saved=saveBook(book)
- pending=0
+ saved=buddyStore.save(book)
+ pending=saved?0:1
 }
 function chooseBuddy(id){
  if(book.bond[id]==null)return
@@ -20,7 +20,7 @@ function resetNotice(){notice=null}
 function walkBuddies(dx,seed){
  if(runtime.benchmark||session.mode!=='play'||dx<=0)return
  if(notice&&session.t-notice.start>2.6)notice=null
- if(book.count===names.length&&(book.active===null||book.bond[book.active]>=750))return
+ if(book.count===names.length&&(book.active===null||book.bond[book.active]>=crownDistance))return
  // Keep the gameplay random sequence untouched.
  const event=travel(book,dx/40,()=>((Math.imul(seed,2654435761)>>>0)/4294967296))
  pending+=dx

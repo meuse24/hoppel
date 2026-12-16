@@ -1,11 +1,12 @@
 const names=['Pipsi','Mochi','Flauschi','Pingu','Lumi','Wölkchen']
-const bondLevel=m=>m>=750?2:m>=250?1:0
+const bowDistance=250,crownDistance=750
+const bondLevel=m=>m>=crownDistance?2:m>=bowDistance?1:0
 const searchDistance=n=>n?100:20
 const hatchDistance=n=>n?100+80*n:60
 function restoreBuddies(data){
  const bond=names.map((_,i)=>{
   const m=data?.bond?.[i]
-  return Number.isFinite(m)&&m>=0?Math.min(m,750):null
+  return Number.isFinite(m)&&m>=0?Math.min(m,crownDistance):null
  })
  const count=bond.filter(m=>m!==null).length
  const limit=searchDistance(count)+hatchDistance(count)
@@ -20,7 +21,7 @@ function travel(book,meters,random){
  let event
  if(active!==null){
   const before=bondLevel(bond[active])
-  bond[active]=Math.min(750,bond[active]+meters)
+  bond[active]=Math.min(crownDistance,bond[active]+meters)
   if(before!==bondLevel(bond[active]))event={kind:'bond',id:active}
  }
  if(count===names.length)return event
@@ -39,4 +40,4 @@ function travel(book,meters,random){
  }
  return seeking&&book.meters>=search?{kind:'egg'}:event
 }
-export {names,bondLevel,searchDistance,hatchDistance,restoreBuddies,travel}
+export {names,bowDistance,crownDistance,bondLevel,searchDistance,hatchDistance,restoreBuddies,travel}

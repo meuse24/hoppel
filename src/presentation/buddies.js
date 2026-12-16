@@ -1,6 +1,6 @@
 import {book,chooseBuddy,notice,saved} from '../application/buddies.js'
 import {session,run} from '../application/session.js'
-import {names,bondLevel,searchDistance,hatchDistance} from '../domain/buddies.js'
+import {names,bowDistance,crownDistance,bondLevel,searchDistance,hatchDistance} from '../domain/buddies.js'
 import {gentle} from '../infrastructure/preferences.js'
 import {at,end,c,oval,path,star,pill,label,ink,white,pink,gold,sin,cos,useContext,benchmark,X,Y,H,W,hud} from './core.js'
 
@@ -128,6 +128,8 @@ function buddyHud(){
  label(text,23,0,21,white)
  end()
 }
+for(const label of document.querySelectorAll('[data-bow]'))label.textContent=bowDistance
+for(const label of document.querySelectorAll('[data-crown]'))label.textContent=crownDistance
 const album=document.querySelector('#buddies')
 const cards=names.map((name,id)=>{
  const button=document.createElement('button'),image=document.createElement('canvas')
@@ -141,13 +143,13 @@ const cards=names.map((name,id)=>{
  return {button,image,title,detail}
 })
 function refreshAlbum(){
- album.querySelector('output').textContent=book.count+' / 6   ·   '+journey()+(saved?'':' · Session only')
+ album.querySelector('output').textContent=book.count+' / '+names.length+'   ·   '+journey()+(saved?'':' · Session only')
  cards.forEach(({button,image,title,detail},id)=>{
   const m=book.bond[id],locked=m===null,level=bondLevel(m)
   button.disabled=locked
   button.setAttribute('aria-pressed',String(id===book.active))
   title.textContent=locked?'???':names[id]+(id===book.active?' ✓':'')
-  detail.textContent=locked?'Unhatched':level===2?'Best friends':Math.floor(m)+' / '+(level?750:250)+' m'
+  detail.textContent=locked?'Unhatched':level===2?'Best friends':Math.floor(m)+' / '+(level?crownDistance:bowDistance)+' m'
   const previous=c
   useContext(image.getContext('2d'))
   try{
