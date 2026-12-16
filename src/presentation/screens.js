@@ -1,3 +1,4 @@
+import {homeLayout,logoLayout} from './home-layout.js'
 import {journal} from '../application/goals.js'
 import {visibleScore} from '../application/level-progress.js'
 import {enterMode,record} from '../application/play.js'
@@ -23,13 +24,13 @@ import {journalView,nextGoal} from './journal-view.js'
 import {drawFinish,levelMeter,wideLevelHud} from './level-view.js'
 import {confetti,party,partyColor,stopParty} from './party.js'
 import {sky} from './sky.js'
-import {drawVillageButton,homeScale} from './village.js'
+import {drawVillageButton} from './village.js'
 
 // HUD, menus, high score table, results and other screens.
 function logo(){
- const compact=W/hud<1240&&H<960
- at(mid(),H*(compact ? .303 : .265)+sin(session.t*2)*4,0,Math.min(compact ? .76 : 1,W/990))
- at(0,-115,party&&!gentle?-.06+sin(session.t*9)*.35:-.06)
+ const layout=logoLayout(W,H,hud,session.t)
+ at(layout.x,layout.y,0,layout.scale)
+ at(0,layout.badgeY,party&&!gentle?-.06+sin(session.t*9)*.35:-.06)
  pill(0,0,146,63,party?partyColor(0,180):winter||velvet?theme.color:'#8243bb')
  label('m24',0,-2,50,white)
  end()
@@ -57,6 +58,40 @@ function logo(){
  collectible(total/2-58,-60,1.5,winter?.08:.3,true)
  end()
 }
+
+function homeHeader({header}){
+ const {top,second,outfit:lookX}=header
+ if(party)confetti()
+ logo()
+ anchored(W,0,hud)
+ pill(W-header.scores,top,202,54,'#8544ae')
+ label('High Scores',W-header.scores,top,25,white)
+ pill(W-header.world,second,220,48,theme.color)
+ label(theme.name+(worldCount()>1?'  >':''),W-header.world,second,blossom?20:23,white)
+ const nextWorld=worlds[worldCount()]
+ if(nextWorld){
+  label('Clear Level '+worldCount()+' for',W-header.world,second+44,20,ink,white,6)
+  label(nextWorld.name,W-header.world,second+68,23,ink,white,6)
+ }
+ end()
+ anchored(0,0,hud)
+ pill(header.best,top+1,188,54)
+ star(header.best-61,top,1.45,'#ffb517')
+ label('Best: '+best,header.best+17,top+1,22)
+ pill(lookX,second,220,48)
+ oval(lookX-88,second,13,13,outfits[outfit].color,ink,2)
+ label((outfit===5?'':'Outfit: ')+outfits[outfit].name+'  >',lookX+14,second,21)
+ const goal=lookGoal()
+ label(goal,lookX,second+42,Math.min(20,422/goal.length),ink,white,6)
+ if(levelRecords.highest>1){
+  pill(137,211,216,40,theme.color)
+  label('Best level '+levelRecords.highest,106,211,20,white)
+  star(174,211,1,gold)
+  label(levelRecords.total,207,211,19,white)
+ }
+ end()
+}
+
 function scoreTable(){
  const m=mid(),h=H/2
  c.fillStyle='#45204f91';c.fillRect(0,0,W,H)
@@ -316,36 +351,9 @@ function drawScene(){
  if(journal)return journalView()
  if(board||session.mode==='scores')return scoreTable()
  let m=mid(),home=session.mode==='home'
+ const layout=home?homeLayout(W,H,Y,hud):null
  if(home){
- if(party)confetti()
- logo()
- anchored(W,0,hud)
- pill(W-278,57,202,54,'#8544ae')
- label('High Scores',W-278,57,25,white)
- pill(W-137,126,220,48,theme.color)
- label(theme.name+(worldCount()>1?'  >':''),W-137,126,blossom?20:23,white)
- const nextWorld=worlds[worldCount()]
- if(nextWorld){
-  label('Clear Level '+worldCount()+' for',W-137,170,20,ink,white,6)
-  label(nextWorld.name,W-137,194,23,ink,white,6)
- }
- end()
- anchored(0,0,hud)
- pill(121,58,188,54)
- star(60,57,1.45,'#ffb517')
- label('Best: '+best,138,58,22)
- pill(137,126,220,48)
- oval(49,126,13,13,outfits[outfit].color,ink,2)
- label((outfit===5?'':'Outfit: ')+outfits[outfit].name+'  >',151,126,21)
- const goal=lookGoal()
- label(goal,137,168,Math.min(20,422/goal.length),ink,white,6)
- if(levelRecords.highest>1){
-  pill(137,211,216,40,theme.color)
-  label('Best level '+levelRecords.highest,106,211,20,white)
-  star(174,211,1,gold)
-  label(levelRecords.total,207,211,19,white)
- }
- end()
+  homeHeader(layout)
  }else{
  if(cacheHud){
   // The score changes every frame and is drawn from its own small cache.
@@ -390,7 +398,7 @@ function drawScene(){
  buddyHud()
  if(run.lostHeart)drawLostHeart(run.lostHeart)
  if(session.mode==='play')return run.finish?drawFinish():undefined
- if(home||session.mode==='demo')return arcade(home)
+ if(home||session.mode==='demo')return arcade(home,layout)
  if(session.mode==='over')return
  if(!home){
  c.fillStyle='#45204f65';c.fillRect(0,0,W,H)
@@ -414,7 +422,7 @@ function button(x,y,text,coin=false){
  label(text,coin?27:0,-5,coin?33:36,white)
  end()
 }
-function arcade(home){
+function arcade(home,layout){
  const m=mid()
  if(!home){
   const lake=run.mirror&&player.dist>=run.mirror.start-270&&player.dist<=run.mirror.end
@@ -430,23 +438,24 @@ function arcade(home){
  }
  button(m,home?H*.512:Y+(H-Y)*.55,session.credit?'START':'INSERT COIN',!session.credit)
  if(home){
-  const scaleGoal=homeScale()
-  pill(126*scaleGoal,Y+(H-Y)*.33,205*scaleGoal,47*scaleGoal,'#8544ae')
-  label('Daily goals',126*scaleGoal,Y+(H-Y)*.33,24*scaleGoal,white)
+  const {scale:scaleGoal,y,goals,exit,friends}=layout
+  pill(goals,y,205*scaleGoal,47*scaleGoal,'#8544ae')
+  label('Daily goals',goals,y,24*scaleGoal,white)
   // After the coin, Exit mirrors Daily goals on the right.
   if(session.credit){
-   pill(W-96*scaleGoal,Y+(H-Y)*.33,140*scaleGoal,47*scaleGoal,'#754399')
-   label('Exit',W-96*scaleGoal,Y+(H-Y)*.33,24*scaleGoal,white)
+   pill(exit,y,140*scaleGoal,47*scaleGoal,'#754399')
+   label('Exit',exit,y,24*scaleGoal,white)
   }
-  at(m-101*scaleGoal,Y+(H-Y)*.33,0,scaleGoal)
+  at(friends,y,0,scaleGoal)
   pill(0,0,183,47,'#087e71')
   at(-59,0,-.2,.65);egg(0);end()
   label('Friends',17,0,24,white)
   end()
-  drawVillageButton()
+  drawVillageButton(layout)
   label('Tap or press Space  •  Twice to double jump',installButton.hidden?m:m-65/S,Y+(H-Y)*.72,Math.min(25*hud,(W-(installButton.hidden?0:145/S))/24),ink,white,8)
  }
 }
+
 const settingsRows=()=>winter||blossom?7:6
 const rowSpacing=()=>settingsRows()===7?48:52
 function options(){

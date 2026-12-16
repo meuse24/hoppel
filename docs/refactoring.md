@@ -1,6 +1,6 @@
 # Refactoring von Hoppelpop
 
-Stand 15. Dezember 2026 · Ausgangspunkt `ef9770a`
+Stand 16. Dezember 2026 · Ausgangspunkt `ef9770a`
 
 ## Ziel und Umfang
 
@@ -47,8 +47,14 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 - Die drei älteren Browsertests sind korrigiert. `play.cjs` startet mit 50 gesammelten Objekten, damit der Lauf die Mint-Schwelle von 100 erreicht. `exit-test.cjs` wartet nach dem Drehen ins Querformat, bis das Spiel das neue Format übernommen hat. Vorher zählte das Tippen noch als Hochformat. `render-recovery.cjs` startet Chrome wie der Bildvergleich mit Software-Rendering. Chrome wechselt sonst nach mehreren Pixel-Auslesungen das Rendering, und die Kantenglättung der Blütenblätter ändert sich. Alle drei Tests bestehen, `exit-test.cjs` dreimal hintereinander.
 - Release `e0471439549f` (Stand `0dd68ea`) ist am 15. Dezember 2026 veröffentlicht. Geändert waren nur `card.html`, `game.js`, `index.html` und `sw.js`. Sie wurden als geprüfte `.upload`-Kopien hochgeladen und umbenannt, `sw.js` zuletzt. `highscores.php`, `.htaccess` und die Bestenliste blieben unverändert. Alle Dateien stimmen live mit `dist/` überein. Startseite, `?card` und `highscores.php` antworten, `release-test.cjs` besteht gegen die Live-Seite.
 
+## Zweiter Block ab 8b9292a
+
+### Etappe 8 · Startseite
+
+Die 135 Referenzbilder stammen aus dem unveränderten Stand 8b9292a. In home-layout.js stehen die Positionen, Touchbereiche und die Geometrie des m24-Logos. Der Layouttest deckt vier Breiten und den Exit-Button vor und nach dem Münzeinwurf ab.
+
 ## Nächster Schritt
 
-Die sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
+Die ersten sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
 
 Für jeden weiteren Block den Ausgangsstand sichern und die Prüfergebnisse hier ergänzen. Die versionierten Tests laufen mit `npm test`. Die lokalen Playwright-Prüfungen sind in `test/README.md` beschrieben. Vor und nach Änderungen dieselbe Taktung und dieselbe Browserversion verwenden.

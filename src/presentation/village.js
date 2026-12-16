@@ -3,7 +3,7 @@ import {buildHouse,paintHouse,readyToBuild,saveVillage,village,villageHearts,vil
 import {goal,nextPlot,paints,perHeart,plots} from '../domain/village.js'
 import {gentle} from '../infrastructure/preferences.js'
 import {audio,note} from '../infrastructure/settings.js'
-import {H,W,Y,at,box,end,gold,hud,ink,label,mid,path,pill,star,white} from './core.js'
+import {at,box,end,gold,ink,label,path,pill,star,white} from './core.js'
 import {paintVillage,places} from './village-art.js'
 
 const villageDialog=document.querySelector('#village')
@@ -12,10 +12,8 @@ const scenery=map.querySelector('canvas')
 const build=villageDialog.querySelector('#construct')
 const paint=villageDialog.querySelector('#paint-house')
 let selected=0,frame=0,lastPaint=0,sparkle=-Infinity
-function homeScale(){return Math.min(hud,W/880)}
-function drawVillageButton(){
- const s=homeScale()
- at(mid()+101*s,Y+(H-Y)*.33,0,s)
+function drawVillageButton({village:x,y,scale}){
+ at(x,y,0,scale)
  pill(0,0,183,47,'#ad355f')
  box(-73,-4,22,17,4,white,ink,2)
  path('M-77 -3 L-62 -16 L-47 -3Z',gold,ink,2)
@@ -92,4 +90,4 @@ villageDialog.onclose=()=>{
  cancelAnimationFrame(frame)
  session.idleTime=0
 }
-export {villageDialog,openVillage,homeScale,drawVillageButton}
+export {villageDialog,openVillage,drawVillageButton}

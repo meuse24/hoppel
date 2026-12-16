@@ -1,3 +1,4 @@
+import {homeLayout} from '../presentation/home-layout.js'
 import {changeScarf,journal,openJournal} from '../application/goals.js'
 import {attract,enterMode,jump,reset,waitingForCoin} from '../application/play.js'
 import {changeLook} from '../application/rewards.js'
@@ -13,7 +14,7 @@ import {guide,guideKey,infoButton,openInfo} from '../presentation/guide.js'
 import {partyKey,partyTap} from '../presentation/party.js'
 import {byeScale,exitGame,rowSpacing,settingsRows} from '../presentation/screens.js'
 import {openLooks,wardrobe} from '../presentation/wardrobe.js'
-import {homeScale,openVillage,villageDialog} from '../presentation/village.js'
+import {openVillage,villageDialog} from '../presentation/village.js'
 import {full,pause,restoreDisplay} from './display.js'
 
 function refreshLayout(){
@@ -118,16 +119,17 @@ canvas.onpointerdown=e=>{
   else ui.coinPointer=e.pointerId
   return
  }
- if(session.mode==='home'&&Math.abs(y-Y-(H-Y)*.33)<31*hud){
-  const scale=homeScale()
-  if(Math.abs(dx/scale+101)<96)return openAlbum()
-  if(Math.abs(dx/scale-101)<96)return openVillage()
-  if(session.credit&&W-x<200*scale)return exitGame()
-  if(x<240*scale)return openJournal()
+ if(session.mode==='home'){
+  const target=homeLayout(W,H,Y,hud).actionAt(x,y,session.credit)
+  if(target==='friends')return openAlbum()
+  if(target==='village')return openVillage()
+  if(target==='exit')return exitGame()
+  if(target==='goals')return openJournal()
+  if(partyTap(x,y))return
+  if(target==='world')return switchSeason()
+  if(target==='scores')return showScores()
+  if(target==='outfit')return openLooks()
  }
- if(session.mode==='home'&&partyTap(x,y))return
- if(session.mode==='home'&&Math.abs(right-137)<112&&top>=95&&top<160)return switchSeason()
- if(session.mode==='home'&&top<95&&(x<224*hud||Math.abs(right-278)<105))return showScores()
  if(session.mode==='over'){
   if(top<95&&right<95&&Math.abs(dx)>265*panel)return menu()
   if(Math.abs(dx)<(scoreState.submission?235:146)*panel&&Math.abs(dy/panel-93)<34){
@@ -141,8 +143,7 @@ canvas.onpointerdown=e=>{
   }
   return
  }
- if(session.mode==='home'&&x<260*hud&&top>=95&&top<186)openLooks()
- else if(top<95&&right<95)menu()
+ if(top<95&&right<95)menu()
  else if(mobile&&!isFull()&&(session.mode==='pause'||session.credit))ui.displayPointer=e.pointerId
  else if(top<95&&Math.abs(right-209)<38&&['pause','play'].includes(session.mode))pause()
  else if(e.pointerType!=='mouse'&&waitingForCoin())ui.coinPointer=e.pointerId

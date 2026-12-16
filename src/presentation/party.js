@@ -1,7 +1,8 @@
+import {logoLayout} from './home-layout.js'
 import {session} from '../application/session.js'
 import {gentle} from '../infrastructure/preferences.js'
 import {disco,note,partyMusic} from '../infrastructure/settings.js'
-import {H,PI,W,box,c,hud,ink,mid,oval,path,sin,star} from './core.js'
+import {H,PI,W,box,c,hud,ink,oval,path,sin,star} from './core.js'
 
 // Easter egg: type BUNNY or tap the m24 badge five times on the title screen.
 // Purely cosmetic: rainbow logo, confetti, a spinning badge and a cool bunny.
@@ -25,10 +26,9 @@ function partyKey(key){
  partyTyped=(partyTyped+key.toUpperCase()).slice(-partyWord.length)
  if(partyTyped===partyWord){partyTyped='';startParty()}
 }
-// Badge geometry mirrors logo() in screens.js.
 function partyBadge(){
- const compact=W/hud<1240&&H<960,s=Math.min(compact?.76:1,W/990)
- return {x:mid(),y:H*(compact?.303:.265)+sin(session.t*2)*4-115*s,s}
+ const {x,y,scale:s,badgeY}=logoLayout(W,H,hud,session.t)
+ return {x,y:y+badgeY*s,s}
 }
 function partyTap(x,y){
  const b=partyBadge()
