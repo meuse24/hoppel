@@ -1,5 +1,7 @@
 # Zugangsdaten und lokale Konfiguration
 ftp.txt
+/.hoppel-rate-*.php
+/.hoppel-scores-*.php
 .env
 .env.*
 .claude/settings.local.json
@@ -20,6 +22,7 @@ Originale/
 # Nur reproduzierbare Tests und die Bildreferenz versionieren
 test/*
 !test/*.test.cjs
+!test/highscores.cjs
 !test/parity-baseline.json
 !test/browser/
 test/browser/*

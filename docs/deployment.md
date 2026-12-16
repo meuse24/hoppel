@@ -40,3 +40,10 @@ für einen neuen Link, etwa mit angehängtem `?w=2`.
 
 `highscores.php` legt die Bestenliste als Datei im selben Verzeichnis an. Diese Datei gehört
 nicht zum Release und darf beim Upload nie überschrieben oder gelöscht werden.
+
+Die Eintragsbegrenzung verwendet zusätzlich die vom Server angelegte Datei
+`.hoppel-rate-v1.php`. Beide Datendateien und ihre temporären Kopien beim
+Upload auslassen. Der PHP-Prozess benötigt Schreibrechte im Verzeichnis.
+Bei einem vorgeschalteten Proxy muss der Webserver die tatsächliche
+Clientadresse in `REMOTE_ADDR` bereitstellen. Sonst teilen alle Nutzer
+des Proxys ein Limit. Einzelheiten stehen in [hardening.md](hardening.md).
