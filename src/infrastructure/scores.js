@@ -57,12 +57,19 @@ function saveScores(){
   localStorage.popScores2=JSON.stringify(scores)
   localStorage.popBest2=best
   localStorage.popName=playerName
+  stored=true
  }catch{stored=false}
 }
 try{
- const saved=JSON.parse(localStorage.popScores2||'[]')
  playerName=(localStorage.popName||'').slice(0,10)
- if(Array.isArray(saved))scores=saved.filter(r=>r&&Number.isSafeInteger(r.points)&&r.points>0&&typeof r.name==='string')
+ const saved=JSON.parse(localStorage.popScores2||'[]')
+ if(Array.isArray(saved)){
+  for(const row of saved){
+   if(!Number.isSafeInteger(row?.points)||row.points<1||typeof row.name!=='string')continue
+   const berries=Number.isSafeInteger(row.berries)&&row.berries>=0?row.berries:null
+   scores.push({points:row.points,name:row.name.slice(0,10)||'Player',berries})
+  }
+ }
 }catch{}
 function sortScores(){
  scores.sort((a,b)=>b.points-a.points)

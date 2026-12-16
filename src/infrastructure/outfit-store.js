@@ -1,10 +1,14 @@
 // Browser storage for outfit progress. Keep the keys used by existing saves.
+function counter(text){
+ const n=Number(text)
+ return Number.isSafeInteger(n)&&n>=0?n:0
+}
 const outfitStore={
  load(){
   let total=0,outfit=0,owned=[0]
   try{
-   total=Math.max(0,parseInt(localStorage.popTotal)||0)
-   outfit=Math.max(0,parseInt(localStorage.popLook)||0)
+   total=counter(localStorage.popTotal)
+   outfit=counter(localStorage.popLook)
    // Preserve earned colours from the old pickup-only progression.
    const saved=localStorage.popOutfits
    if(saved===undefined){
@@ -13,7 +17,7 @@ const outfitStore={
    }
    else{
     const ids=JSON.parse(saved)
-    if(Array.isArray(ids))owned.push(...ids)
+    if(Array.isArray(ids))for(const id of ids)if(Number.isSafeInteger(id)&&id>=0)owned.push(id)
    }
   }catch{}
   return {total,outfit,owned:new Set(owned)}

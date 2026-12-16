@@ -6,7 +6,7 @@ const levelStore=(()=>{
    const saved=JSON.parse(localStorage.getItem(key))
    if(Number.isSafeInteger(saved?.highest)&&saved.highest>0)records.highest=saved.highest
    for(const [id,n] of Object.entries(saved?.stars??{})){
-    if(/^[1-9]\d*$/.test(id)&&[1,2,3].includes(n))records.stars[id]=n
+    if(Number.isSafeInteger(Number(id))&&/^[1-9]\d*$/.test(id)&&[1,2,3].includes(n))records.stars[id]=n
    }
   }catch{}
   records.total=Object.values(records.stars).reduce((sum,n)=>sum+n,0)
