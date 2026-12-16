@@ -51,7 +51,7 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 
 ### Etappe 8 · Startseite
 
-Die 135 Referenzbilder stammen aus dem unveränderten Stand 8b9292a. In home-layout.js stehen die Positionen, Touchbereiche und die Geometrie des m24-Logos. Der Layouttest deckt vier Breiten und den Exit-Button vor und nach dem Münzeinwurf ab.
+Die 135 Referenzwerte für den Bildvergleich stammen aus dem unveränderten Stand 8b9292a. In home-layout.js stehen die Positionen, Touchbereiche und die Geometrie des m24-Logos. Der Layouttest deckt vier Breiten und den Exit-Button vor und nach dem Münzeinwurf ab.
 
 ### Etappe 9 · Eingaben und Dialoge
 
@@ -65,8 +65,40 @@ screens.js koordiniert die Zeichenreihenfolge. Startseite, HUD, Einstellungen, R
 
 Friends und Hoppelhome verwenden denselben JSON-Adapter mit den bisherigen Schlüsseln und Datenformaten. Die Werte für Schleife, Krone und Dorfherz kommen aus den Spielregeln. Das Dorf bündelt Sammelobjekte für eine Sekunde. Herzen, Bau und Farbe werden sofort gesichert. Beim Verlassen des Spielmodus, Ausblenden und Seitenwechsel werden ausstehende Änderungen gespeichert. Bei einem abrupten Prozessabbruch kann der letzte noch offene Block verloren gehen. Tests prüfen Bündelung, Pause und den erneuten Versuch nach einem Speicherfehler.
 
+### Etappe 12 · Regressionstests
+
+Der Bildvergleich erfasst Canvas, Hintergrund und Spielzustand für neun Zeitpunkte in fünf Welten auf drei simulierten Geräten. Die Hashwerte in `test/parity-baseline.json` stammen von Chrome 159.0.8154.59 unter Windows mit Software-Rendering. Andere Browser- oder Schriftversionen können die Pixel verändern. Bei Abweichungen zuerst beide Stände unter gleichen Bedingungen prüfen. Der Aufruf mit `record` überschreibt die Referenzdatei.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Etappen 8 bis 10 | Je 46 Node-Tests und Modulprüfung bestanden |
+| Etappe 11 | 48 Node-Tests und Modulprüfung bestanden |
+| Etappe 12 | 49 Node-Tests und Lint bestanden |
+| Referenzlauf mit Startwert 42 | 1.338 Punkte, 40 Sammelobjekte, Treffer in Schritt 970, 1170 und 1603 |
+| Browser | Touch und Tastatur, Dialoge, Bau und Neuladen, Hilfe in zwölf Fenstergrößen, Party per QWERTZ, QWERTY und fünf Berührungen bestanden |
+| Bildvergleich mit 8b9292a | Alle 135 Vergleiche identisch |
+| Benchmark | Alle fünf Varianten erreichten 6.367 Punkte und 85 Sammelobjekte ohne Speichereinträge |
+| Release | Build `1cfa25a44454` und lokaler Start über `file://` bestanden |
+
+Die Browserprüfungen benötigen Playwright mit installiertem Chromium oder einen Pfad zur Chrome-Anwendung in `CHROME`. Die folgenden Befehle im Projektverzeichnis ausführen.
+
+```sh
+npm test
+npm run lint
+npm run test:browser
+npm run build
+node test/browser/release-test.cjs
+```
+
+Für die folgenden zwei Prüfungen zusätzlich `npm start` in einem eigenen Terminal auf Port 5217 laufen lassen.
+
+```sh
+node test/browser/bench-test.cjs
+node test/browser/parity.cjs check
+```
+
 ## Nächster Schritt
 
-Die ersten sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.
+Die zwölf Etappen sind lokal abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil.
 
-Für jeden weiteren Block den Ausgangsstand sichern und die Prüfergebnisse hier ergänzen. Die versionierten Tests laufen mit `npm test`. Die lokalen Playwright-Prüfungen sind in `test/README.md` beschrieben. Vor und nach Änderungen dieselbe Taktung und dieselbe Browserversion verwenden.
+Für jeden weiteren Block den Ausgangsstand sichern und die Prüfergebnisse hier ergänzen. Vor und nach Änderungen dieselbe Taktung und dieselbe Browserversion verwenden.

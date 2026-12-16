@@ -17,9 +17,19 @@ __pycache__/
 # Nur lokal: Archiv, Originalvorlagen und Tests
 archive/
 Originale/
-# test/ bleibt lokal, nur die Node-Tests kommen ins Repository
+# Nur reproduzierbare Tests und die Bildreferenz versionieren
 test/*
 !test/*.test.cjs
+!test/parity-baseline.json
+!test/browser/
+test/browser/*
+!test/browser/parity.cjs
+!test/browser/replay.cjs
+!test/browser/bench-test.cjs
+!test/browser/party.cjs
+!test/browser/guide.cjs
+!test/browser/home.cjs
+!test/browser/release-test.cjs
 
 # Betriebssystem und Editoren
 Thumbs.db

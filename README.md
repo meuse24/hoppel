@@ -27,8 +27,11 @@ Release-Build auf localhost oder über HTTPS.
 |---|---|
 | `npm start` | Entwicklungsserver für die Dateien in `src/` und `assets/` |
 | `npm run build` | Minifiziertes Release mit Service Worker in `dist/` |
-| `npm test` | Node-Tests für Treffer, Wolkenfahrten, Belohnungen, Tagesziele, Abzeichen und Level |
+| `npm test` | Node-Tests für Spielregeln, Fortschritt, Speicher und Startlayout |
+| `npm run test:browser` | Playwright prüft Referenzlauf, Startseite, Dialoge, Party und Hilfe |
 | `npm run lint` | ESLint, Stylelint, HTML-Validate und PHP-Syntaxprüfung |
+
+Für Playwright mit `npx playwright install chromium` den Browser installieren oder die Umgebungsvariable `CHROME` auf die vorhandene Chrome-Anwendung setzen. Hinweise zum Bildvergleich stehen im [Refactoring-Protokoll](docs/refactoring.md).
 
 ## Projektaufbau
 
@@ -40,7 +43,7 @@ Release-Build auf localhost oder über HTTPS.
 | `tools/` | Build, Entwicklungsserver, Service-Worker-Vorlage, Icon- und Vorschaubild-Erzeugung |
 | `highscores.php` | Serverseitige Online-Bestenliste |
 | `manifest.webmanifest` | PWA-Manifest |
-| `test/` | Node-Tests (`*.test.cjs`) |
+| `test/` | Node-Tests, Playwright-Skripte und Referenzwerte für den Bildvergleich |
 | `docs/` | Weiterführende Dokumentation |
 
 ## Dokumentation

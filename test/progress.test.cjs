@@ -41,3 +41,19 @@ test('failed save remains pending until storage recovers',()=>{
  assert.equal(writes.length,previous+1)
  assert.equal(writes.at(-1)[1],village.village.pickups)
 })
+
+test('a short burst of pickups has a single one-second deadline',t=>{
+ session.mode='play'
+ const previous=writes.length
+ const timer=t.mock.method(globalThis,'setTimeout',()=>123)
+ village.villagePickup()
+ village.villagePickup()
+ assert.equal(timer.mock.callCount(),1)
+ const [save,delay]=timer.mock.calls[0].arguments
+ assert.equal(delay,1000)
+ assert.equal(writes.length,previous)
+ save()
+ flushProgress()
+ assert.equal(writes.length,previous+1)
+ assert.equal(writes.at(-1)[1],village.village.pickups)
+})

@@ -19,6 +19,7 @@
   "scripts": {
     "build": "node tools/build.cjs",
     "start": "node tools/serve.cjs",
+    "test:browser": "npm run dev && node test/browser/replay.cjs && node test/browser/home.cjs && node test/browser/party.cjs && node test/browser/guide.cjs",
     "test": "node --test test/*.test.cjs",
     "lint": "node tools/lint.mjs && stylelint index.html && html-validate index.html",
     "prepare": "node tools/game-scripts.cjs",
