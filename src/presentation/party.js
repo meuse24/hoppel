@@ -7,9 +7,9 @@ import {H,PI,W,box,c,hud,ink,oval,path,sin,star} from './core.js'
 // Easter egg: type BUNNY or tap the m24 badge five times on the title screen.
 // Purely cosmetic: rainbow logo, confetti, a spinning badge and a cool bunny.
 const partyLength=20,partyWord='BUNNY'
-let party=0,partyTyped='',partyTaps=[]
+let party=0,lastPosition=0,partyTyped='',partyTaps=[]
 function startParty(){
- party=partyLength;session.idleTime=0
+ lastPosition=0;party=partyLength;session.idleTime=0
  partyMusic(true)
 }
 function stopParty(){
@@ -18,7 +18,7 @@ function stopParty(){
 }
 disco.addEventListener('ended',stopParty)
 disco.addEventListener('play',()=>{
- if(party&&Math.abs(partyLength-party-disco.currentTime)>.1)disco.currentTime=partyLength-party
+ if(party&&Math.abs(partyLength-party-disco.currentTime)>.1)try{disco.currentTime=partyLength-party}catch{}
 })
 function partyKey(key){
  if(!/^[a-z]$/i.test(key))return
@@ -45,7 +45,10 @@ function updateParty(dt){
  if(session.mode!=='home')return stopParty()
  session.idleTime=0
  // Follow playback once loaded. Keep the animation timed even without audio.
- party=!disco.paused&&disco.currentTime>0&&Number.isFinite(disco.duration)?disco.duration-disco.currentTime:party-dt
+ const position=disco.currentTime
+ const advancing=!disco.paused&&position>lastPosition&&Number.isFinite(disco.duration)
+ party=advancing?disco.duration-position:party-dt
+ lastPosition=position
  if(party<=0)stopParty()
 }
 const partyColor=(i,shift=0)=>'hsl('+((i*47+session.t*220+shift)%360|0)+',92%,62%)'

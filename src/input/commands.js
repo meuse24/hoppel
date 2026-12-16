@@ -58,8 +58,12 @@ async function exitGame(){
  if(!enterMode('bye'))return
  prefs.music=ui.unlocked=session.credit=false
  if(party)stopParty()
- song.pause();song.currentTime=0
- if(prefs.ctx){prefs.ctx.close().catch(()=>{});prefs.ctx=null}
+ song.pause()
+ try{song.currentTime=0}catch{}
+ if(prefs.ctx){
+  try{prefs.ctx.close()?.catch(()=>{})}catch{}
+  prefs.ctx=null
+ }
  player.hit=player.inv=player.v=0
  ui.coinPointer=ui.displayPointer=null
  try{screen.orientation?.unlock?.()}catch{}

@@ -10,6 +10,12 @@ let online=null,requestId=0
 function nextTable(){
  if(online!==null)scoreState.useLocal=!scoreState.useLocal
 }
+const validName=/^[\p{L}\p{M}\p{N} ._-]{1,10}$/u
+function validOnlineScore(row){
+ return typeof row?.name==='string'&&validName.test(row.name)&&row.name.trim()!==''&&
+  Number.isInteger(row.points)&&row.points>0&&row.points<=9999999&&
+  Number.isInteger(row.berries)&&row.berries>=0&&row.berries<=row.points/10
+}
 async function scoreRequest(entry){
  const controller=new AbortController()
  const timer=setTimeout(()=>controller.abort(),7000)
@@ -18,14 +24,16 @@ async function scoreRequest(entry){
    cache:'no-store',signal:controller.signal,
    ...(entry?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)}:{})
   })
+  if(response.status===429)throw new Error('Rate limited',{cause:429})
   if(!response.ok)throw Error('Score service unavailable')
   const result=await response.json()
-  if(!Array.isArray(result.scores))throw Error('Invalid scores')
+  if(!Array.isArray(result?.scores)||result.scores.length>10||!result.scores.every(validOnlineScore))throw Error('Invalid scores')
+  if(entry&&result.rank!==null&&(!Number.isInteger(result.rank)||result.rank<1||result.rank>10))throw Error('Invalid rank')
   return result
  }finally{clearTimeout(timer)}
 }
 async function refreshScores(){
- if(!navigator.onLine){online=null;return}
+ if(!navigator.onLine){requestId++;online=null;return}
  if(!webScores||scoreState.submission?.sending)return
  const id=++requestId
  try{
@@ -38,7 +46,7 @@ async function publishScore(){
  if(!run||run.sending||run.done)return
  nameField.blur()
  const name=playerName||'Player'
- if(!/^[\p{L}\p{M}\p{N} ._-]{1,10}$/u.test(name)){
+ if(!validName.test(name)){
   run.status='Use letters or numbers';return
  }
  run.sending=true;run.status='Saving...';session.idleTime=0
@@ -49,7 +57,7 @@ async function publishScore(){
   run.done=true
   if(scoreState.submission===run)session.idleTime=0
   run.status=result.rank?'Online rank '+result.rank:'Outside top 10'
- }catch{run.status='Retry post'}
+ }catch(error){run.status=error.cause===429?'Try in 1 min':'Retry post'}
  finally{run.sending=false}
 }
 function saveScores(){
@@ -81,7 +89,7 @@ if(Number.isSafeInteger(best)&&best>0&&!scores.some(r=>r.points>=best)){
 }
 sortScores()
 function addScore(){
- if(webScores&&navigator.onLine){
+ if(webScores&&navigator.onLine&&globalThis.crypto?.getRandomValues){
   const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
   scoreState.submission={entry:{id,points:score(),berries:session.count},status:'Post score'}
  }

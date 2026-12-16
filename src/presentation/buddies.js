@@ -135,6 +135,7 @@ const cards=names.map((name,id)=>{
  const button=document.createElement('button'),image=document.createElement('canvas')
  image.width=200;image.height=180
  image.setAttribute('aria-hidden','true')
+ image.addEventListener('contextrestored',()=>{if(album.open)refreshAlbum()})
  const title=document.createElement('strong'),detail=document.createElement('span')
  button.type='button'
  button.append(image,title,detail)

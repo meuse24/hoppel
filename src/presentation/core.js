@@ -34,7 +34,12 @@ else try{
  if(selected)theme=selected
  else if(saved)localStorage.removeItem('hoppelSeason')
 }catch{}
+// Retry only failed assets when connectivity returns. Never reset a running world.
 const gateImage=new Image()
+window.addEventListener('online',()=>{
+ if(bg.complete&&!bg.naturalWidth)bg.src=theme.image
+ if(gateImage.complete&&!gateImage.naturalWidth)gateImage.src=theme.gate
+})
 gateImage.decoding='async'
 gateImage.fetchPriority='low'
 function loadSeason(first=false){

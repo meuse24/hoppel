@@ -32,6 +32,8 @@ test/browser/*
 !test/browser/party.cjs
 !test/browser/guide.cjs
 !test/browser/home.cjs
+!test/browser/failures.cjs
+!test/browser/score-network.cjs
 !test/browser/release-test.cjs
 
 # Betriebssystem und Editoren

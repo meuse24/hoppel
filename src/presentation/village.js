@@ -26,6 +26,9 @@ function drawVillageButton({village:x,y,scale}){
 function repaint(now){
  paintVillage(scenery,selected,gentle?0:now/1000,gentle?1:(now-sparkle)/750)
 }
+scenery.addEventListener('contextrestored',()=>{
+ if(villageDialog.open)repaint(performance.now())
+})
 function animate(now){
  if(!villageDialog.open)return
  if(now-lastPaint>=40){repaint(now);lastPaint=now}
