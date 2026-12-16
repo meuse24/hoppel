@@ -8,6 +8,10 @@ import {updateParty} from './party.js'
 
 // Synchronous feedback preserves pickup, particle and sound order within a tick.
 const browserFeedback={
+ buddy(kind){
+  const notes=kind==='hatch'?[659,784,988,1318]:[784,988]
+  notes.forEach((hz,i)=>note(hz,.2,hz,.055,i*.09))
+ },
  jump(){
   burst(player.dist,player.z+6,player.jumps===2?gold:white)
   note(player.jumps===1?310:510,.21,player.jumps===1?820:1150)

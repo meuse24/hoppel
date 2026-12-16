@@ -1,20 +1,28 @@
 import {session} from '../application/session.js'
 import {gentle} from '../infrastructure/preferences.js'
-import {audio,note} from '../infrastructure/settings.js'
+import {disco,note,partyMusic} from '../infrastructure/settings.js'
 import {H,PI,W,box,c,hud,ink,mid,oval,path,sin,star} from './core.js'
 
 // Easter egg: type BUNNY or tap the m24 badge five times on the title screen.
 // Purely cosmetic: rainbow logo, confetti, a spinning badge and a cool bunny.
-const partyLength=9,partyWord='BUNNY'
+const partyLength=20,partyWord='BUNNY'
 let party=0,partyTyped='',partyTaps=[]
 function startParty(){
  party=partyLength;session.idleTime=0
- audio()
- ;[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>note(f,.14,f,.05,i*.09,'square'))
+ partyMusic(true)
 }
+function stopParty(){
+ party=0
+ partyMusic(false)
+}
+disco.addEventListener('ended',stopParty)
+disco.addEventListener('play',()=>{
+ if(party&&Math.abs(partyLength-party-disco.currentTime)>.1)disco.currentTime=partyLength-party
+})
 function partyKey(key){
- if(!/^Key[A-Z]$/.test(key))return
- partyTyped=(partyTyped+key[3]).slice(-partyWord.length)
+ if(!/^[a-z]$/i.test(key))return
+ session.idleTime=0
+ partyTyped=(partyTyped+key.toUpperCase()).slice(-partyWord.length)
  if(partyTyped===partyWord){partyTyped='';startParty()}
 }
 // Badge geometry mirrors logo() in screens.js.
@@ -33,8 +41,12 @@ function partyTap(x,y){
  return true
 }
 function updateParty(dt){
- if(session.mode!=='home'){party=0;return}
- if(party){party=Math.max(0,party-dt);session.idleTime=0}
+ if(!party)return
+ if(session.mode!=='home')return stopParty()
+ session.idleTime=0
+ // Follow playback once loaded. Keep the animation timed even without audio.
+ party=!disco.paused&&disco.currentTime>0&&Number.isFinite(disco.duration)?disco.duration-disco.currentTime:party-dt
+ if(party<=0)stopParty()
 }
 const partyColor=(i,shift=0)=>'hsl('+((i*47+session.t*220+shift)%360|0)+',92%,62%)'
 function partyHop(size){
@@ -57,4 +69,4 @@ function shades(){
  oval(-12,-71,4,2,'#ffffffaa',null,0,-.4);oval(20,-71,4,2,'#ffffffaa',null,0,-.4)
 }
 
-export {confetti,party,partyColor,partyHop,partyKey,partyTap,shades,updateParty}
+export {confetti,party,partyColor,partyHop,partyKey,partyTap,shades,stopParty,updateParty}

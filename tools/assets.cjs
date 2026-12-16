@@ -15,6 +15,7 @@ const assets=[
  'welt.webp',
  'fredoka.ttf',
  'sky.mp3',
+ 'party.mp3',
  'snow.mp3',
  'manifest.webmanifest',
  'apple-touch-icon.png',

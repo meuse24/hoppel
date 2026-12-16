@@ -1,9 +1,11 @@
+import {book} from '../application/buddies.js'
 import {outfits,owned,total} from '../application/rewards.js'
 import {session} from '../application/session.js'
 import {worldCount,worlds} from '../application/worlds.js'
 import {rewardRules} from '../domain/reward-rules.js'
 import {pause} from '../input/display.js'
 import {badge} from './art.js'
+import {egg,journey,portraitBuddy} from './buddies.js'
 import {bunny,enemy} from './characters.js'
 import {collectible,pickup} from './collectibles.js'
 import {at,bg,box,c,end,gateImage,gold,ink,label,oval,star,theme,useContext,white} from './core.js'
@@ -21,6 +23,7 @@ const guideWorlds=worlds.slice(1).map((world,i)=>{
  return {row,status,level:i+1}
 })
 function showGuideProgress(){
+ guide.querySelector('#guide-friends').textContent=book.count+' of '+book.bond.length+' friends · '+journey()
  for(const {row,status,level} of guideWorlds){
   const open=level<worldCount()
   row.dataset.state=open?'open':level===worldCount()?'next':'locked'
@@ -92,6 +95,12 @@ function paintGuide(){
    bunny(150,252,.56,true)
    for(const x of [44,81,118])baby(x,250,.75,theme.id,0,true,true)
    at(207,252,0,-1,1);baby(0,0,1.3,theme.id,0,true,true);end()
+  }else if(tab==='tab-friends'){
+   at(58,77,-.18,1.35);egg(.85);end()
+   star(130,53,1.25,gold)
+   at(211,82,.12,1.35);portraitBuddy(0,0);end()
+   at(75,191,-.1,1.55);portraitBuddy(1,1);end()
+   at(207,195,.08,1.45);portraitBuddy(2,2);end()
   }else if(tab==='tab-items'){
    oval(150,150,86,86,'#72f4ff4a','#65efff',5)
    bunny(150,218,1.04,true)

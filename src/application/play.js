@@ -1,3 +1,4 @@
+import {flushBook,resetNotice} from './buddies.js'
 import {damageRules} from '../domain/damage-rules.js'
 import {loseFriend} from './friends.js'
 import {canEnter,runPhase} from '../domain/flow.js'
@@ -9,11 +10,13 @@ import {collect,endCombo} from './rewards.js'
 import {resetRoute} from './route.js'
 import {feedback,runtime} from './runtime.js'
 import {createRun,run,score,scoreState,session} from './session.js'
+import {villagePickup} from './village.js'
 
 // Game events, movement and simulation.
 let record=false
 function enterMode(next){
  if(!canEnter(session.mode,next))return false
+ if(session.mode==='play')flushBook()
  session.mode=next
  return true
 }
@@ -30,6 +33,7 @@ function applyDamage(cause){
 function gameEvent(type,object){
  if(type==='berry'){
   collect(object)
+  villagePickup()
   run.level.berries++
   run.level.combo=Math.max(run.level.combo,run.chain-run.level.carried)
  }
@@ -42,6 +46,7 @@ function gameEvent(type,object){
 }
 
 function reset(seed=Math.floor(Math.random()*4294967296)){
+ resetNotice()
  createRun(seed,dayKey)
  endCombo()
 

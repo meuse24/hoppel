@@ -9,18 +9,21 @@ import {levelRules} from '../domain/level-rules.js'
 import {rewardRules} from '../domain/reward-rules.js'
 import {gentle,prefs,stats,ui} from '../infrastructure/preferences.js'
 import {appButton,installButton} from '../infrastructure/pwa.js'
-import {best,board,nameField,online,scores,stored} from '../infrastructure/scores.js'
+import {best,board,boardOpenedAt,nameField,online,scores,stored} from '../infrastructure/scores.js'
 import {snowNames,song} from '../infrastructure/settings.js'
 import {world} from './art.js'
+import {buddyHud,egg} from './buddies.js'
 import {bunny} from './characters.js'
 import {collectible,pickupCount,stageTitle} from './collectibles.js'
 import {H,PI,S,W,Y,anchored,at,benchmark,blossom,box,c,cos,end,gold,grad,hud,hudCanvas,hudCtx,ink,isFull,label,mid,mobile,oval,panel,path,pill,pink,portrait,renderCache,screenCtx,sin,splitScores,sprite,star,tableScale,theme,useContext,velvet,white,winter} from './core.js'
 import {demoFamilyX,familyHug} from './friends-view.js'
+import {scoreFireworks} from './fireworks.js'
 import {infoButton} from './guide.js'
 import {journalView,nextGoal} from './journal-view.js'
 import {drawFinish,levelMeter,wideLevelHud} from './level-view.js'
-import {confetti,party,partyColor} from './party.js'
+import {confetti,party,partyColor,stopParty} from './party.js'
 import {sky} from './sky.js'
+import {drawVillageButton,homeScale} from './village.js'
 
 // HUD, menus, high score table, results and other screens.
 function logo(){
@@ -60,6 +63,7 @@ function scoreTable(){
  anchored(m,h,tableScale)
  const split=splitScores,half=split?534:282,top=split?-272:-364
  box(m-half,h+top,2*half,-2*top,48,white,'#ffb3c8',8)
+ if(!gentle)scoreFireworks(board?(performance.now()-boardOpenedAt)/1000:session.idleTime,m,h+top,half)
  label('High Scores',m,h+top+53,52,pink)
  star(m-205,h+top+50,1.7);star(m+205,h+top+50,1.7)
  const global=online!==null&&!scoreState.useLocal
@@ -134,6 +138,7 @@ async function exitGame(){
  nameField.blur()
  if(!enterMode('bye'))return
  prefs.music=ui.unlocked=session.credit=false
+ if(party)stopParty()
  song.pause();song.currentTime=0
  if(prefs.ctx){prefs.ctx.close().catch(()=>{});prefs.ctx=null}
  player.hit=player.inv=player.v=0
@@ -382,6 +387,7 @@ function drawScene(){
  if(!cacheHud)hudControls(home)
  if(ui.settings)return options()
  if(session.mode==='over')results()
+ buddyHud()
  if(run.lostHeart)drawLostHeart(run.lostHeart)
  if(session.mode==='play')return run.finish?drawFinish():undefined
  if(home||session.mode==='demo')return arcade(home)
@@ -424,7 +430,7 @@ function arcade(home){
  }
  button(m,home?H*.512:Y+(H-Y)*.55,session.credit?'START':'INSERT COIN',!session.credit)
  if(home){
-  const scaleGoal=Math.min(hud,W/660)
+  const scaleGoal=homeScale()
   pill(126*scaleGoal,Y+(H-Y)*.33,205*scaleGoal,47*scaleGoal,'#8544ae')
   label('Daily goals',126*scaleGoal,Y+(H-Y)*.33,24*scaleGoal,white)
   // After the coin, Exit mirrors Daily goals on the right.
@@ -432,8 +438,12 @@ function arcade(home){
    pill(W-96*scaleGoal,Y+(H-Y)*.33,140*scaleGoal,47*scaleGoal,'#754399')
    label('Exit',W-96*scaleGoal,Y+(H-Y)*.33,24*scaleGoal,white)
   }
-  if(winter||velvet)box(m-82*hud,Y+(H-Y)*.35-17*hud,164*hud,34*hud,17*hud,'#653049')
-  label(session.credit?'CREDIT  01':'CREDIT  00',m,Y+(H-Y)*.35,24*hud,ink,white)
+  at(m-101*scaleGoal,Y+(H-Y)*.33,0,scaleGoal)
+  pill(0,0,183,47,'#087e71')
+  at(-59,0,-.2,.65);egg(0);end()
+  label('Friends',17,0,24,white)
+  end()
+  drawVillageButton()
   label('Tap or press Space  •  Twice to double jump',installButton.hidden?m:m-65/S,Y+(H-Y)*.72,Math.min(25*hud,(W-(installButton.hidden?0:145/S))/24),ink,white,8)
  }
 }

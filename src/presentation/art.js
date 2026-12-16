@@ -5,6 +5,7 @@ import {gentle} from '../infrastructure/preferences.js'
 import {bunny,enemy} from './characters.js'
 import {collectible} from './collectibles.js'
 import {H,PI,W,X,Y,anchored,at,blossom,box,c,cacheCanvas,dream,end,gold,grad,hud,ink,label,oval,paint,path,pill,pink,scale,sin,sprite,star,tiles,useContext,velvet,white,winter} from './core.js'
+import {drawCompanion} from './buddies.js'
 import {baby,drawFriends,meadow} from './friends-view.js'
 import {drawLevelGate,finishHop} from './level-view.js'
 import {drawLake,kissHeart,lakeLift,mirrorHud} from './mirror-view.js'
@@ -202,6 +203,7 @@ function worldScene(){
   end()
  }
  drawFriends()
+ drawCompanion(hop)
  if(run.rescue){
   const {time}=run.rescue
   c.save()

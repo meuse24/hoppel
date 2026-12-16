@@ -1,3 +1,4 @@
+import {walkBuddies} from './buddies.js'
 import {runPhase} from '../domain/flow.js'
 import {levelRules} from '../domain/level-rules.js'
 import {resolveItems,resolveTerrain} from './collisions.js'
@@ -90,7 +91,11 @@ function advanceRun(dt,riding){
  player.queued=Math.max(0,player.queued-dt);session.toastTime=Math.max(0,session.toastTime-dt)
  player.speed=runSpeed(player.dist)
  if(riding)rideCloud(dt)
- else player.dist=Math.min(run.level.finish,player.dist+player.speed*dt)
+ else{
+  const before=player.dist
+  player.dist=Math.min(run.level.finish,player.dist+player.speed*dt)
+  walkBuddies(player.dist-before,run.seed)
+ }
  player.inv=Math.max(0,player.inv-dt);player.hit=Math.max(0,player.hit-dt)
  extend()
  const cutoff=player.dist-runtime.playerX-100

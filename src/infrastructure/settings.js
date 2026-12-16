@@ -8,6 +8,11 @@ song.preload='none'
 song.src=theme.music
 song.loop=true
 song.volume=.34
+const disco=new Audio()
+disco.preload='none'
+disco.src='assets/party.mp3'
+disco.volume=song.volume
+let partyActive=false
 const snowNames=['Full','Light','Off']
 try{prefs.mute=localStorage.popMute==='true'}catch{}
 // Preserve the previous combined preference until each control is changed.
@@ -20,8 +25,16 @@ if(!benchmark)try{
 }catch{}
 try{prefs.music=localStorage.music!=='off';prefs.showFPS=localStorage.fps==='on'}catch{}
 function soundtrack(){
- if(!prefs.music||document.hidden||session.mode==='pause')song.pause()
- else if(ui.unlocked&&song.paused)song.play().catch(()=>{})
+ const track=partyActive?disco:song
+ if(!prefs.music||document.hidden||session.mode==='pause')track.pause()
+ else if((partyActive||ui.unlocked)&&track.paused)track.play().catch(()=>{})
+}
+function partyMusic(active){
+ partyActive=active
+ if(active)song.pause()
+ else disco.pause()
+ disco.currentTime=0
+ soundtrack()
 }
 document.addEventListener('visibilitychange',soundtrack)
 function audio(){
@@ -40,4 +53,4 @@ function note(freq,d=.13,to=freq,vol=.065,delay=0,type='sine'){
  o.connect(g).connect(prefs.ctx.destination);o.start(a);o.stop(a+d)
 }
 
-export {audio,note,snowNames,song,soundtrack}
+export {audio,disco,note,partyMusic,snowNames,song,soundtrack}

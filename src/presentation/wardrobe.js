@@ -1,5 +1,6 @@
 import {outfit,outfits,owned,resetLooks,total,wearOutfit} from '../application/rewards.js'
 import {session} from '../application/session.js'
+import {saveVillage} from '../application/village.js'
 import {rewardRules} from '../domain/reward-rules.js'
 
 // A single outfit list for the title screen and settings.
@@ -48,6 +49,7 @@ cancelLooks.onclick=()=>{
  resetButton.focus()
 }
 document.querySelector('#erase-looks').onclick=()=>{
+ saveVillage()
  showLooks(resetLooks())
  lookButtons[0].button.focus()
 }

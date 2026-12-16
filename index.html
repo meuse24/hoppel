@@ -39,7 +39,63 @@
 #info{-webkit-tap-highlight-color:transparent;position:absolute;top:calc(29 * var(--unit));right:calc(105 * var(--unit));width:calc(56 * var(--unit));height:calc(56 * var(--unit));padding:0;border:0;border-radius:50%;background:white;color:#7633a9;font:700 calc(42 * var(--unit))/1 Pop,sans-serif;box-shadow:0 0 0 2px white,0 4px #63315e44;cursor:pointer;touch-action:manipulation}
 #card p{margin:0;color:#fffdf4;font:700 clamp(16px,3.2vmin,30px) Pop,sans-serif;text-shadow:0 3px #9a4569;animation:card-hint 1.6s ease-in-out 2s infinite both}
 #guide{box-sizing:border-box;width:min(94vw,850px);max-width:96vw;max-height:96dvh;padding:1em;border:4px solid #ffb3c8;border-radius:1.75em;color:#49223f;background:#fffdf6;box-shadow:0 6px #9a4569,0 16px 50px #30113b55;font:500 clamp(15px,2.4vmin,19px)/1.28 Pop,sans-serif}
-#guide::backdrop,#wardrobe::backdrop{background:#331540a6}
+</style>
+<style>
+#buddies{box-sizing:border-box;width:min(94vw,700px);max-width:96vw;max-height:96dvh;padding:1em;border:4px solid #ffb3c8;border-radius:1.6em;background:#fffaf0;color:#49223f;font:500 clamp(14px,2.4vmin,19px)/1.2 Pop,sans-serif}
+#buddies .album-head{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+#buddies h2{color:#c82058;margin:0;font-size:1.55em}
+#buddies button{font:inherit;border:0;border-radius:1.1em;background:#833fa4;color:white;padding:.5em 1em;cursor:pointer}
+#buddies section{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin:.75em 0}
+#buddies section button{display:grid;justify-items:center;gap:.1em;background:#ffead9;color:#59294b;padding:.45em}
+ #buddies button:focus-visible{outline:3px solid #c82058}
+#buddies section button:disabled{background:#f1ebf8;color:#645479;cursor:default}
+#buddies section button[aria-pressed=true]{background:#d6faed;box-shadow:inset 0 0 0 3px #087e71;color:#075d51}
+#buddies canvas{width:auto;height:clamp(44px,14dvh,106px);pointer-events:none}
+#buddies span{font-size:.87em}
+#buddies p{text-align:center;margin:.25em auto;text-wrap:balance}
+</style>
+<style>
+@media(max-height:350px){
+ #buddies{font-size:13px;padding:.5em}
+ #buddies section{margin:.35em 0;gap:.3em}
+ #buddies section button{padding:.2em}
+ #buddies canvas{height:40px}
+}
+#village::backdrop,#buddies::backdrop,#guide::backdrop,#wardrobe::backdrop{background:#331540a6}
+#village{box-sizing:border-box;width:min(96vw,135dvh,1000px);max-width:96vw;max-height:97dvh;padding:.75em;border:.21em solid #ffa9be;border-radius:1.55em;background:#fffaf0;color:#522541;font:500 clamp(13px,2.7vmin,20px)/1.15 Pop,sans-serif;box-shadow:0 6px #9a4569}
+#village header,#village footer{display:flex;align-items:center;gap:.55em}
+#village h2{margin:0 auto 0 0;color:#c82058;font-size:1.6em}
+#village output{background:#ffe3e8;color:#ad1950;border-radius:2em;padding:.35em .75em}
+#village button{font:inherit;padding:.5em .9em;cursor:pointer;background:#8042a0;border:0;border-radius:2em;color:white;touch-action:manipulation}
+#village :focus-visible{outline:3px solid #471354;outline-offset:1px}
+#village-map{position:relative;margin:.55em 0;aspect-ratio:900/380;border-radius:1em;overflow:hidden}
+#village-map button{position:absolute;background:transparent;border-radius:1em;transform:translate(-50%,-100%);height:39%;width:20%;padding:0}
+#village-map :focus-visible{outline-offset:-4px}
+#village footer div{flex:1}
+#village strong{font-size:1.15em;color:#812967}
+#village small{display:block;font:600 .85em/1.3 system-ui,sans-serif}
+#village p{margin:.5em 0 0;text-align:center;color:#693f77;font-size:.88em;text-wrap:balance}
+#village #construct{background:#087567}
+#village #construct:disabled{background:#ece0ef;color:#694879;cursor:default}
+@media(max-height:460px){
+ #village{width:min(97vw,146dvh);padding:.45em}
+ #village-map{margin:.3em 0}
+ #village p{margin:.25em 0 0}
+ #village button{padding:.44em .75em}
+}
+@media(max-width:520px) and (orientation:portrait){
+ #village footer{flex-wrap:wrap}
+ #village footer div{flex-basis:100%}
+ #village h2{font-size:1.35em}
+}
+@media(max-height:300px) and (min-aspect-ratio:2/1){
+ #village[open]{display:grid;width:min(96vw,241dvh);grid-template-columns:1fr 13em;gap:.3em .6em;align-items:center}
+ #village header{grid-column:span 2}
+ #village-map{grid-row:span 2;margin:0}
+ #village footer{flex-wrap:wrap;justify-content:center;gap:.3em;text-align:center}
+ #village footer div{flex-basis:100%}
+ #village p{margin:0}
+}
 #wardrobe{box-sizing:border-box;width:min(94vw,730px);max-width:96vw;max-height:96dvh;padding:1em;border:4px solid #ffb3c8;border-radius:1.6em;background:#fffdf6;color:#49223f;font:500 clamp(14px,2.4vmin,18px)/1.3 system-ui,sans-serif}
 #wardrobe .look-actions{display:flex;align-items:center;justify-content:space-between;gap:.5em}
 #wardrobe h2{margin:0;color:#c82058;font:1.65em Pop,sans-serif}
@@ -72,7 +128,7 @@
 #looks button:disabled{cursor:default;background:#f3eff2;color:#684f68}
 #looks button[aria-pressed=true]{background:#daf6ed;box-shadow:inset 0 0 0 2px #087e71;color:#075d51}
 #looks button:not(:disabled):hover{background:#eadbff}
-#guide [role=tablist]{display:grid;grid-template-columns:repeat(7,auto);padding:.25em;background:#f1e7f6;border-radius:3em;margin:.8em 0;gap:.2em;color:#63306e}
+#guide [role=tablist]{display:grid;grid-template-columns:repeat(8,auto);padding:.25em;background:#f1e7f6;border-radius:3em;margin:.8em 0;gap:.2em;color:#63306e}
 #guide [role=tab]{padding:0 .2em}
 #guide [role=tab]:hover{background:#fff9fc}
 #guide [aria-selected=true],#guide [aria-selected=true]:hover{background:#873a9c;box-shadow:0 2px #552568;color:white}
@@ -118,9 +174,7 @@
  #guide figure{height:clamp(90px,22vh,170px)}
  #guide canvas{height:100%;width:62%}
  #guide figcaption{left:auto;right:.45em;transform:none;padding:.25em .6em}
- #guide [role=tablist]{gap:0;grid-template-columns:repeat(12,1fr);border-radius:1.25em}
- #guide [role=tab]{grid-column:span 3}
- #guide [role=tab]:nth-child(n+5){grid-column:span 4}
+ #guide [role=tablist]{gap:0;grid-template-columns:repeat(4,1fr);border-radius:1.25em}
  #guide button{min-height:2.65em}
 }
 @media(max-height:350px){
@@ -178,7 +232,7 @@
 <canvas role="application" aria-label="m24 Hoppelpop. Tap or press Space to insert a coin, then again to start. Tap or press Space to jump. Jump again in the air for a double jump. P to pause, F for full screen, M for music, D for daily goals, C to change world, E for settings, I for info, H for high scores on the title or game over screen. X to exit after game over or once a coin is in. Enter to return home."></canvas>
 <button hidden id="info" type="button" aria-label="Game info" aria-haspopup="dialog">i</button>
 <dialog id="guide" aria-labelledby="guide-title">
- <header>
+ <header aria-labelledby="guide-title">
   <h1 id="guide-title">Hoppelpop <span>Game guide</span></h1>
   <form method="dialog"><button type="submit" autofocus aria-label="Close guide">×</button></form>
  </header>
@@ -187,6 +241,7 @@
   <button type="button" role="tab" id="tab-items" aria-controls="help-items" aria-selected="false" tabindex="-1">Items</button>
   <button type="button" role="tab" id="tab-levels" aria-controls="help-levels" aria-selected="false" tabindex="-1">Levels</button>
   <button type="button" role="tab" id="tab-worlds" aria-controls="help-worlds" aria-selected="false" tabindex="-1">Worlds</button>
+  <button type="button" role="tab" id="tab-friends" aria-controls="help-friends" aria-selected="false" tabindex="-1">Friends</button>
   <button type="button" role="tab" id="tab-keys" aria-controls="help-keys" aria-selected="false" tabindex="-1">Keys</button>
   <button type="button" role="tab" id="tab-info" aria-controls="help-info" aria-selected="false" tabindex="-1">Info</button>
   <button type="button" role="tab" id="tab-credits" aria-controls="help-credits" aria-selected="false" tabindex="-1">Credits</button>
@@ -223,6 +278,13 @@
    <div class="world-list"></div>
    <p class="tip">Switch when you like. Tap the world name on the title screen or press C.</p>
   </section>
+  <section hidden role="tabpanel" id="help-friends" aria-labelledby="tab-friends">
+   <h2>Cuddle Friends</h2>
+   <p class="tip" id="guide-friends"></p>
+   <p>Run <b>20 m</b> to find your first egg, then <b>60 m</b> more to hatch it. Every run counts. Each egg holds a new friend!</p>
+   <p>On the title screen, tap <b>Friends</b> or press <kbd>A</kbd>. Pick a friend to join you. Tap the same friend again to run solo.</p>
+   <p>Run together to earn a <b>bow at 250 m</b> and a <b>crown at 750 m</b>. Each friend keeps their own distance.</p>
+  </section>
   <section hidden role="tabpanel" id="help-keys" aria-labelledby="tab-keys">
    <h2>Keyboard shortcuts</h2>
    <div class="guide-keys">
@@ -233,14 +295,15 @@
     <span><kbd>D</kbd> Daily goals</span><span><kbd>H</kbd> Scores</span>
     <span><kbd>S</kbd> Post score</span><span><kbd>X</kbd> Exit</span>
    </div>
-   <p>On the title screen, O cycles outfits. In Settings, O opens the list. Post or exit after a run.</p>
+   <p>On the title screen, A opens Friends, V opens Hoppelhome and O cycles outfits. In Settings, O opens the list.</p>
   </section>
   <section hidden role="tabpanel" id="help-info" aria-labelledby="tab-info">
    <h2>Outfits &amp; progress</h2>
    <p class="tip" id="guide-look"></p>
-   <p><b>Outfits.</b> Tap Outfit to see all six looks. Earn them in any order.</p>
-   <p><b>Reset.</b> <span class="keep">Settings → Outfits</span> resets only outfits and their pickup count. Worlds, stars and daily goals stay.</p>
-   <p><b>Scores.</b> Tap the heading to switch tables. Choose <b>Post score</b> to share a run online.</p>
+   <p><b>Hoppelhome (V).</b> Grow your village with hearts from pickups, stars, rescued babies and new friends. Tap a plot to build or paint.</p>
+   <p><b>Outfits.</b> Tap Outfit for all six looks.</p>
+   <p><b>Reset.</b> <span class="keep">Settings → Outfits</span> clears only looks and their pickup count.</p>
+   <p><b>Scores.</b> Tap the heading to switch tables. <b>Post score</b> shares online.</p>
   </section>
   <section hidden role="tabpanel" id="help-credits" aria-labelledby="tab-credits">
    <h2>Credits</h2>
@@ -252,6 +315,28 @@
    <p><b>Psst.</b> The bunny loves a party. Say its name on the title screen.</p>
   </section>
  </div>
+</dialog>
+<dialog id="village" aria-labelledby="village-title">
+ <header aria-labelledby="village-title">
+  <h2 id="village-title">Hoppelhome</h2>
+  <output aria-label="Village hearts"></output>
+  <form method="dialog"><button type="submit" autofocus>Done</button></form>
+ </header>
+ <div id="village-map" role="group" aria-label="Choose a building">
+  <canvas aria-hidden="true"></canvas>
+ </div>
+ <footer>
+  <div aria-live="polite"><strong></strong><small></small></div>
+  <button type="button" id="paint-house">Paint</button>
+  <button type="button" id="construct">Build</button>
+ </footer>
+ <p>Earn 1 ♥ per 25 pickups, level star, rescued resident or new friend. Building never spends hearts.</p>
+</dialog>
+<dialog id="buddies" aria-labelledby="buddy-title">
+ <div class="album-head"><h2 id="buddy-title">Cuddle Friends</h2><output></output><form method="dialog"><button type="submit" autofocus>Done</button></form></div>
+ <section aria-label="Friends"></section>
+ <p>Run to find and hatch eggs. Every run counts!</p>
+ <p>Pick a friend or tap again to run solo. Earn a bow at 250 m and a crown at 750 m together.</p>
 </dialog>
 <dialog id="wardrobe" aria-labelledby="looks-title">
  <div class="look-actions">

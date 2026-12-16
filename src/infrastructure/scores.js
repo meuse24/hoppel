@@ -4,7 +4,7 @@ import {score,scoreState,session} from '../application/session.js'
 const nameField=document.querySelector('#playerName')
 let best=0
 try{best=+localStorage.popBest2||0}catch{}
-let scores=[],board=false,playerName='',stored=true
+let scores=[],board=false,boardOpenedAt=0,playerName='',stored=true
 const webScores=location.protocol==='https:'||location.protocol==='http:'
 let online=null,requestId=0
 function nextTable(){
@@ -96,7 +96,7 @@ nameField.onblur=()=>{session.idleTime=0}
 function showScores(){
  nameField.blur()
  board=!board;session.idleTime=0
- if(board){scoreState.useLocal=false;refreshScores()}
+ if(board){boardOpenedAt=performance.now();scoreState.useLocal=false;refreshScores()}
 }
 
-export {addScore,best,board,nameField,nextTable,online,publishScore,refreshScores,scores,showScores,stored}
+export {addScore,best,board,boardOpenedAt,nameField,nextTable,online,publishScore,refreshScores,scores,showScores,stored}

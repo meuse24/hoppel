@@ -8,10 +8,12 @@ import {installButton,updating} from '../infrastructure/pwa.js'
 import {board,nameField,nextTable,publishScore,showScores} from '../infrastructure/scores.js'
 import {audio,note,snowNames,song,soundtrack} from '../infrastructure/settings.js'
 import {H,S,W,Y,benchmark,blossom,canvas,hud,isFull,mid,mobile,nextSeason,panel,portrait,resetResolution,resize,splitScores,tableScale,theme,winter} from '../presentation/core.js'
+import {album,openAlbum} from '../presentation/buddies.js'
 import {guide,guideKey,infoButton,openInfo} from '../presentation/guide.js'
 import {partyKey,partyTap} from '../presentation/party.js'
 import {byeScale,exitGame,rowSpacing,settingsRows} from '../presentation/screens.js'
 import {openLooks,wardrobe} from '../presentation/wardrobe.js'
+import {homeScale,openVillage,villageDialog} from '../presentation/village.js'
 import {full,pause,restoreDisplay} from './display.js'
 
 function refreshLayout(){
@@ -32,7 +34,7 @@ function switchSeason(){
  audio();note(784,.18);note(winter?1175:659,.3,undefined,.1)
 }
 function simulationBlocked(){
- return updating||guide.open||wardrobe.open||journal||portrait()||board||ui.settings||document.activeElement===nameField
+ return updating||album.open||villageDialog.open||guide.open||wardrobe.open||journal||portrait()||board||ui.settings||document.activeElement===nameField
 }
 // Pause, full screen, settings toggles, pointer and keyboard input.
 function menu(){
@@ -116,9 +118,14 @@ canvas.onpointerdown=e=>{
   else ui.coinPointer=e.pointerId
   return
  }
+ if(session.mode==='home'&&Math.abs(y-Y-(H-Y)*.33)<31*hud){
+  const scale=homeScale()
+  if(Math.abs(dx/scale+101)<96)return openAlbum()
+  if(Math.abs(dx/scale-101)<96)return openVillage()
+  if(session.credit&&W-x<200*scale)return exitGame()
+  if(x<240*scale)return openJournal()
+ }
  if(session.mode==='home'&&partyTap(x,y))return
- if(session.mode==='home'&&session.credit&&W-x<200*Math.min(hud,W/660)&&Math.abs(y-Y-(H-Y)*.33)<31*hud)return exitGame()
- if(session.mode==='home'&&x<240*Math.min(hud,W/660)&&Math.abs(y-Y-(H-Y)*.33)<31*hud)return openJournal()
  if(session.mode==='home'&&Math.abs(right-137)<112&&top>=95&&top<160)return switchSeason()
  if(session.mode==='home'&&top<95&&(x<224*hud||Math.abs(right-278)<105))return showScores()
  if(session.mode==='over'){
@@ -146,6 +153,8 @@ window.onkeydown=e=>{
  if(benchmark)return
  if(updating||e.repeat||e.target===installButton)return
  const key=e.code
+ if(villageDialog.open){if(key==='KeyV')villageDialog.close();return}
+ if(album.open){if(key==='KeyA')album.close();return}
  if(wardrobe.open)return
  if(session.mode==='bye'){
   if(['Escape','Enter','Space'].includes(key))attract()
@@ -164,7 +173,9 @@ window.onkeydown=e=>{
   else if(['KeyD','Enter','Escape','Space'].includes(key))openJournal()
   return
  }
- if(!board&&!ui.settings&&session.mode==='home')partyKey(key)
+ if(!board&&!ui.settings&&session.mode==='home'&&key==='KeyA')return openAlbum()
+ if(!board&&!ui.settings&&session.mode==='home'&&key==='KeyV')return openVillage()
+ if(!board&&!ui.settings&&session.mode==='home')partyKey(e.key)
  if(!board&&!ui.settings&&session.mode==='home'&&key==='KeyD')return openJournal()
  if(board){
   if(['ArrowLeft','ArrowRight'].includes(key))nextTable()
