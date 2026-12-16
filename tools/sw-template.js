@@ -37,27 +37,29 @@ self.addEventListener('install',event=>{
 })
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
-  for(const name of await caches.keys()){
-   if(name.startsWith(prefix)&&name!==cacheName)await caches.delete(name)
+  // Storage eviction or a cleanup failure must not undo a successful install.
+  for(const name of await caches.keys().catch(()=>[])){
+   if(name.startsWith(prefix)&&name!==cacheName)await caches.delete(name).catch(()=>false)
   }
   await self.clients.claim()
  })())
 })
 self.addEventListener('message',event=>{
- if(event.data?.type==='first-world'&&Array.isArray(event.data.files))chooseWorld(event.data.files)
+ if(event.data?.type==='first-world'&&Array.isArray(event.data.files))chooseWorld(event.data.files.slice(0,3))
  if(event.data==='apply-update')event.waitUntil(self.skipWaiting())
 })
 async function serve(request,key){
- const cached=await caches.match(key,{cacheName})
+ let cached
+ try{cached=await caches.match(key,{cacheName})}catch{return fetch(request)}
  if(!cached)return fetch(request)
  const range=request.headers.get('range')
  if(!range)return cached
  const parts=/^bytes=(\d*)-(\d*)$/.exec(range)
- if(!parts)return fetch(request)
+ if(!parts||(!parts[1]&&!parts[2]))return cached
  const blob=await cached.blob(),size=blob.size
  const first=parts[1]?Number(parts[1]):Math.max(0,size-Number(parts[2]))
  const last=parts[1]&&parts[2]?Math.min(size-1,Number(parts[2])):size-1
- if(first>last)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+ if(first>last||first>=size||size===0)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
  return new Response(blob.slice(first,last+1),{status:206,headers:{
   'Content-Type':blob.type,'Accept-Ranges':'bytes','Content-Length':String(last-first+1),
   'Content-Range':'bytes '+first+'-'+last+'/'+size

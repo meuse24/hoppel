@@ -27,12 +27,19 @@ installButton.onclick=async()=>{
  if(newController)return location.reload()
  if(waitingWorker){
   updating=true
-  waitingWorker.postMessage('apply-update')
-  setTimeout(()=>{updating=false},7000)
+  try{
+   waitingWorker.postMessage('apply-update')
+   setTimeout(()=>{updating=false},7000)
+  }catch{
+   waitingWorker=null
+   updating=false
+  }
  }else if(installPrompt){
   const prompt=installPrompt
   installPrompt=null
-  await prompt.prompt()
+  try{await prompt.prompt()}catch{
+   // A dismissed or expired browser prompt cannot be reused.
+  }
  }
 }
 if('serviceWorker' in navigator&&document.querySelector('meta[name=release]')&&location.protocol!=='file:'){
@@ -46,23 +53,32 @@ if('serviceWorker' in navigator&&document.querySelector('meta[name=release]')&&l
  // Leave the connection to the visible world until the first frame is ready.
  addEventListener('load',()=>requestAnimationFrame(registerGameWorker),{once:true})
  async function registerGameWorker(){
-  const reg=await sw.register('./sw.js',{updateViaCache:'none'}).catch(()=>null)
-  if(!reg)return
+  let reg
+  try{reg=await sw.register('./sw.js',{updateViaCache:'none'})}catch{return}
   function inspect(){
-   if(reg.waiting&&sw.controller)waitingWorker=reg.waiting
+   waitingWorker=sw.controller?reg.waiting:null
+   if(waitingWorker?.state==='redundant')waitingWorker=null
   }
   function watch(){
    const worker=reg.installing
    if(worker){
     worker.addEventListener('statechange',inspect)
-    worker.postMessage({type:'first-world',files:[theme.image,theme.gate,theme.music]})
+    try{worker.postMessage({type:'first-world',files:[theme.image,theme.gate,theme.music]})}catch{
+     // Installation can finish before this optional prioritization message.
+    }
    }
    inspect()
   }
   reg.addEventListener('updatefound',watch)
   watch()
-  function check(){
-   if(!document.hidden&&navigator.onLine&&!reg.installing)reg.update().catch(()=>{})
+  let checking=false
+  async function check(){
+   inspect()
+   if(document.hidden||!navigator.onLine||reg.installing||checking)return
+   checking=true
+   try{await reg.update()}catch{
+    // Keep serving the installed release until the next check.
+   }finally{checking=false;inspect()}
   }
   document.addEventListener('visibilitychange',check)
   addEventListener('online',check)

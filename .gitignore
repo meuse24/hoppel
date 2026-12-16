@@ -32,6 +32,7 @@ test/browser/*
 !test/browser/party.cjs
 !test/browser/guide.cjs
 !test/browser/home.cjs
+!test/browser/pwa-test.cjs
 !test/browser/render-recovery.cjs
 !test/browser/failures.cjs
 !test/browser/score-network.cjs
