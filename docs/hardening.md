@@ -50,4 +50,16 @@ node test/browser/parity.cjs check
 - Alle 135 Vergleiche von Canvas, Spielzustand und Hintergrund stimmen mit der versionierten Referenz überein.
 - Der Langlauf simuliert zehn Minuten und prüft Grenzen für Partikel, Streckenobjekte und Spuren. Er misst keinen vollständigen Prozessspeicher. Die Tests stellen Zeichenpuffer wieder her und prüfen auch das Freigeben verspäteter Weltvorschauen.
 - Release `4aa6a38230e9` startet lokal. Die Offline-Prüfung umfasst Musik in fünf Welten, Audioteilanfragen, erfolgreiche Updates und die Rückkehr zur vorherigen Version nach einem abgebrochenen Download.
-- Die Browserprüfungen liefen in Chrome unter Windows. Tests auf einem physischen Mobilgerät und Smart-TV sowie ein Live-Deployment sind offen.
+- Die Browserprüfungen liefen in Chrome unter Windows. Smart-TV ist offen.
+
+## Freigabe 1.0.0 vom 16. Dezember 2026
+
+- 54 Node-Tests, Lint, `npm run test:browser` und `npm run test:hardening` bestanden. Release `a6414b3f2923`.
+- Physisches Gerät: Samsung Galaxy A53 (SM-A536B), Chrome 159, Querformat, per USB über DevTools gesteuert.
+  Release 1.0.0 startet ohne Fehler, Münze, Start, Sprünge und Spielverlauf funktionieren,
+  die Credits zeigen „Credits · 1.0.0“. Frame-Abstand im Spiel: Median 25 ms, 95. Perzentil 43 ms.
+- Behoben: „Install app“ überlagerte im Querformat nach dem Münzeinwurf den Exit-Button.
+  `test/browser/home.cjs` prüft jetzt, dass der Install-Button nach dem Einwurf verschwindet.
+- Bildvergleich: 110 von 135 Aufnahmen identisch. Die 25 Abweichungen betreffen nur das Profil
+  `phone` und treten unverändert auch auf Commit `93171b0` auf. Sie stammen also nicht aus
+  dieser Freigabe. Die Referenz in `test/parity-baseline.json` ist neu zu prüfen.

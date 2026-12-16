@@ -3,7 +3,7 @@
 Knuddeliges Endlos-Jump-&-Run mit HTML5 Canvas und Web Audio, installierbar als PWA.
 Ohne Framework, ohne Laufzeitabhängigkeiten.
 
-**[Jetzt spielen](https://meuse24.info/apps/hoppel/)**
+**[Jetzt spielen](https://meuse24.info/apps/hoppel/)** · Version 1.0.0 · [Änderungen](CHANGELOG.md)
 
 ## Voraussetzungen
 
@@ -53,7 +53,8 @@ Für Playwright mit `npx playwright install chromium` den Browser installieren o
 - [Architektur](docs/architecture.md): Skripte, Regeln für Änderungen, Start und Offline-Modus, Leistung
 - [Refactoring-Plan und Fortschritt](docs/refactoring.md)
 - [Härtung, Grenzen und Prüfungen](docs/hardening.md)
-- [Bauen und veröffentlichen](docs/deployment.md): Build, Linkvorschau, Upload-Reihenfolge
+- [Bauen und veröffentlichen](docs/deployment.md): Version, Build, Linkvorschau, Upload-Reihenfolge
+- [Änderungen](CHANGELOG.md): Versionen und Feature-Freeze
 
 ## Lizenzen
 

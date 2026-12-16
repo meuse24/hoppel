@@ -9,6 +9,8 @@ const installButton=document.querySelector('#install')
 let installPrompt,waitingWorker,newController=false,updating=false
 function appButton(){
  const visible=!benchmark&&session.mode!=='bye'&&(session.mode==='home'||portrait())&&!guide.open&&!ui.settings&&!journal&&!board&&session.mode!=='play'&&session.mode!=='pause'&&session.mode!=='over'
+  // Exit takes the bottom-right corner on the landscape home screen after the coin.
+  &&!(session.mode==='home'&&session.credit&&!portrait())
  const ready=!!waitingWorker||newController
  const hide=!visible||(!ready&&!installPrompt)
  if(installButton.hidden!==hide)installButton.hidden=hide

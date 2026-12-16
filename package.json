@@ -1,5 +1,6 @@
 {
   "name": "hoppelpop",
+  "version": "1.0.0",
   "private": true,
   "description": "Knuddeliges Endlos-Jump-&-Run mit HTML5 Canvas und Web Audio",
   "license": "MIT",

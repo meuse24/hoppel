@@ -1,6 +1,7 @@
 const fs=require('node:fs'),crypto=require('node:crypto')
 const js=require('terser'),html=require('html-minifier-terser')
 const {assets,sourcePath,releasePaths}=require('./assets.cjs')
+const {version:appVersion}=require('../package.json')
 async function build(){
  const {page:template,block,bundle,writeDevelopment}=require('./game-scripts.cjs')
  await writeDevelopment()
@@ -10,6 +11,8 @@ async function build(){
  const script='./game.js?v='+id
  const markup=releasePaths(template)
   .replace('<link rel="manifest"','<link rel="preload" as="script" href="'+script+'" fetchpriority="high">\n<link rel="manifest"')
+  .replace('<h2>Credits</h2>','<h2>Credits · '+appVersion+'</h2>')
+  .replace('</head>','<meta name="application-version" content="'+appVersion+'"></head>')
   .replace('</head>','<meta name="release" content="'+id+'"></head>')
   .replace(block,'<script src="'+script+'"></script>')
  const page=await html.minify(markup,{collapseWhitespace:true,removeComments:true,minifyCSS:true,removeRedundantAttributes:true})

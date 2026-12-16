@@ -1,5 +1,17 @@
 # Bauen und veröffentlichen
 
+## Version
+
+Die Versionsnummer steht nur in `package.json` und folgt Semantic Versioning. Der Build
+schreibt sie als `<meta name="application-version">` in `index.html` und zeigt sie in der
+Spielhilfe im Reiter Credits an („Credits · 1.0.0“). `test/browser/release-test.cjs` prüft
+beides. Die Release-Kennung (`<meta name="release">`) ist davon unabhängig ein Hash über
+den Inhalt.
+
+Seit 1.0.0 gilt ein Feature-Freeze: Auf `main` kommen nur noch Fehlerbehebungen
+(Patch-Versionen 1.0.x). Neue Funktionen erst nach einer bewussten Entscheidung für 1.1.0.
+Jede Version bekommt einen Eintrag in [CHANGELOG.md](../CHANGELOG.md) und ein Git-Tag `v<Version>`.
+
 ## Build
 
 ```
