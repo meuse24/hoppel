@@ -91,7 +91,10 @@ function openVillage(){
  if(!gentle)frame=requestAnimationFrame(animate)
 }
 villageDialog.onclose=()=>{
+ if(villageDialog.open)return
  cancelAnimationFrame(frame)
+ // Drop the 1800 x 760 backing store while the village is closed.
+ scenery.width=scenery.height=0
  session.idleTime=0
 }
 export {villageDialog,openVillage,drawVillageButton}

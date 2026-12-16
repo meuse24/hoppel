@@ -6,6 +6,14 @@ import {familyCheer,gateSound,levelChime,levelJingle,worldChime} from './level-a
 import {burst,resetParticles,updateParticles} from './particles.js'
 import {updateParty} from './party.js'
 
+let previewOwner
+function releasePreview(){
+ if(!previewOwner)return
+ previewOwner.thumbnail?.close()
+ previewOwner.thumbnail=previewOwner.preview=null
+ previewOwner=null
+}
+
 // Synchronous feedback preserves pickup, particle and sound order within a tick.
 const browserFeedback={
  buddy(kind){
@@ -80,6 +88,7 @@ const browserFeedback={
   audio();note(740,.15,990)
  },
  levelStart(){
+  releasePreview()
   tiles.delete('finish')
  },
  updateParty,
@@ -95,15 +104,21 @@ const browserFeedback={
 }
 
 async function prepareWorldPreview(f,world){
+ releasePreview()
+ previewOwner=f
  const image=new Image()
  image.decoding='async'
  image.src=world.image
  f.preview=image
  try{
   await image.decode()
+  if(previewOwner!==f)return
   // Keep the animated texture close to its display size, even on high-DPI phones.
   const width=Math.ceil(508*Math.min(panel,W/574,H/735)*scale*1.1)
-  f.thumbnail=await createImageBitmap(image,{resizeWidth:width,resizeQuality:'medium'})
+  const bitmap=await createImageBitmap(image,{resizeWidth:width,resizeQuality:'medium'})
+  if(previewOwner!==f){bitmap.close();return}
+  f.thumbnail=bitmap
+  f.preview=null
  }catch{
   // Older browsers can still draw the original. Offline, the mascot stands alone.
  }

@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url')
 const {resolve}=require('node:path')
 
 ;(async()=>{
- const b=await chromium.launch({executablePath:process.env.CHROME})
+ const b=await chromium.launch({executablePath:process.env.CHROME,args:['--disable-gpu','--disable-accelerated-2d-canvas','--disable-gpu-rasterization']})
  try{
   const p=await b.newPage({reducedMotion:'reduce'})
   const errors=[]
@@ -26,7 +26,7 @@ const {resolve}=require('node:path')
    await p.keyboard.press(key)
    const restored=await p.locator(selector).first().evaluate(canvas=>{
     const before=canvas.toDataURL()
-    canvas.width=canvas.width
+    canvas.setAttribute('width',String(canvas.width))
     const blank=canvas.toDataURL()
     canvas.dispatchEvent(new Event('contextrestored'))
     return before!==blank&&canvas.toDataURL()===before
@@ -34,6 +34,10 @@ const {resolve}=require('node:path')
    assert(restored,selector)
    await p.keyboard.press(key)
   }
+  await p.waitForFunction(()=>document.querySelector('#village canvas').width===0,null,{polling:50})
+  await p.keyboard.press('v')
+  assert.equal(await p.locator('#village canvas').evaluate(el=>el.width),1800)
+  await p.keyboard.press('v')
   await p.keyboard.type('bunny')
   assert((await state()).party>0)
   await p.evaluate(()=>{
