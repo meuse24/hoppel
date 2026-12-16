@@ -1,18 +1,18 @@
 import {flushBook} from './application/buddies.js'
-import {journal} from './application/goals.js'
 import {enterMode,reset} from './application/play.js'
 import {connectGame} from './application/runtime.js'
 import {session} from './application/session.js'
 import {tick} from './application/simulation.js'
 import {generator} from './domain/random.js'
-import {gentle,stats,ui} from './infrastructure/preferences.js'
-import {addScore,best,board,refreshScores} from './infrastructure/scores.js'
-import {simulationBlocked} from './input/input.js'
+import {gentle,stats} from './infrastructure/preferences.js'
+import {addScore,best,refreshScores} from './infrastructure/scores.js'
+import './input/input.js'
+import {simulationBlocked} from './input/dialogs.js'
 import {W,X,Y,adaptResolution,benchmark,bg,bitmapSnow,canvas,portrait,quality,resetResolution,resize,theme} from './presentation/core.js'
 import {browserFeedback} from './presentation/feedback.js'
-import {guide} from './presentation/guide.js'
 import {setEffectsRandom} from './presentation/particles.js'
-import {draw,rotateNotice} from './presentation/screens.js'
+import {draw} from './presentation/screens.js'
+import {rotateNotice} from './presentation/screens.js'
 import {frozen} from './presentation/sky.js'
 import './presentation/card.js'
 
@@ -133,7 +133,7 @@ function frame(now){
   stats.fps=Math.round(stats.frameCount*1000/(now-stats.sample))
   stats.sample=now;stats.frameCount=0
  }
- adaptResolution(now-last,(session.mode==='play'||session.mode==='demo')&&!document.hidden&&!ui.settings&&!journal&&!board&&!guide.open&&!portrait())
+ adaptResolution(now-last,(session.mode==='play'||session.mode==='demo')&&!document.hidden&&!simulationBlocked())
  advance(Math.min(60,now-last));last=now;requestAnimationFrame(frame)}
 reset()
 if(benchmark)startBenchmark()

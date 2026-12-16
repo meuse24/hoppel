@@ -53,6 +53,10 @@ Die Spielregeln sollen ohne Canvas, Audio und Browser testbar sein. Der erste Um
 
 Die 135 Referenzbilder stammen aus dem unveränderten Stand 8b9292a. In home-layout.js stehen die Positionen, Touchbereiche und die Geometrie des m24-Logos. Der Layouttest deckt vier Breiten und den Exit-Button vor und nach dem Münzeinwurf ab.
 
+### Etappe 9 · Eingaben und Dialoge
+
+Tastatur und Zeiger rufen gemeinsame Aktionen auf. dialogs.js bündelt die offenen Dialoge und die Eingabesperre. Der Wechsel zwischen Spiel und Pause bleibt in display.js. Die Tastatur unterscheidet weiterhin zwischen Buchstaben für BUNNY und physischen Tasten für die Spielsteuerung.
+
 ## Nächster Schritt
 
 Die ersten sieben Etappen sind abgeschlossen. Offen bleiben die Prüfungen auf Gerät und Emulator sowie gegen die Online-Stufe vor der nächsten Veröffentlichung. Die öffentliche Testausgabe und das Speicherformat bleiben stabil. Dieses Dokument enthält das gemeinsame Fortschrittsprotokoll.

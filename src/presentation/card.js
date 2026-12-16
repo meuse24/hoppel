@@ -1,6 +1,6 @@
 import {waitingForCoin} from '../application/play.js'
 import {session} from '../application/session.js'
-import {action} from '../input/input.js'
+import {action} from '../input/commands.js'
 import {benchmark,params} from './core.js'
 
 // ?card shows the Christmas preview as an animated greeting card before the game.

@@ -1,7 +1,7 @@
 import {homeLayout,logoLayout} from './home-layout.js'
 import {journal} from '../application/goals.js'
 import {visibleScore} from '../application/level-progress.js'
-import {enterMode,record} from '../application/play.js'
+import {record} from '../application/play.js'
 import {player} from '../application/player.js'
 import {lookGoal,outfit,outfits,toast} from '../application/rewards.js'
 import {run,score,scoreState,session} from '../application/session.js'
@@ -11,7 +11,7 @@ import {rewardRules} from '../domain/reward-rules.js'
 import {gentle,prefs,stats,ui} from '../infrastructure/preferences.js'
 import {appButton,installButton} from '../infrastructure/pwa.js'
 import {best,board,boardOpenedAt,nameField,online,scores,stored} from '../infrastructure/scores.js'
-import {snowNames,song} from '../infrastructure/settings.js'
+import {snowNames} from '../infrastructure/settings.js'
 import {world} from './art.js'
 import {buddyHud,egg} from './buddies.js'
 import {bunny} from './characters.js'
@@ -22,7 +22,7 @@ import {scoreFireworks} from './fireworks.js'
 import {infoButton} from './guide.js'
 import {journalView,nextGoal} from './journal-view.js'
 import {drawFinish,levelMeter,wideLevelHud} from './level-view.js'
-import {confetti,party,partyColor,stopParty} from './party.js'
+import {confetti,party,partyColor} from './party.js'
 import {sky} from './sky.js'
 import {drawVillageButton} from './village.js'
 
@@ -168,22 +168,6 @@ function results(){
  box(m+69,h+153,160,67,34,grad(h+153,'#ff7493','#ff336a',67))
  label('Try Again',m+149,h+186,28,white)
  end()
-}
-async function exitGame(){
- nameField.blur()
- if(!enterMode('bye'))return
- prefs.music=ui.unlocked=session.credit=false
- if(party)stopParty()
- song.pause();song.currentTime=0
- if(prefs.ctx){prefs.ctx.close().catch(()=>{});prefs.ctx=null}
- player.hit=player.inv=player.v=0
- ui.coinPointer=ui.displayPointer=null
- try{screen.orientation?.unlock?.()}catch{}
- ui.lockState='idle'
- try{
-  if(document.fullscreenElement)await document.exitFullscreen()
-  else if(document.webkitFullscreenElement)await document.webkitExitFullscreen()
- }catch{}
 }
 function byeScale(){return Math.min(W/680,H/770,1.45)}
 function goodbye(){
@@ -491,4 +475,4 @@ function options(){
  button(m,h+217,'Back');end()
 }
 
-export {byeScale,draw,exitGame,rotateNotice,rowSpacing,settingsRows}
+export {byeScale,draw,rotateNotice,rowSpacing,settingsRows}
